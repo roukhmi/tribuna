@@ -27,9 +27,12 @@ export default async function AdminLayout({ children }: LayoutProps<"/admin">) {
   const staff = await getStaffContext();
   if (!staff) notFound();
 
+  // suppressHydrationWarning: see app/[locale]/layout.tsx (browser-extension attributes).
   return (
-    <html lang="en" dir="ltr">
-      <body className="min-h-dvh bg-background text-foreground antialiased">{children}</body>
+    <html lang="en" dir="ltr" suppressHydrationWarning>
+      <body className="min-h-dvh bg-background text-foreground antialiased" suppressHydrationWarning>
+        {children}
+      </body>
     </html>
   );
 }

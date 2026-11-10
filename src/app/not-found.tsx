@@ -8,8 +8,9 @@ import "./globals.css";
  */
 export default function RootNotFound() {
   return (
-    <html lang="en" dir="ltr">
-      <body className="min-h-dvh bg-background text-foreground antialiased">
+    // suppressHydrationWarning: see app/[locale]/layout.tsx (browser-extension attributes).
+    <html lang="en" dir="ltr" suppressHydrationWarning>
+      <body className="min-h-dvh bg-background text-foreground antialiased" suppressHydrationWarning>
         <NotFoundView
           title="Page not found"
           description="The page you’re looking for doesn’t exist or may have moved."

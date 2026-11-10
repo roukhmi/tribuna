@@ -33,9 +33,12 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
   await headers();
   const t = await getTranslations({ locale, namespace: "Common" });
 
+  // suppressHydrationWarning: browser extensions (Grammarly, VPNs, translators…) add
+  // attributes to <html>/<body> before React loads. This ignores attribute differences
+  // on these two elements only — mismatches inside the page are still reported.
   return (
-    <html lang={locale} dir={getDirection(locale)}>
-      <body className="min-h-dvh bg-background text-foreground antialiased">
+    <html lang={locale} dir={getDirection(locale)} suppressHydrationWarning>
+      <body className="min-h-dvh bg-background text-foreground antialiased" suppressHydrationWarning>
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground"
