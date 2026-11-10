@@ -1,0 +1,595 @@
+// ─────────────────────────────────────────────────────────────────────────────
+// Streaming subscription platform — database schema
+//
+// Conventions
+//  • Money is stored as integers in minor units (centimes) + an ISO-4217 code.
+//  • "Localized" JSON columns hold { "en": "…", "fr": "…", "ar": "…" } and are
+//    validated with Zod (src/lib/localized.ts) on every read and write.
+//  • Payment providers are referenced by string id ("bank_transfer", "cmi"),
+//    so adding or replacing a provider never needs a migration.
+//  • Better Auth owns the column names of User, Session, Account, Verification
+//    and RateLimit. Do not rename those fields without updating src/server/auth.ts.
+//  • Audit logs and order events have no foreign keys on purpose: history must
+//    survive the deletion or anonymisation of the people it mentions.
+// ─────────────────────────────────────────────────────────────────────────────
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ───────────────────────────── Access & roles ──────────────────────────────
+
+model User {
+  id            String   @id
+  name          String
+  email         String   @unique
+  emailVerified Boolean  @default(false)
+  image         String?
+  /// Set through validated server actions only (Better Auth input disabled).
+  phone         String?
+  /// Preferred UI and email language: en | fr | ar.
+  locale        String   @default("en")
+  /// Role key. Never writable from the client (Better Auth `input: false`).
+  roleKey       String   @default("customer")
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  role             Role               @relation(fields: [roleKey], references: [key], onUpdate: Cascade, onDelete: Restrict)
+  sessions         Session[]
+  accounts         Account[]
+  orders           Order[]
+  subscriptions    Subscription[]
+  supportTickets   SupportTicket[]    @relation("TicketCustomer")
+  assignedTickets  SupportTicket[]    @relation("TicketAssignee")
+  supportMessages  SupportMessage[]
+  conversations    ChatConversation[]
+  verifiedPayments Payment[]          @relation("PaymentVerifier")
+
+  @@index([roleKey])
+  @@map("users")
+}
+
+model Session {
+  id        String   @id
+  token     String   @unique
+  expiresAt DateTime
+  ipAddress String?
+  userAgent String?
+  userId    String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("sessions")
+}
+
+model Account {
+  id                    String    @id
+  accountId             String
+  providerId            String
+  userId                String
+  accessToken           String?
+  refreshToken          String?
+  idToken               String?
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?
+  /// Scrypt hash managed by Better Auth (credential accounts only).
+  password              String?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("accounts")
+}
+
+model Verification {
+  id         String   @id
+  identifier String
+  value      String
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([identifier])
+  @@map("verifications")
+}
+
+/// Shared by Better Auth's limiter and the app's own limiter (keys are prefixed).
+model RateLimit {
+  id          String @id
+  key         String @unique
+  count       Int
+  lastRequest BigInt
+
+  @@map("rate_limits")
+}
+
+/// Role-based access control. Defaults are defined in src/server/authz/permissions.ts
+/// and synced by the seed; the base rows are also inserted by a migration.
+model Role {
+  key         String   @id
+  name        String
+  description String?
+  isStaff     Boolean  @default(false)
+  permissions String[] @default([])
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  users User[]
+
+  @@map("roles")
+}
+
+// ───────────────────────────────── Catalog ─────────────────────────────────
+
+model Plan {
+  id            String   @id @default(uuid(7))
+  slug          String   @unique
+  /// Localized
+  name          Json
+  /// Localized, optional short pitch
+  tagline       Json?
+  /// Localized
+  description   Json?
+  /// PlanFeature[] — { key, label: Localized, value?: Localized, included: boolean }
+  features      Json     @default("[]")
+  maxDevices    Int      @default(1)
+  sortOrder     Int      @default(0)
+  /// Draft plans are never shown publicly or sold.
+  isActive      Boolean  @default(false)
+  /// Editorial "Recommended" label set by an admin. Not a popularity claim.
+  isRecommended Boolean  @default(false)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  prices        PlanPrice[]
+  orderItems    OrderItem[]
+  subscriptions Subscription[]
+
+  @@index([isActive, sortOrder])
+  @@map("plans")
+}
+
+model PlanPrice {
+  id             String   @id @default(uuid(7))
+  planId         String
+  durationMonths Int
+  /// Minor units (centimes)
+  amount         Int
+  currency       String   @db.Char(3)
+  isActive       Boolean  @default(true)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  plan       Plan        @relation(fields: [planId], references: [id], onDelete: Restrict)
+  orderItems OrderItem[]
+
+  @@unique([planId, durationMonths, currency])
+  @@map("plan_prices")
+}
+
+// ───────────────────────────────── Orders ──────────────────────────────────
+
+enum OrderStatus {
+  PENDING_PAYMENT
+  PAYMENT_PROCESSING
+  PAID
+  PROCESSING
+  ACTIVE
+  EXPIRED
+  CANCELLED
+  REFUNDED
+}
+
+enum OrderKind {
+  NEW
+  RENEWAL
+}
+
+enum ActorType {
+  CUSTOMER
+  STAFF
+  SYSTEM
+  PROVIDER
+}
+
+model Order {
+  id                   String      @id @default(uuid(7))
+  /// Human-friendly, random, non-sequential (e.g. ORD-7KQ2-M9XA)
+  reference            String      @unique
+  userId               String
+  status               OrderStatus @default(PENDING_PAYMENT)
+  kind                 OrderKind   @default(NEW)
+  /// Payment provider id chosen at checkout ("bank_transfer", "cmi", …)
+  paymentMethod        String
+  currency             String      @db.Char(3)
+  subtotalAmount       Int
+  totalAmount          Int
+  /// Customer details snapshot at purchase time
+  customerName         String
+  customerEmail        String
+  customerPhone        String?
+  locale               String      @default("en")
+  renewsSubscriptionId String?
+  /// Unpaid orders are cancelled automatically after this time
+  paymentDueAt         DateTime?
+  paidAt               DateTime?
+  cancelledAt          DateTime?
+  refundedAt           DateTime?
+  createdAt            DateTime    @default(now())
+  updatedAt            DateTime    @updatedAt
+
+  user               User            @relation(fields: [userId], references: [id], onDelete: Restrict)
+  renewsSubscription Subscription?   @relation("RenewalOrders", fields: [renewsSubscriptionId], references: [id], onDelete: Restrict)
+  subscription       Subscription?   @relation("SubscriptionOrder")
+  items              OrderItem[]
+  events             OrderEvent[]
+  payments           Payment[]
+  invoice            Invoice?
+  supportTickets     SupportTicket[]
+
+  @@index([userId, createdAt(sort: Desc)])
+  @@index([status, createdAt(sort: Desc)])
+  @@index([paymentMethod, status])
+  @@map("orders")
+}
+
+model OrderItem {
+  id             String   @id @default(uuid(7))
+  orderId        String
+  planId         String
+  planPriceId    String
+  /// Localized snapshot of the plan name at purchase time
+  planName       Json
+  durationMonths Int
+  unitAmount     Int
+  quantity       Int      @default(1)
+  totalAmount    Int
+  createdAt      DateTime @default(now())
+
+  order     Order     @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  plan      Plan      @relation(fields: [planId], references: [id], onDelete: Restrict)
+  planPrice PlanPrice @relation(fields: [planPriceId], references: [id], onDelete: Restrict)
+
+  @@index([orderId])
+  @@map("order_items")
+}
+
+/// Customer-facing status timeline. Written only by src/features/orders/transitions.ts.
+model OrderEvent {
+  id         String       @id @default(uuid(7))
+  orderId    String
+  fromStatus OrderStatus?
+  toStatus   OrderStatus
+  actorType  ActorType
+  actorId    String?
+  /// Optional note shown to the customer
+  note       String?
+  createdAt  DateTime     @default(now())
+
+  order Order @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+  @@index([orderId, createdAt])
+  @@map("order_events")
+}
+
+// ──────────────────────────────── Payments ─────────────────────────────────
+
+enum PaymentStatus {
+  PENDING
+  PROCESSING
+  SUCCEEDED
+  FAILED
+  REFUNDED
+  CANCELLED
+}
+
+model Payment {
+  id            String        @id @default(uuid(7))
+  orderId       String
+  provider      String
+  /// Provider transaction id, or the bank-transfer reference for manual payments.
+  /// Unique per provider, so one transfer can never confirm two orders.
+  providerRef   String?
+  status        PaymentStatus @default(PENDING)
+  amount        Int
+  currency      String        @db.Char(3)
+  failureReason String?
+  /// Staff member who verified a manual payment (bank transfer)
+  verifiedById  String?
+  verifiedAt    DateTime?
+  metadata      Json?
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+
+  order      Order @relation(fields: [orderId], references: [id], onDelete: Restrict)
+  verifiedBy User? @relation("PaymentVerifier", fields: [verifiedById], references: [id], onDelete: SetNull)
+
+  @@unique([provider, providerRef])
+  @@index([orderId])
+  @@index([status, createdAt])
+  @@map("payments")
+}
+
+enum WebhookEventStatus {
+  PROCESSED
+  DUPLICATE_STATE
+  REJECTED
+}
+
+/// One row per verified provider event. The unique (provider, eventId) pair makes
+/// repeated deliveries no-ops.
+model WebhookEvent {
+  id             String             @id @default(uuid(7))
+  provider       String
+  eventId        String
+  type           String
+  orderReference String?
+  status         WebhookEventStatus
+  /// Why the event was rejected (amount mismatch, unknown order, …)
+  reason         String?
+  /// Redacted copy of the provider payload
+  payload        Json?
+  receivedAt     DateTime           @default(now())
+
+  @@unique([provider, eventId])
+  @@index([orderReference])
+  @@map("webhook_events")
+}
+
+model Invoice {
+  id             String   @id @default(uuid(7))
+  /// Sequential per year, e.g. INV-2026-000123
+  number         String   @unique
+  orderId        String   @unique
+  billingName    String
+  billingEmail   String
+  billingAddress String?
+  currency       String   @db.Char(3)
+  subtotalAmount Int
+  taxAmount      Int      @default(0)
+  totalAmount    Int
+  issuedAt       DateTime @default(now())
+  createdAt      DateTime @default(now())
+
+  order Order @relation(fields: [orderId], references: [id], onDelete: Restrict)
+
+  @@map("invoices")
+}
+
+/// Gap-free invoice numbering: incremented inside the same transaction that issues the invoice.
+model InvoiceSequence {
+  year       Int @id
+  lastNumber Int @default(0)
+
+  @@map("invoice_sequences")
+}
+
+// ────────────────────────────── Subscriptions ──────────────────────────────
+
+enum SubscriptionStatus {
+  PENDING_ACTIVATION
+  ACTIVE
+  SUSPENDED
+  EXPIRED
+  CANCELLED
+  REFUNDED
+}
+
+model Subscription {
+  id                      String             @id @default(uuid(7))
+  userId                  String
+  /// The order that created this subscription (renewals extend it via RenewalOrders)
+  orderId                 String             @unique
+  planId                  String
+  status                  SubscriptionStatus @default(PENDING_ACTIVATION)
+  startsAt                DateTime?
+  endsAt                  DateTime?
+  maxDevices              Int
+  /// AES-256-GCM envelope (src/server/crypto.ts). Shown only to the owner of an
+  /// ACTIVE subscription; every reveal is audit-logged.
+  accessDetailsCiphertext String?
+  accessDetailsUpdatedAt  DateTime?
+  createdAt               DateTime           @default(now())
+  updatedAt               DateTime           @updatedAt
+
+  user           User            @relation(fields: [userId], references: [id], onDelete: Restrict)
+  order          Order           @relation("SubscriptionOrder", fields: [orderId], references: [id], onDelete: Restrict)
+  plan           Plan            @relation(fields: [planId], references: [id], onDelete: Restrict)
+  renewalOrders  Order[]         @relation("RenewalOrders")
+  supportTickets SupportTicket[]
+
+  @@index([userId, status])
+  @@index([status, endsAt])
+  @@map("subscriptions")
+}
+
+// ───────────────────────────────── Support ─────────────────────────────────
+
+enum TicketStatus {
+  OPEN
+  PENDING_CUSTOMER
+  RESOLVED
+  CLOSED
+}
+
+enum TicketCategory {
+  ORDER
+  PAYMENT
+  SUBSCRIPTION
+  TECHNICAL
+  ACCOUNT
+  OTHER
+}
+
+enum TicketPriority {
+  LOW
+  NORMAL
+  HIGH
+  URGENT
+}
+
+enum MessageAuthorType {
+  CUSTOMER
+  STAFF
+  SYSTEM
+}
+
+model SupportTicket {
+  id             String         @id @default(uuid(7))
+  reference      String         @unique
+  /// Null for guests who used the public contact form
+  userId         String?
+  name           String
+  email          String
+  phone          String?
+  subject        String
+  category       TicketCategory @default(OTHER)
+  status         TicketStatus   @default(OPEN)
+  priority       TicketPriority @default(NORMAL)
+  locale         String         @default("en")
+  orderId        String?
+  subscriptionId String?
+  assigneeId     String?
+  createdAt      DateTime       @default(now())
+  updatedAt      DateTime       @updatedAt
+
+  user         User?            @relation("TicketCustomer", fields: [userId], references: [id], onDelete: SetNull)
+  assignee     User?            @relation("TicketAssignee", fields: [assigneeId], references: [id], onDelete: SetNull)
+  order        Order?           @relation(fields: [orderId], references: [id], onDelete: SetNull)
+  subscription Subscription?    @relation(fields: [subscriptionId], references: [id], onDelete: SetNull)
+  messages     SupportMessage[]
+
+  @@index([userId, createdAt(sort: Desc)])
+  @@index([status, priority, createdAt])
+  @@map("support_tickets")
+}
+
+model SupportMessage {
+  id         String            @id @default(uuid(7))
+  ticketId   String
+  authorType MessageAuthorType
+  authorId   String?
+  body       String
+  /// Staff-only notes are never shown to the customer
+  isInternal Boolean           @default(false)
+  createdAt  DateTime          @default(now())
+
+  ticket SupportTicket @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+  author User?         @relation(fields: [authorId], references: [id], onDelete: SetNull)
+
+  @@index([ticketId, createdAt])
+  @@map("support_messages")
+}
+
+// ─────────────────────────────────── FAQ ───────────────────────────────────
+
+model FaqCategory {
+  id        String   @id @default(uuid(7))
+  slug      String   @unique
+  /// Localized
+  name      Json
+  sortOrder Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  faqs Faq[]
+
+  @@map("faq_categories")
+}
+
+model Faq {
+  id          String   @id @default(uuid(7))
+  categoryId  String
+  /// Localized
+  question    Json
+  /// Localized plain text (rendered escaped, never as raw HTML)
+  answer      Json
+  sortOrder   Int      @default(0)
+  isPublished Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  category FaqCategory @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+
+  @@index([categoryId, isPublished, sortOrder])
+  @@map("faqs")
+}
+
+// ──────────────────────────────── Assistant ────────────────────────────────
+
+enum ChatRole {
+  USER
+  ASSISTANT
+  TOOL
+}
+
+model ChatConversation {
+  id            String   @id @default(uuid(7))
+  /// Null for anonymous visitors (tracked by a random cookie id)
+  userId        String?
+  anonymousId   String?
+  locale        String   @default("en")
+  lastMessageAt DateTime @default(now())
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  user     User?         @relation(fields: [userId], references: [id], onDelete: SetNull)
+  messages ChatMessage[]
+
+  @@index([userId, lastMessageAt(sort: Desc)])
+  @@index([anonymousId])
+  @@map("chat_conversations")
+}
+
+model ChatMessage {
+  id             String   @id @default(uuid(7))
+  conversationId String
+  role           ChatRole
+  content        String
+  /// Tool calls made by the assistant (which data it looked up)
+  toolCalls      Json?
+  createdAt      DateTime @default(now())
+
+  conversation ChatConversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+
+  @@index([conversationId, createdAt])
+  @@map("chat_messages")
+}
+
+// ────────────────────────────────── Audit ──────────────────────────────────
+
+/// Append-only: a database trigger rejects UPDATE and DELETE (see migrations).
+model AuditLog {
+  id         String    @id @default(uuid(7))
+  actorType  ActorType
+  actorId    String?
+  /// Who it was at the time (e.g. staff email), kept even if the account changes
+  actorLabel String?
+  /// Dotted verb, e.g. "payment.manual.confirmed"
+  action     String
+  entityType String
+  entityId   String
+  before     Json?
+  after      Json?
+  metadata   Json?
+  ipAddress  String?
+  userAgent  String?
+  createdAt  DateTime  @default(now())
+
+  @@index([entityType, entityId])
+  @@index([actorId, createdAt])
+  @@index([action, createdAt])
+  @@index([createdAt])
+  @@map("audit_logs")
+}

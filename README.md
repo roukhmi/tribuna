@@ -1,36 +1,83 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Streaming subscription platform
 
-## Getting Started
+Storefront and customer portal for streaming subscriptions: plans and checkout, a customer dashboard to track
+orders and subscriptions, an AI assistant, WhatsApp support and a hidden admin area. English, French and Arabic
+(right-to-left) from day one.
 
-First, run the development server:
+**Status: Phase 1 (foundation).** The public pages are a clearly labelled placeholder. The roadmap, decisions and
+trade-offs are in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+
+## Requirements
+
+- Node.js 22.12+ and npm 10
+- Docker Desktop, only for local PostgreSQL and Mailpit (needed to run the app and the database tests)
+
+## Getting started
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+cp .env.example .env   # then fill in the secrets (each variable is documented in the file)
+npm run db:up          # PostgreSQL on port 5433 + Mailpit (http://localhost:8025)
+npm run db:deploy      # apply the migrations
+npm run db:seed        # roles + the first admin account (SEED_ADMIN_*)
+npm run dev            # http://localhost:3000  (French: /fr, Arabic: /ar)
+npm run db:down        # stop the containers when you are done
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The app validates its configuration at startup and stops with a clear message if anything is missing.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Script                     | What it does                                                           |
+| -------------------------- | ---------------------------------------------------------------------- |
+| `npm run dev`              | Development server                                                     |
+| `npm run build` / `start`  | Production build / server                                              |
+| `npm run check`            | Lint + type check + formatting + unit tests                            |
+| `npm test`                 | Unit tests (no database)                                               |
+| `npm run test:integration` | Database tests: payments, audit log, hidden admin (needs `db:up`)      |
+| `npm run test:e2e`         | Browser tests against the production build (run `npm run build` first) |
+| `npm run db:migrate`       | Create a migration after changing `prisma/schema.prisma`               |
+| `npm run db:studio`        | Browse the database                                                    |
 
-## Learn More
+Screenshots for review: `REVIEW_SCREENSHOTS=1 npx playwright test review-screenshots` (saved in `test-results/review`).
 
-To learn more about Next.js, take a look at the following resources:
+## Project structure
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```
+src/
+  app/                 routes only — [locale]/ (public site), admin/ (staff), api/
+  components/          UI (ui/ = shadcn primitives)
+  config/brand.ts      the product name and logo paths — the only place they are written
+  features/            domain logic: orders/ (state machine), payments/ (providers, webhooks, bank transfers)
+  i18n/                locales, routing, message loading
+  server/              env validation, database, auth, permissions, audit log, encryption, email, CSP
+  proxy.ts             CSP nonce, hidden admin routing, locale routing
+messages/              en.json · fr.json · ar.json
+prisma/                schema, migrations, seed
+tests/                 unit · integration · e2e
+docs/                  architecture, payments
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Rebranding
 
-## Deploy on Vercel
+The name is a temporary working name. To change it, edit `src/config/brand.ts` and replace `public/brand/mark.svg` and
+`src/app/icon.svg`. Translations use a `{brand}` placeholder, and a test fails if the name is written anywhere else.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Admin area
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Served only at `/<ADMIN_PATH>` (secret, set per environment) and only to staff accounts (support, admin).
+- Everyone else, signed in or not, gets the normal "page not found", identical to any unknown URL. `/admin` itself is
+  never served, there is no admin login page, and the address appears in no public page, `robots.txt` or sitemap.
+- Staff sign in through the normal sign-in page (Phase 4), then open the admin address.
+- The secret address hides the area; it does not protect it. Every admin page and every admin action checks the
+  session and the permission on the server.
+
+## Payments
+
+Each payment provider is a module in `src/features/payments/providers/`, listed in `registry.ts` and enabled with
+`PAYMENT_PROVIDERS`. See [docs/payments/README.md](docs/payments/README.md).
+
+- **Bank transfer:** ready. The order stays unpaid until a staff member with `payments:confirm` confirms the transfer;
+  every confirmation is written to the audit log.
+- **CMI (cards):** planned. Blocked on the acquirer contract and the official integration kit; see
+  [docs/payments/cmi.md](docs/payments/cmi.md).

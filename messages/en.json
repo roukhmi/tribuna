@@ -1,0 +1,36 @@
+{
+  "Metadata": {
+    "title": "{brand} — Premium streaming subscriptions",
+    "description": "Choose a streaming plan, pay securely and follow your orders and subscriptions in one place."
+  },
+  "Common": {
+    "skipToContent": "Skip to main content",
+    "languageSwitcher": "Choose language"
+  },
+  "Home": {
+    "eyebrow": "Foundation preview",
+    "title": "{brand} is under construction",
+    "description": "This preview confirms that the three languages, right-to-left layout and security foundations are in place. The real homepage arrives in Phase 3.",
+    "checks": {
+      "heading": "What this build includes",
+      "languages": "English, French and Arabic, with right-to-left layout for Arabic",
+      "security": "Strict content security policy and secure session cookies",
+      "payments": "Payment architecture ready for bank transfer and CMI"
+    }
+  },
+  "NotFound": {
+    "title": "Page not found",
+    "description": "The page you’re looking for doesn’t exist or may have moved.",
+    "backHome": "Back to home"
+  },
+  "Emails": {
+    "verify": {
+      "subject": "Confirm your email address",
+      "body": "Hello {name},\n\nPlease confirm your email address to activate your {brand} account:\n{url}\n\nThis link expires in 24 hours. If you didn’t create an account, you can ignore this email."
+    },
+    "resetPassword": {
+      "subject": "Reset your password",
+      "body": "Hello {name},\n\nWe received a request to reset the password of your {brand} account. Use this link to choose a new one:\n{url}\n\nThis link expires in 1 hour. If you didn’t ask for this, you can ignore this email — your password won’t change."
+    }
+  }
+}

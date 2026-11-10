@@ -1,0 +1,36 @@
+{
+  "Metadata": {
+    "title": "{brand} — Abonnements de streaming premium",
+    "description": "Choisissez une offre de streaming, payez en toute sécurité et suivez vos commandes et abonnements au même endroit."
+  },
+  "Common": {
+    "skipToContent": "Aller au contenu principal",
+    "languageSwitcher": "Choisir la langue"
+  },
+  "Home": {
+    "eyebrow": "Aperçu des fondations",
+    "title": "{brand} est en construction",
+    "description": "Cet aperçu confirme que les trois langues, l’affichage de droite à gauche et les bases de sécurité sont en place. La vraie page d’accueil arrivera à la phase 3.",
+    "checks": {
+      "heading": "Ce que contient cette version",
+      "languages": "Anglais, français et arabe, avec affichage de droite à gauche pour l’arabe",
+      "security": "Politique de sécurité du contenu stricte et cookies de session sécurisés",
+      "payments": "Architecture de paiement prête pour le virement bancaire et le CMI"
+    }
+  },
+  "NotFound": {
+    "title": "Page introuvable",
+    "description": "La page que vous recherchez n’existe pas ou a peut-être été déplacée.",
+    "backHome": "Retour à l’accueil"
+  },
+  "Emails": {
+    "verify": {
+      "subject": "Confirmez votre adresse e-mail",
+      "body": "Bonjour {name},\n\nVeuillez confirmer votre adresse e-mail pour activer votre compte {brand} :\n{url}\n\nCe lien expire dans 24 heures. Si vous n’avez pas créé de compte, vous pouvez ignorer cet e-mail."
+    },
+    "resetPassword": {
+      "subject": "Réinitialisez votre mot de passe",
+      "body": "Bonjour {name},\n\nNous avons reçu une demande de réinitialisation du mot de passe de votre compte {brand}. Utilisez ce lien pour en choisir un nouveau :\n{url}\n\nCe lien expire dans 1 heure. Si vous n’êtes pas à l’origine de cette demande, ignorez cet e-mail : votre mot de passe ne sera pas modifié."
+    }
+  }
+}
