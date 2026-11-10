@@ -36,6 +36,14 @@ describe("translations", () => {
     }
   });
 
+  it("keeps the same rich-text tags as English in every translation", () => {
+    const tags = (message: string) => [...new Set([...message.matchAll(/<(\w+)>/g)].map((match) => match[1]))].sort();
+    for (const [key, english] of Object.entries(catalogs.en)) {
+      expect(tags(catalogs.fr[key]!), `fr: ${key}`).toEqual(tags(english));
+      expect(tags(catalogs.ar[key]!), `ar: ${key}`).toEqual(tags(english));
+    }
+  });
+
   it("has no empty messages", () => {
     for (const catalog of Object.values(catalogs)) {
       for (const [key, value] of Object.entries(catalog)) expect(value.trim(), key).not.toBe("");

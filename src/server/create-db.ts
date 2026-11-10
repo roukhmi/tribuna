@@ -6,7 +6,8 @@ import { PrismaClient, type Prisma } from "@/generated/prisma/client";
  * the seed script and integration tests. Not marked server-only for that reason.
  */
 export function createDb(connectionString: string) {
-  return new PrismaClient({ adapter: new PrismaPg({ connectionString }) });
+  // Fail fast instead of hanging when the database is unreachable.
+  return new PrismaClient({ adapter: new PrismaPg({ connectionString, connectionTimeoutMillis: 5_000 }) });
 }
 
 export type Db = ReturnType<typeof createDb>;

@@ -149,6 +149,9 @@ model Plan {
   isActive      Boolean  @default(false)
   /// Editorial "Recommended" label set by an admin. Not a popularity claim.
   isRecommended Boolean  @default(false)
+  /// Example plan for development/previews. Hidden unless SHOW_SAMPLE_CONTENT=true,
+  /// always labelled "Example", and can never be ordered for real.
+  isSample      Boolean  @default(false)
   createdAt     DateTime @default(now())
   updatedAt     DateTime @updatedAt
 

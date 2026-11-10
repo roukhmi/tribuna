@@ -5,13 +5,16 @@
  *  • Creates the first admin from SEED_ADMIN_EMAIL / SEED_ADMIN_PASSWORD if that
  *    account does not exist yet (existing accounts are never modified).
  *
- * It creates no plans, prices, orders or customers: catalogue data must be real
- * and is entered by an admin.
+ *  • With SEED_SAMPLE_CONTENT=true (development only): example plans, labelled
+ *    "Example", and starter FAQ entries (prisma/sample-content.ts).
+ *
+ * It never creates orders or customers, and real catalogue data is entered by an admin.
  */
 import "dotenv/config";
 import { createCredentialUser } from "../src/server/accounts/credential-user";
 import { ROLE_DEFINITIONS, type RoleKey } from "../src/server/authz/permissions";
 import { createDb } from "../src/server/create-db";
+import { seedSampleContent } from "./sample-content";
 
 async function main() {
   const databaseUrl = process.env.DATABASE_URL;
@@ -31,6 +34,11 @@ async function main() {
       await db.role.upsert({ where: { key }, create: { key, ...data }, update: data });
     }
     console.log(`✓ Roles synced: ${Object.keys(ROLE_DEFINITIONS).join(", ")}`);
+
+    if (process.env.SEED_SAMPLE_CONTENT === "true") {
+      await seedSampleContent(db, process.env.DEFAULT_CURRENCY || "MAD");
+      console.log("✓ Example plans (labelled) and starter FAQ created");
+    }
 
     const email = process.env.SEED_ADMIN_EMAIL?.trim().toLowerCase();
     const password = process.env.SEED_ADMIN_PASSWORD;

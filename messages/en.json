@@ -1,22 +1,358 @@
 {
   "Metadata": {
     "title": "{brand} — Premium streaming subscriptions",
-    "description": "Choose a streaming plan, pay securely and follow your orders and subscriptions in one place."
+    "description": "Choose a streaming plan with clear prices, pay securely and get help in English, French or Arabic."
   },
   "Common": {
     "skipToContent": "Skip to main content",
-    "languageSwitcher": "Choose language"
+    "languageSwitcher": "Choose language",
+    "language": "Language",
+    "menu": "Menu",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu"
+  },
+  "Theme": {
+    "label": "Display",
+    "current": "Display: {theme}",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "Automatic"
+  },
+  "Nav": {
+    "main": "Main navigation",
+    "plans": "Plans",
+    "howItWorks": "How it works",
+    "faq": "FAQ",
+    "about": "About us",
+    "contact": "Contact",
+    "explorePlans": "Explore plans"
+  },
+  "Footer": {
+    "tagline": "Streaming subscriptions with clear prices, verified payments and support in your language.",
+    "payment": "Payment by bank transfer. Card payment is coming soon.",
+    "service": "Service",
+    "company": "Company",
+    "legal": "Legal",
+    "terms": "Terms of service",
+    "privacy": "Privacy policy",
+    "refunds": "Refund policy",
+    "rights": "© {year} {legalName}. All rights reserved."
   },
   "Home": {
-    "eyebrow": "Foundation preview",
-    "title": "{brand} is under construction",
-    "description": "This preview confirms that the three languages, right-to-left layout and security foundations are in place. The real homepage arrives in Phase 3.",
-    "checks": {
-      "heading": "What this build includes",
-      "languages": "English, French and Arabic, with right-to-left layout for Arabic",
-      "security": "Strict content security policy and secure session cookies",
-      "payments": "Payment architecture ready for bank transfer and CMI"
+    "hero": {
+      "eyebrow": "Streaming subscriptions, made clear",
+      "title": "Choose your plan. We take care of the rest.",
+      "description": "Clear prices, verified payments and real support in English, French and Arabic, from your first order to every renewal.",
+      "primaryCta": "Explore plans",
+      "secondaryCta": "Contact support",
+      "trust": {
+        "payments": "Verified payments",
+        "languages": "Help in 3 languages",
+        "fees": "No hidden fees"
+      }
+    },
+    "benefits": {
+      "title": "Simple for everyone",
+      "subtitle": "Every step is designed to be clear, whatever your age or your device.",
+      "items": {
+        "prices": {
+          "title": "Clear prices",
+          "text": "The total for the whole period is shown before you pay. No hidden fees and no automatic renewal."
+        },
+        "payment": {
+          "title": "Verified payments",
+          "text": "Pay by bank transfer: our team checks every payment. Card payment is coming soon."
+        },
+        "tracking": {
+          "title": "Every step followed",
+          "text": "Each order gets its own reference, and you are kept informed from payment to activation."
+        },
+        "language": {
+          "title": "Help in your language",
+          "text": "Write to us in English, French or Arabic. Our team reads and answers every message."
+        },
+        "devices": {
+          "title": "Several screens",
+          "text": "Depending on the plan, watch on one or more devices at the same time."
+        },
+        "privacy": {
+          "title": "Your data protected",
+          "text": "We only ask for what we need, and card details are never stored on our servers."
+        }
+      }
+    },
+    "plans": {
+      "title": "Our plans",
+      "subtitle": "Prices shown for {duration}. Every duration is on the plans page.",
+      "cta": "Compare all plans"
+    },
+    "steps": {
+      "title": "How it works",
+      "subtitle": "Four simple steps, and one reference that follows your order.",
+      "choose": {
+        "title": "Choose your plan",
+        "text": "Compare the plans and pick the duration that suits you."
+      },
+      "pay": {
+        "title": "Pay securely",
+        "text": "Make a bank transfer with your order reference in the description."
+      },
+      "activate": {
+        "title": "We activate it",
+        "text": "Our team verifies your payment and activates your subscription."
+      },
+      "enjoy": {
+        "title": "Enjoy",
+        "text": "Your subscription details, including its end date, stay easy to find."
+      }
+    },
+    "faq": {
+      "title": "Frequently asked questions",
+      "subtitle": "Quick answers about plans, payment and support.",
+      "cta": "See all questions"
+    },
+    "support": {
+      "title": "Not sure which plan to choose?",
+      "text": "Tell us how you watch and on how many screens, and we will recommend the right plan.",
+      "cta": "Contact support"
     }
+  },
+  "Plans": {
+    "metaTitle": "Plans and prices",
+    "metaDescription": "Compare our plans: the total price for each duration, the number of devices included and what each plan offers.",
+    "title": "Plans and prices",
+    "subtitle": "Choose how long you want to subscribe. The price shown is the total for the whole period.",
+    "duration": "Subscription duration",
+    "months": "{count, plural, one {# month} other {# months}}",
+    "totalFor": "Total for {duration}",
+    "perMonth": "about {amount} per month",
+    "devices": "{count, plural, one {# device at a time} other {# devices at the same time}}",
+    "recommended": "Recommended",
+    "example": "Example",
+    "sampleNotice": "These plans are examples for this preview. Your real plans and prices will replace them.",
+    "order": "Order this plan",
+    "unavailable": "Not available for this duration",
+    "checkoutSoon": "Online checkout opens soon. For now, send us your request and we will reply with the payment details.",
+    "compareTitle": "Compare the plans",
+    "feature": "Feature",
+    "devicesRow": "Devices at the same time",
+    "included": "Included",
+    "notIncluded": "Not included",
+    "empty": "Our plans will be available very soon.",
+    "faqTitle": "Questions about plans and payment",
+    "pricesNote": "Prices in {currency}. The total is always shown before you pay."
+  },
+  "About": {
+    "metaTitle": "About us",
+    "metaDescription": "Who we are, how we work and what you can expect from {brand}.",
+    "eyebrow": "About us",
+    "title": "Streaming, without the guesswork",
+    "intro": "{brand} sells streaming subscriptions with one simple promise: clear prices, verified payments and support you can actually reach.",
+    "valuesTitle": "Our commitments",
+    "values": {
+      "transparency": {
+        "title": "Transparency",
+        "text": "What each plan includes, how long it lasts and its total price are always shown before you pay."
+      },
+      "reliability": {
+        "title": "Reliability",
+        "text": "Every payment is verified by our team, and every order can be followed step by step."
+      },
+      "respect": {
+        "title": "Respect",
+        "text": "We answer in your language, we only ask for the information we need, and we keep it safe."
+      }
+    },
+    "howTitle": "How we work",
+    "how1": "When you order, you receive a reference that follows your request from start to finish. Our team verifies your payment, activates your subscription and keeps you informed at every step.",
+    "how2": "If something is unclear, write to us at any time: in English, French or Arabic, a member of our team will answer you.",
+    "ctaTitle": "A question before you choose?",
+    "cta": "Talk to us"
+  },
+  "Faq": {
+    "metaTitle": "Frequently asked questions",
+    "metaDescription": "Answers about plans, payment, orders and support.",
+    "title": "Frequently asked questions",
+    "subtitle": "Find quick answers about plans, payment and support.",
+    "searchLabel": "Search the questions",
+    "searchPlaceholder": "For example: transfer",
+    "resultCount": "{count, plural, =0 {No questions found} one {# question found} other {# questions found}}",
+    "categories": "Question categories",
+    "noResults": "No question matches your search. Try another word, or contact us.",
+    "empty": "Questions and answers will be published here soon.",
+    "stillTitle": "Still have a question?",
+    "stillText": "Write to us: you will get a request reference straight away.",
+    "contactCta": "Contact support"
+  },
+  "Contact": {
+    "metaTitle": "Contact support",
+    "metaDescription": "Send us a message and get a request reference straight away.",
+    "title": "Contact support",
+    "subtitle": "Send us a message. You will get a request reference straight away, and our answer by email.",
+    "form": {
+      "name": "Full name",
+      "email": "Email address",
+      "phone": "Phone number",
+      "optional": "(optional)",
+      "topic": "Your message is about",
+      "topicPlaceholder": "Choose a topic",
+      "orderReference": "Order reference",
+      "orderReferenceHint": "If you have one, for example ORD‑7KQ2‑M9XA.",
+      "message": "Your message",
+      "privacy": "We only use your details to answer your request.",
+      "submit": "Send message",
+      "submitting": "Sending…"
+    },
+    "topics": {
+      "ORDER": "An order",
+      "PAYMENT": "A payment",
+      "SUBSCRIPTION": "A subscription",
+      "TECHNICAL": "A technical problem",
+      "ACCOUNT": "My account",
+      "OTHER": "Something else"
+    },
+    "errors": {
+      "name": "Please enter your name.",
+      "email": "Please enter a valid email address.",
+      "phone": "Please enter a valid phone number, or leave this field empty.",
+      "topic": "Please choose a topic.",
+      "orderReference": "This reference does not look right. It looks like ORD‑7KQ2‑M9XA.",
+      "message": "Please write a message of at least 10 characters.",
+      "rateLimited": "You have sent several messages in a short time. Please try again in a few minutes.",
+      "failed": "Your message could not be sent. Please try again in a moment."
+    },
+    "success": {
+      "title": "Message sent",
+      "text": "Your request reference is <ref>{reference}</ref>. Keep it: it helps us answer faster. We will reply to <mail>{email}</mail>.",
+      "another": "Send another message"
+    },
+    "prefill": "Hello, I would like to order the {plan} plan for {duration}.",
+    "channels": {
+      "title": "Good to know",
+      "languages": "We answer in English, French and Arabic.",
+      "responseTime": "{hours, plural, one {We usually reply within # hour.} other {We usually reply within # hours.}}",
+      "email": "Email",
+      "whatsapp": "WhatsApp",
+      "whatsappCta": "Chat on WhatsApp",
+      "whatsappText": "Hello, I have a question."
+    }
+  },
+  "Legal": {
+    "draftNotice": "Draft: this page must be completed with the company’s legal information before the site opens to customers.",
+    "terms": {
+      "title": "Terms of service",
+      "intro": "These terms explain how {brand} works and what each side commits to.",
+      "sections": {
+        "who": {
+          "title": "Who we are",
+          "text": "To complete: company name, legal form, registered address, trade register (RC), ICE and tax (IF) numbers, and contact details."
+        },
+        "service": {
+          "title": "Our service",
+          "text": "To complete: what the subscriptions give access to, what each plan includes, and where the service is available."
+        },
+        "orders": {
+          "title": "Orders and prices",
+          "text": "To complete: how an order is placed and confirmed, prices in MAD (taxes included or not), and how long an offer is valid."
+        },
+        "payment": {
+          "title": "Payment",
+          "text": "To complete: accepted payment methods (bank transfer; cards when available) and how payments are verified."
+        },
+        "activation": {
+          "title": "Activation and duration",
+          "text": "To complete: when the subscription starts, how long it lasts, and what happens when it ends."
+        },
+        "withdrawal": {
+          "title": "Right of withdrawal",
+          "text": "To complete: the 7-day withdrawal right under law 31-08, and the exception when the service starts at the customer’s express request."
+        },
+        "support": {
+          "title": "Customer service and complaints",
+          "text": "To complete: how to contact us, the complaints address, and how complaints are handled."
+        },
+        "law": {
+          "title": "Applicable law",
+          "text": "To complete: Moroccan law and the competent courts."
+        }
+      }
+    },
+    "privacy": {
+      "title": "Privacy policy",
+      "intro": "This policy explains which personal data {brand} collects, why, and how you can exercise your rights.",
+      "sections": {
+        "controller": {
+          "title": "Data controller",
+          "text": "To complete: the company responsible for your data and how to reach it."
+        },
+        "data": {
+          "title": "Data we collect",
+          "text": "To complete: for example name, email address, phone number, order and payment information, and support messages."
+        },
+        "purposes": {
+          "title": "Why we use it",
+          "text": "To complete: managing orders and subscriptions, verifying payments, answering requests, and security."
+        },
+        "cndp": {
+          "title": "Declaration to the CNDP",
+          "text": "To complete: the declaration or authorisation number obtained from the CNDP under law 09-08."
+        },
+        "retention": {
+          "title": "How long we keep it",
+          "text": "To complete: the retention period for each type of data."
+        },
+        "recipients": {
+          "title": "Who receives it",
+          "text": "To complete: service providers (hosting, email, payment) and any transfer of data outside Morocco."
+        },
+        "rights": {
+          "title": "Your rights",
+          "text": "To complete: your rights of access, rectification and objection under law 09-08, and how to exercise them."
+        },
+        "cookies": {
+          "title": "Cookies",
+          "text": "This site only uses cookies needed for it to work: your language, your display choice and, once you sign in, your session."
+        }
+      }
+    },
+    "refunds": {
+      "title": "Refund policy",
+      "intro": "This policy explains when and how an order can be refunded.",
+      "sections": {
+        "eligibility": {
+          "title": "When a refund is possible",
+          "text": "To complete: the cases that give right to a refund, including the withdrawal right under law 31-08."
+        },
+        "request": {
+          "title": "How to ask for a refund",
+          "text": "To complete: how to send a request (contact form, email) and the information to provide, such as the order reference."
+        },
+        "delay": {
+          "title": "Refund time",
+          "text": "To complete: the time needed to refund, within the legal limit."
+        },
+        "method": {
+          "title": "Refund method",
+          "text": "To complete: how the money is returned (bank transfer, or to the card used)."
+        }
+      }
+    }
+  },
+  "OrderStatus": {
+    "PENDING_PAYMENT": "Pending payment",
+    "PAYMENT_PROCESSING": "Payment processing",
+    "PAID": "Payment verified",
+    "PROCESSING": "Processing",
+    "ACTIVE": "Subscription active",
+    "EXPIRED": "Expired",
+    "CANCELLED": "Cancelled",
+    "REFUNDED": "Refunded"
+  },
+  "Errors": {
+    "title": "Something went wrong",
+    "description": "This page could not be displayed. Please try again in a moment.",
+    "retry": "Try again",
+    "unavailable": "This content is temporarily unavailable. Please try again in a moment."
   },
   "NotFound": {
     "title": "Page not found",
@@ -31,6 +367,10 @@
     "resetPassword": {
       "subject": "Reset your password",
       "body": "Hello {name},\n\nWe received a request to reset the password of your {brand} account. Use this link to choose a new one:\n{url}\n\nThis link expires in 1 hour. If you didn’t ask for this, you can ignore this email — your password won’t change."
+    },
+    "contact": {
+      "subject": "We received your message ({reference})",
+      "body": "Hello {name},\n\nThank you for contacting {brand}. Your request reference is {reference}. Keep it: it helps us answer faster.\n\nWe will reply to this email address.\n\nYour message:\n{message}"
     }
   }
 }

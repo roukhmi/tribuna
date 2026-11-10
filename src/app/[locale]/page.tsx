@@ -1,51 +1,62 @@
-import { CircleCheck } from "lucide-react";
+import type { Metadata } from "next";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { headers } from "next/headers";
 import { notFound } from "next/navigation";
-import { BrandLogo } from "@/components/brand/brand-logo";
-import { LocaleSwitcher } from "@/components/i18n/locale-switcher";
+import {
+  Benefits,
+  FaqPreview,
+  Hero,
+  HowItWorks,
+  PlansPreview,
+  SupportBand,
+} from "@/components/marketing/home-sections";
+import { JsonLd } from "@/components/seo/json-ld";
+import { brand } from "@/config/brand";
+import { getFaqCategories } from "@/features/faq/queries";
+import { getPublicPlans } from "@/features/plans/queries";
+import { locales } from "@/i18n/config";
 import { routing } from "@/i18n/routing";
+import { pageMetadata } from "@/lib/page-metadata";
+import { env } from "@/server/env";
+import { loadSafely } from "@/server/safe-load";
 
-/**
- * Phase 1 placeholder. Clearly labelled as a preview; replaced by the real
- * homepage in Phase 3.
- */
+export async function generateMetadata({ params }: PageProps<"/[locale]">): Promise<Metadata> {
+  const { locale } = await params;
+  if (!hasLocale(routing.locales, locale)) return {};
+  const t = await getTranslations({ locale, namespace: "Metadata" });
+  return pageMetadata({ locale, href: "/", description: t("description") });
+}
+
 export default async function HomePage({ params }: PageProps<"/[locale]">) {
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
-  const t = await getTranslations("Home");
 
-  const checks = [t("checks.languages"), t("checks.security"), t("checks.payments")];
+  const [plans, faq] = await Promise.all([
+    loadSafely("home.plans", () => getPublicPlans(locale)),
+    loadSafely("home.faq", () => getFaqCategories(locale, { limitPerCategory: 2 })),
+  ]);
+  const nonce = (await headers()).get("x-nonce") ?? undefined;
 
   return (
-    <div className="mx-auto flex min-h-dvh max-w-3xl flex-col gap-12 px-4 py-8 sm:px-6 sm:py-12">
-      <header className="flex flex-wrap items-center justify-between gap-4">
-        <BrandLogo />
-        <LocaleSwitcher />
-      </header>
-
-      <main id="main" className="flex flex-1 flex-col justify-center gap-10">
-        <section className="space-y-4">
-          <p className="text-sm font-semibold tracking-wide text-muted-foreground">{t("eyebrow")}</p>
-          <h1 className="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">{t("title")}</h1>
-          <p className="max-w-prose text-lg leading-relaxed text-pretty text-muted-foreground">{t("description")}</p>
-        </section>
-
-        <section aria-labelledby="checks-heading" className="rounded-xl border bg-card p-5 sm:p-6">
-          <h2 id="checks-heading" className="text-base font-semibold">
-            {t("checks.heading")}
-          </h2>
-          <ul className="mt-4 space-y-3">
-            {checks.map((check) => (
-              <li key={check} className="flex items-start gap-3">
-                <CircleCheck aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-primary" />
-                <span className="leading-relaxed">{check}</span>
-              </li>
-            ))}
-          </ul>
-        </section>
-      </main>
-    </div>
+    <>
+      <JsonLd
+        nonce={nonce}
+        data={{
+          "@context": "https://schema.org",
+          "@graph": [
+            { "@type": "Organization", name: brand.legalName, url: env.APP_URL, logo: `${env.APP_URL}/icon.svg` },
+            { "@type": "WebSite", name: brand.name, url: env.APP_URL, inLanguage: [...locales] },
+          ],
+        }}
+      />
+      <Hero />
+      <Benefits />
+      <PlansPreview plans={plans} locale={locale} />
+      <HowItWorks />
+      <FaqPreview faq={faq} />
+      <SupportBand />
+    </>
   );
 }

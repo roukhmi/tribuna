@@ -1,22 +1,358 @@
 {
   "Metadata": {
     "title": "{brand} — Abonnements de streaming premium",
-    "description": "Choisissez une offre de streaming, payez en toute sécurité et suivez vos commandes et abonnements au même endroit."
+    "description": "Choisissez une offre de streaming aux prix clairs, payez en toute sécurité et obtenez de l’aide en français, en anglais ou en arabe."
   },
   "Common": {
     "skipToContent": "Aller au contenu principal",
-    "languageSwitcher": "Choisir la langue"
+    "languageSwitcher": "Choisir la langue",
+    "language": "Langue",
+    "menu": "Menu",
+    "openMenu": "Ouvrir le menu",
+    "closeMenu": "Fermer le menu"
+  },
+  "Theme": {
+    "label": "Affichage",
+    "current": "Affichage : {theme}",
+    "light": "Clair",
+    "dark": "Sombre",
+    "system": "Automatique"
+  },
+  "Nav": {
+    "main": "Navigation principale",
+    "plans": "Offres",
+    "howItWorks": "Comment ça marche",
+    "faq": "FAQ",
+    "about": "Qui sommes-nous",
+    "contact": "Contact",
+    "explorePlans": "Voir les offres"
+  },
+  "Footer": {
+    "tagline": "Des abonnements de streaming aux prix clairs, avec des paiements vérifiés et une assistance dans votre langue.",
+    "payment": "Paiement par virement bancaire. Le paiement par carte arrive bientôt.",
+    "service": "Service",
+    "company": "Entreprise",
+    "legal": "Informations légales",
+    "terms": "Conditions générales",
+    "privacy": "Politique de confidentialité",
+    "refunds": "Politique de remboursement",
+    "rights": "© {year} {legalName}. Tous droits réservés."
   },
   "Home": {
-    "eyebrow": "Aperçu des fondations",
-    "title": "{brand} est en construction",
-    "description": "Cet aperçu confirme que les trois langues, l’affichage de droite à gauche et les bases de sécurité sont en place. La vraie page d’accueil arrivera à la phase 3.",
-    "checks": {
-      "heading": "Ce que contient cette version",
-      "languages": "Anglais, français et arabe, avec affichage de droite à gauche pour l’arabe",
-      "security": "Politique de sécurité du contenu stricte et cookies de session sécurisés",
-      "payments": "Architecture de paiement prête pour le virement bancaire et le CMI"
+    "hero": {
+      "eyebrow": "Le streaming par abonnement, en toute clarté",
+      "title": "Choisissez votre offre. Nous nous occupons du reste.",
+      "description": "Des prix clairs, des paiements vérifiés et une vraie assistance en français, en anglais et en arabe, de votre première commande à chaque renouvellement.",
+      "primaryCta": "Voir les offres",
+      "secondaryCta": "Contacter l’assistance",
+      "trust": {
+        "payments": "Paiements vérifiés",
+        "languages": "Aide en 3 langues",
+        "fees": "Aucun frais caché"
+      }
+    },
+    "benefits": {
+      "title": "Simple pour tout le monde",
+      "subtitle": "Chaque étape est pensée pour être claire, quels que soient votre âge et votre appareil.",
+      "items": {
+        "prices": {
+          "title": "Des prix clairs",
+          "text": "Le total pour toute la période est affiché avant de payer. Aucun frais caché, aucun renouvellement automatique."
+        },
+        "payment": {
+          "title": "Des paiements vérifiés",
+          "text": "Payez par virement bancaire : notre équipe vérifie chaque paiement. Le paiement par carte arrive bientôt."
+        },
+        "tracking": {
+          "title": "Chaque étape suivie",
+          "text": "Chaque commande a sa propre référence, et vous êtes informé du paiement jusqu’à l’activation."
+        },
+        "language": {
+          "title": "De l’aide dans votre langue",
+          "text": "Écrivez-nous en français, en anglais ou en arabe. Notre équipe lit chaque message et y répond."
+        },
+        "devices": {
+          "title": "Plusieurs écrans",
+          "text": "Selon l’offre, regardez sur un ou plusieurs appareils en même temps."
+        },
+        "privacy": {
+          "title": "Vos données protégées",
+          "text": "Nous ne demandons que le nécessaire, et les données de carte ne sont jamais enregistrées sur nos serveurs."
+        }
+      }
+    },
+    "plans": {
+      "title": "Nos offres",
+      "subtitle": "Prix affichés pour {duration}. Toutes les durées sont sur la page des offres.",
+      "cta": "Comparer toutes les offres"
+    },
+    "steps": {
+      "title": "Comment ça marche",
+      "subtitle": "Quatre étapes simples, et une référence qui suit votre commande.",
+      "choose": {
+        "title": "Choisissez votre offre",
+        "text": "Comparez les offres et choisissez la durée qui vous convient."
+      },
+      "pay": {
+        "title": "Payez en toute sécurité",
+        "text": "Faites un virement bancaire en indiquant la référence de votre commande."
+      },
+      "activate": {
+        "title": "Nous l’activons",
+        "text": "Notre équipe vérifie votre paiement et active votre abonnement."
+      },
+      "enjoy": {
+        "title": "Profitez-en",
+        "text": "Les détails de votre abonnement, dont sa date de fin, restent faciles à retrouver."
+      }
+    },
+    "faq": {
+      "title": "Questions fréquentes",
+      "subtitle": "Des réponses rapides sur les offres, le paiement et l’assistance.",
+      "cta": "Voir toutes les questions"
+    },
+    "support": {
+      "title": "Vous hésitez entre deux offres ?",
+      "text": "Dites-nous comment vous regardez et sur combien d’écrans, et nous vous conseillerons la bonne offre.",
+      "cta": "Contacter l’assistance"
     }
+  },
+  "Plans": {
+    "metaTitle": "Offres et prix",
+    "metaDescription": "Comparez nos offres : le prix total pour chaque durée, le nombre d’appareils inclus et ce que comprend chaque offre.",
+    "title": "Offres et prix",
+    "subtitle": "Choisissez la durée de votre abonnement. Le prix affiché est le total pour toute la période.",
+    "duration": "Durée de l’abonnement",
+    "months": "{count, plural, one {# mois} other {# mois}}",
+    "totalFor": "Total pour {duration}",
+    "perMonth": "environ {amount} par mois",
+    "devices": "{count, plural, one {# appareil à la fois} other {# appareils en même temps}}",
+    "recommended": "Recommandée",
+    "example": "Exemple",
+    "sampleNotice": "Ces offres sont des exemples pour cet aperçu. Vos vraies offres et vos vrais prix les remplaceront.",
+    "order": "Commander cette offre",
+    "unavailable": "Non disponible pour cette durée",
+    "checkoutSoon": "Le paiement en ligne ouvre bientôt. En attendant, envoyez-nous votre demande et nous vous répondrons avec les informations de paiement.",
+    "compareTitle": "Comparer les offres",
+    "feature": "Caractéristique",
+    "devicesRow": "Appareils en même temps",
+    "included": "Inclus",
+    "notIncluded": "Non inclus",
+    "empty": "Nos offres seront disponibles très bientôt.",
+    "faqTitle": "Questions sur les offres et le paiement",
+    "pricesNote": "Prix en {currency}. Le total est toujours affiché avant de payer."
+  },
+  "About": {
+    "metaTitle": "Qui sommes-nous",
+    "metaDescription": "Qui nous sommes, comment nous travaillons et ce que vous pouvez attendre de {brand}.",
+    "eyebrow": "Qui sommes-nous",
+    "title": "Le streaming, sans mauvaise surprise",
+    "intro": "{brand} vend des abonnements de streaming avec une promesse simple : des prix clairs, des paiements vérifiés et une assistance vraiment joignable.",
+    "valuesTitle": "Nos engagements",
+    "values": {
+      "transparency": {
+        "title": "Transparence",
+        "text": "Ce que comprend chaque offre, sa durée et son prix total sont toujours affichés avant de payer."
+      },
+      "reliability": {
+        "title": "Fiabilité",
+        "text": "Chaque paiement est vérifié par notre équipe, et chaque commande peut être suivie étape par étape."
+      },
+      "respect": {
+        "title": "Respect",
+        "text": "Nous vous répondons dans votre langue, nous ne demandons que les informations nécessaires et nous les protégeons."
+      }
+    },
+    "howTitle": "Notre façon de travailler",
+    "how1": "Quand vous commandez, vous recevez une référence qui suit votre demande du début à la fin. Notre équipe vérifie votre paiement, active votre abonnement et vous informe à chaque étape.",
+    "how2": "Si quelque chose n’est pas clair, écrivez-nous à tout moment : en français, en anglais ou en arabe, un membre de notre équipe vous répondra.",
+    "ctaTitle": "Une question avant de choisir ?",
+    "cta": "Parlez-nous"
+  },
+  "Faq": {
+    "metaTitle": "Questions fréquentes",
+    "metaDescription": "Les réponses sur les offres, le paiement, les commandes et l’assistance.",
+    "title": "Questions fréquentes",
+    "subtitle": "Trouvez rapidement des réponses sur les offres, le paiement et l’assistance.",
+    "searchLabel": "Rechercher dans les questions",
+    "searchPlaceholder": "Par exemple : virement",
+    "resultCount": "{count, plural, =0 {Aucune question trouvée} one {# question trouvée} other {# questions trouvées}}",
+    "categories": "Catégories de questions",
+    "noResults": "Aucune question ne correspond à votre recherche. Essayez un autre mot ou contactez-nous.",
+    "empty": "Les questions et réponses seront bientôt publiées ici.",
+    "stillTitle": "Vous avez encore une question ?",
+    "stillText": "Écrivez-nous : vous recevrez immédiatement une référence de demande.",
+    "contactCta": "Contacter l’assistance"
+  },
+  "Contact": {
+    "metaTitle": "Contacter l’assistance",
+    "metaDescription": "Envoyez-nous un message et recevez immédiatement une référence de demande.",
+    "title": "Contacter l’assistance",
+    "subtitle": "Envoyez-nous un message. Vous recevrez immédiatement une référence de demande, puis notre réponse par e-mail.",
+    "form": {
+      "name": "Nom complet",
+      "email": "Adresse e-mail",
+      "phone": "Numéro de téléphone",
+      "optional": "(facultatif)",
+      "topic": "Votre message concerne",
+      "topicPlaceholder": "Choisissez un sujet",
+      "orderReference": "Référence de commande",
+      "orderReferenceHint": "Si vous en avez une, par exemple ORD‑7KQ2‑M9XA.",
+      "message": "Votre message",
+      "privacy": "Nous utilisons vos informations uniquement pour répondre à votre demande.",
+      "submit": "Envoyer le message",
+      "submitting": "Envoi en cours…"
+    },
+    "topics": {
+      "ORDER": "Une commande",
+      "PAYMENT": "Un paiement",
+      "SUBSCRIPTION": "Un abonnement",
+      "TECHNICAL": "Un problème technique",
+      "ACCOUNT": "Mon compte",
+      "OTHER": "Autre chose"
+    },
+    "errors": {
+      "name": "Veuillez indiquer votre nom.",
+      "email": "Veuillez indiquer une adresse e-mail valide.",
+      "phone": "Veuillez indiquer un numéro valide, ou laisser ce champ vide.",
+      "topic": "Veuillez choisir un sujet.",
+      "orderReference": "Cette référence semble incorrecte. Elle ressemble à ORD‑7KQ2‑M9XA.",
+      "message": "Veuillez écrire un message d’au moins 10 caractères.",
+      "rateLimited": "Vous avez envoyé plusieurs messages en peu de temps. Veuillez réessayer dans quelques minutes.",
+      "failed": "Votre message n’a pas pu être envoyé. Veuillez réessayer dans un instant."
+    },
+    "success": {
+      "title": "Message envoyé",
+      "text": "La référence de votre demande est <ref>{reference}</ref>. Conservez-la : elle nous aide à vous répondre plus vite. Nous vous répondrons à <mail>{email}</mail>.",
+      "another": "Envoyer un autre message"
+    },
+    "prefill": "Bonjour, je souhaite commander l’offre {plan} pour {duration}.",
+    "channels": {
+      "title": "Bon à savoir",
+      "languages": "Nous répondons en français, en anglais et en arabe.",
+      "responseTime": "{hours, plural, one {Nous répondons généralement sous # heure.} other {Nous répondons généralement sous # heures.}}",
+      "email": "E-mail",
+      "whatsapp": "WhatsApp",
+      "whatsappCta": "Discuter sur WhatsApp",
+      "whatsappText": "Bonjour, j’ai une question."
+    }
+  },
+  "Legal": {
+    "draftNotice": "Brouillon : cette page doit être complétée avec les informations légales de l’entreprise avant l’ouverture du site aux clients.",
+    "terms": {
+      "title": "Conditions générales",
+      "intro": "Ces conditions expliquent le fonctionnement de {brand} et les engagements de chaque partie.",
+      "sections": {
+        "who": {
+          "title": "Qui sommes-nous",
+          "text": "À compléter : raison sociale, forme juridique, adresse du siège, numéros de registre du commerce (RC), ICE et identifiant fiscal (IF), et coordonnées."
+        },
+        "service": {
+          "title": "Notre service",
+          "text": "À compléter : ce à quoi donnent accès les abonnements, ce que comprend chaque offre, et où le service est disponible."
+        },
+        "orders": {
+          "title": "Commandes et prix",
+          "text": "À compléter : comment une commande est passée et confirmée, les prix en MAD (TTC ou non), et la durée de validité d’une offre."
+        },
+        "payment": {
+          "title": "Paiement",
+          "text": "À compléter : les moyens de paiement acceptés (virement bancaire ; cartes quand disponibles) et la vérification des paiements."
+        },
+        "activation": {
+          "title": "Activation et durée",
+          "text": "À compléter : quand l’abonnement commence, combien de temps il dure et ce qui se passe à son terme."
+        },
+        "withdrawal": {
+          "title": "Droit de rétractation",
+          "text": "À compléter : le droit de rétractation de 7 jours prévu par la loi 31-08, et l’exception lorsque le service commence à la demande expresse du client."
+        },
+        "support": {
+          "title": "Service client et réclamations",
+          "text": "À compléter : comment nous contacter, l’adresse de réclamation et le traitement des réclamations."
+        },
+        "law": {
+          "title": "Droit applicable",
+          "text": "À compléter : le droit marocain et les tribunaux compétents."
+        }
+      }
+    },
+    "privacy": {
+      "title": "Politique de confidentialité",
+      "intro": "Cette politique explique quelles données personnelles {brand} collecte, pourquoi, et comment exercer vos droits.",
+      "sections": {
+        "controller": {
+          "title": "Responsable du traitement",
+          "text": "À compléter : la société responsable de vos données et comment la joindre."
+        },
+        "data": {
+          "title": "Données collectées",
+          "text": "À compléter : par exemple nom, adresse e-mail, téléphone, informations de commande et de paiement, et messages à l’assistance."
+        },
+        "purposes": {
+          "title": "Pourquoi nous les utilisons",
+          "text": "À compléter : gestion des commandes et des abonnements, vérification des paiements, réponse aux demandes, et sécurité."
+        },
+        "cndp": {
+          "title": "Déclaration à la CNDP",
+          "text": "À compléter : le numéro de déclaration ou d’autorisation obtenu auprès de la CNDP au titre de la loi 09-08."
+        },
+        "retention": {
+          "title": "Durée de conservation",
+          "text": "À compléter : la durée de conservation de chaque type de données."
+        },
+        "recipients": {
+          "title": "Destinataires",
+          "text": "À compléter : les prestataires (hébergement, e-mail, paiement) et tout transfert de données hors du Maroc."
+        },
+        "rights": {
+          "title": "Vos droits",
+          "text": "À compléter : vos droits d’accès, de rectification et d’opposition prévus par la loi 09-08, et comment les exercer."
+        },
+        "cookies": {
+          "title": "Cookies",
+          "text": "Ce site utilise uniquement les cookies nécessaires à son fonctionnement : votre langue, votre choix d’affichage et, une fois connecté, votre session."
+        }
+      }
+    },
+    "refunds": {
+      "title": "Politique de remboursement",
+      "intro": "Cette politique explique quand et comment une commande peut être remboursée.",
+      "sections": {
+        "eligibility": {
+          "title": "Quand un remboursement est possible",
+          "text": "À compléter : les cas ouvrant droit à un remboursement, dont le droit de rétractation prévu par la loi 31-08."
+        },
+        "request": {
+          "title": "Comment demander un remboursement",
+          "text": "À compléter : comment envoyer une demande (formulaire de contact, e-mail) et les informations à fournir, comme la référence de commande."
+        },
+        "delay": {
+          "title": "Délai de remboursement",
+          "text": "À compléter : le délai de remboursement, dans la limite légale."
+        },
+        "method": {
+          "title": "Mode de remboursement",
+          "text": "À compléter : comment l’argent est rendu (virement bancaire, ou sur la carte utilisée)."
+        }
+      }
+    }
+  },
+  "OrderStatus": {
+    "PENDING_PAYMENT": "En attente de paiement",
+    "PAYMENT_PROCESSING": "Paiement en cours",
+    "PAID": "Paiement vérifié",
+    "PROCESSING": "En traitement",
+    "ACTIVE": "Abonnement actif",
+    "EXPIRED": "Expiré",
+    "CANCELLED": "Annulé",
+    "REFUNDED": "Remboursé"
+  },
+  "Errors": {
+    "title": "Un problème est survenu",
+    "description": "Cette page n’a pas pu s’afficher. Veuillez réessayer dans un instant.",
+    "retry": "Réessayer",
+    "unavailable": "Ce contenu est momentanément indisponible. Veuillez réessayer dans un instant."
   },
   "NotFound": {
     "title": "Page introuvable",
@@ -31,6 +367,10 @@
     "resetPassword": {
       "subject": "Réinitialisez votre mot de passe",
       "body": "Bonjour {name},\n\nNous avons reçu une demande de réinitialisation du mot de passe de votre compte {brand}. Utilisez ce lien pour en choisir un nouveau :\n{url}\n\nCe lien expire dans 1 heure. Si vous n’êtes pas à l’origine de cette demande, ignorez cet e-mail : votre mot de passe ne sera pas modifié."
+    },
+    "contact": {
+      "subject": "Nous avons bien reçu votre message ({reference})",
+      "body": "Bonjour {name},\n\nMerci d’avoir contacté {brand}. La référence de votre demande est {reference}. Conservez-la : elle nous aide à vous répondre plus vite.\n\nNous vous répondrons à cette adresse e-mail.\n\nVotre message :\n{message}"
     }
   }
 }

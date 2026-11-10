@@ -4,6 +4,7 @@
  */
 import { createCredentialUser } from "../../src/server/accounts/credential-user";
 import { createDb } from "../../src/server/create-db";
+import { seedSampleContent } from "../../prisma/sample-content";
 import { resetDatabase } from "../support/db";
 import { E2E_USERS } from "./users";
 
@@ -12,6 +13,8 @@ async function main() {
   try {
     await resetDatabase(db);
     for (const user of Object.values(E2E_USERS)) await createCredentialUser(db, user);
+    // The public pages are tested with the same labelled example catalogue as development.
+    await seedSampleContent(db);
   } finally {
     await db.$disconnect();
   }

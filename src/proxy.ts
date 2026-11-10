@@ -51,6 +51,7 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  // Every page request; not API routes, Next.js internals or files with an extension.
-  matcher: ["/((?!api|_next|_vercel|.*\\..*).*)"],
+  // Every page request; not API routes, Next.js internals, generated social images
+  // (served without a file extension) or files with an extension.
+  matcher: ["/((?!api|_next|_vercel|opengraph-image|twitter-image|.*\\..*).*)"],
 };

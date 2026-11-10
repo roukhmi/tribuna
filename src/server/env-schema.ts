@@ -38,8 +38,11 @@ export const adminPathSchema = z
   .max(64, "must be at most 64 characters")
   .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, "may only contain lowercase letters, digits and single dashes")
   .refine((value) => !RESERVED_PATH_SEGMENTS.has(value), "collides with a public route")
-  // The proxy skips paths starting with "api", so such an admin path would be unreachable.
-  .refine((value) => !value.startsWith("api"), "must not start with 'api'")
+  // The proxy skips these prefixes, so such an admin path would be unreachable.
+  .refine(
+    (value) => !["api", "opengraph-image", "twitter-image"].some((prefix) => value.startsWith(prefix)),
+    "must not start with 'api', 'opengraph-image' or 'twitter-image'",
+  )
   .refine(
     (value) => !GUESSABLE_ADMIN_WORDS.test(value),
     "must not contain guessable words such as 'admin', 'panel' or 'dashboard'",
@@ -93,6 +96,13 @@ export const serverEnvSchema = z
       .optional(),
     OPENAI_API_KEY: z.string().min(1).optional(),
     OPENAI_MODEL: z.string().min(1).optional(),
+
+    /** Public support contact shown on the contact page and used for staff notifications. */
+    SUPPORT_EMAIL: z.email().optional(),
+    /** Typical reply delay shown to customers (only when set, so we never promise an invented delay). */
+    SUPPORT_RESPONSE_HOURS: z.coerce.number().int().min(1).max(168).optional(),
+    /** Show catalogue entries flagged as examples (development and previews only; keep false in production). */
+    SHOW_SAMPLE_CONTENT: booleanFromString.default(false),
   })
   .refine((env) => !env.SMTP_USER || env.SMTP_PASSWORD, {
     message: "SMTP_PASSWORD is required when SMTP_USER is set",

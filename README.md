@@ -4,8 +4,9 @@ Storefront and customer portal for streaming subscriptions: plans and checkout, 
 orders and subscriptions, an AI assistant, WhatsApp support and a hidden admin area. English, French and Arabic
 (right-to-left) from day one.
 
-**Status: Phase 1 (foundation).** The public pages are a clearly labelled placeholder. The roadmap, decisions and
-trade-offs are in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+**Status: Phases 1–3 done (in review).** The public site works in three languages, in light and dark mode: home,
+plans, about, FAQ, contact and legal drafts. Sign-in, the dashboard, checkout, the assistant and the admin screens
+come next. The roadmap, decisions and trade-offs are in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ## Requirements
 
@@ -19,12 +20,16 @@ npm install
 cp .env.example .env   # then fill in the secrets (each variable is documented in the file)
 npm run db:up          # PostgreSQL on port 5433 + Mailpit (http://localhost:8025)
 npm run db:deploy      # apply the migrations
-npm run db:seed        # roles + the first admin account (SEED_ADMIN_*)
+npm run db:seed        # roles + the first admin account (SEED_ADMIN_*), + example content if SEED_SAMPLE_CONTENT=true
 npm run dev            # http://localhost:3000  (French: /fr, Arabic: /ar)
 npm run db:down        # stop the containers when you are done
 ```
 
 The app validates its configuration at startup and stops with a clear message if anything is missing.
+
+**Example content:** in development, `SEED_SAMPLE_CONTENT=true` creates three example plans (always badged "Example")
+and starter FAQ entries, and `SHOW_SAMPLE_CONTENT=true` displays them. Keep both `false` in production: example
+plans are then never shown, even if they exist in the database.
 
 ## Scripts
 
