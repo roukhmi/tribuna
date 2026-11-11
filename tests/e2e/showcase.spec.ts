@@ -27,8 +27,8 @@ test.describe("video hero", () => {
       timeout: 13_000,
     });
 
-    await page.getByRole("button", { name: "Pause the video" }).click();
-    await expect(page.getByRole("button", { name: "Play the video" })).toBeVisible();
+    await page.getByRole("button", { name: "Pause the video", exact: true }).click();
+    await expect(page.getByRole("button", { name: "Play the video", exact: true })).toBeVisible();
     expect(
       await page.evaluate(() => document.querySelector<HTMLVideoElement>('video[src="/media/basketball.mp4"]')?.paused),
     ).toBe(true);
@@ -54,16 +54,29 @@ test.describe("video hero", () => {
     expect([...new Set(requested)]).toEqual(["/media/football.mp4"]);
   });
 
-  test("the category cards come to life under the pointer", async ({ page }) => {
+  test("the big category cards play under the pointer, or when tapped", async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto("/");
     const section = page.getByRole("region", { name: "Sport and cinema, in one place" });
     await expect(section.getByRole("heading", { level: 3 })).toHaveText(["Football", "Basketball", "Cinema"]);
-    await section.getByRole("heading", { name: "Cinema", exact: true }).hover();
-    await expect
-      .poll(() =>
-        page.evaluate(() => !document.querySelector<HTMLVideoElement>('video[src="/media/cinema-card.mp4"]')?.paused),
-      )
-      .toBe(true);
+    const isPlaying = (src: string) =>
+      page.evaluate((selector) => !document.querySelector<HTMLVideoElement>(selector)?.paused, `video[src="${src}"]`);
+
+    // The football card is the large one: twice as wide as the others.
+    const width = async (name: string) => (await section.getByRole("button", { name }).boundingBox())?.width ?? 0;
+    expect(await width("Play the video: Football")).toBeGreaterThan((await width("Play the video: Cinema")) * 1.8);
+
+    await section.getByRole("button", { name: "Play the video: Cinema" }).hover();
+    await expect.poll(() => isPlaying("/media/cinema-card.mp4")).toBe(true);
+
+    // Tapping (or Enter / Space) toggles the video, for touch screens and keyboards.
+    await page.mouse.move(0, 0);
+    await section.getByRole("button", { name: "Play the video: Basketball" }).focus();
+    await page.keyboard.press("Enter");
+    await expect(section.getByRole("button", { name: "Pause the video: Basketball" })).toBeVisible();
+    await expect.poll(() => isPlaying("/media/basketball-card.mp4")).toBe(true);
+    await page.keyboard.press("Enter");
+    await expect.poll(() => isPlaying("/media/basketball-card.mp4")).toBe(false);
   });
 });
 

@@ -57,7 +57,7 @@
     },
     "watch": {
       "title": "Le sport et le cinéma, au même endroit",
-      "subtitle": "Passez la souris sur une image pour la voir s’animer.",
+      "subtitle": "Survolez une image, ou touchez-la, pour la voir s’animer.",
       "football": {
         "title": "Football",
         "text": "Vivez chaque soir de match."
@@ -69,7 +69,9 @@
       "cinema": {
         "title": "Cinéma",
         "text": "Vos soirées cinéma, à la maison."
-      }
+      },
+      "play": "Lire la vidéo : {title}",
+      "pause": "Mettre la vidéo en pause : {title}"
     },
     "plans": {
       "title": "Choisissez votre durée",

@@ -57,7 +57,7 @@
     },
     "watch": {
       "title": "Deporte y cine, en un solo lugar",
-      "subtitle": "Pasa el puntero sobre una imagen para verla en movimiento.",
+      "subtitle": "Pasa el puntero sobre una imagen, o tócala, para verla en movimiento.",
       "football": {
         "title": "Fútbol",
         "text": "Vive cada noche de partido."
@@ -69,7 +69,9 @@
       "cinema": {
         "title": "Cine",
         "text": "Tus noches de cine, en casa."
-      }
+      },
+      "play": "Reproducir el vídeo: {title}",
+      "pause": "Pausar el vídeo: {title}"
     },
     "plans": {
       "title": "Elige la duración",
