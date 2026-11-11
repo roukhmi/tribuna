@@ -55,23 +55,42 @@
         "tracking": "Orders tracked in your account"
       }
     },
-    "watch": {
+    "rows": {
       "title": "Sport and cinema, in one place",
-      "subtitle": "Move the pointer over a picture, or tap it, to watch it come to life.",
+      "subtitle": "Move the pointer over a picture, or tap it, to watch it.",
+      "previous": "Previous: {row}",
+      "next": "Next: {row}",
+      "play": "Play the video: {title}",
+      "pause": "Pause the video: {title}",
       "football": {
         "title": "Football",
-        "text": "Feel every match night."
+        "tiles": {
+          "night-kick": "Night kick-off",
+          "on-the-ball": "On the ball",
+          "penalty": "Penalty",
+          "corner": "Corner kick",
+          "indoor": "Indoor match"
+        }
       },
       "basketball": {
         "title": "Basketball",
-        "text": "Every dunk, every last second."
+        "tiles": {
+          "dunk": "The dunk",
+          "street": "Street game",
+          "layup": "Layup",
+          "above": "From above",
+          "friends": "Game with friends"
+        }
       },
       "cinema": {
-        "title": "Cinema",
-        "text": "Your film nights, at home."
-      },
-      "play": "Play the video: {title}",
-      "pause": "Pause the video: {title}"
+        "title": "Cinema and series nights",
+        "tiles": {
+          "big-screen": "Big screen",
+          "movie-night": "Movie night",
+          "front-row": "Front row",
+          "series-home": "Series night at home"
+        }
+      }
     },
     "plans": {
       "title": "Choose your duration",

@@ -3,9 +3,9 @@ import { getTranslations } from "next-intl/server";
 import { FaqAccordion } from "@/components/faq/faq-accordion";
 import { PlanPricing } from "@/components/plans/plan-pricing";
 import { CinematicHero } from "@/components/showcase/cinematic-hero";
-import { WatchCards } from "@/components/showcase/watch-cards";
+import { ContentRows } from "@/components/showcase/content-rows";
 import { buttonVariants } from "@/components/ui/button";
-import { WATCH_CARDS } from "@/config/media";
+import { CONTENT_ROWS } from "@/config/media";
 import type { FaqCategoryView } from "@/features/faq/queries";
 import type { PlanView } from "@/features/plans/pricing";
 import type { Locale } from "@/i18n/config";
@@ -54,20 +54,25 @@ export async function Hero() {
   );
 }
 
-/** "Sport and cinema": the three kinds of content, as video cards. */
+/** "Sport and cinema": streaming-style rows of video tiles (football, basketball, cinema and series). */
 export async function WatchSection() {
-  const t = await getTranslations("Home.watch");
-  const cards = WATCH_CARDS.map((card) => ({
-    ...card,
-    title: t(`${card.key}.title`),
-    text: t(`${card.key}.text`),
+  const t = await getTranslations("Home.rows");
+  const rows = CONTENT_ROWS.map((row) => ({
+    key: row.key,
+    light: row.light,
+    title: t(`${row.key}.title`),
+    tiles: row.tiles.map((tile) => ({
+      ...tile,
+      // Each row's tile keys are typed by its own message namespace.
+      title: t(`${row.key}.tiles.${tile.key}` as Parameters<typeof t>[0]),
+    })),
   }));
 
   return (
-    <section aria-labelledby="watch-title" className="page-container pt-20 sm:pt-28">
+    <section aria-labelledby="watch-title" className="page-container pt-16 sm:pt-24">
       <SectionHeading id="watch-title" title={t("title")} description={t("subtitle")} />
-      <div className="mt-10">
-        <WatchCards items={cards} />
+      <div className="mt-8">
+        <ContentRows rows={rows} />
       </div>
     </section>
   );

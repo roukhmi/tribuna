@@ -114,7 +114,7 @@ export function CinematicHero({ children }: { children: ReactNode }) {
       </div>
 
       <div className="page-container flex min-h-[min(calc(100svh-4rem),46rem)] flex-col justify-end gap-10 pt-20 pb-10 sm:pt-28 sm:pb-12 lg:flex-row lg:items-end lg:justify-between lg:gap-12">
-        <div className="max-w-2xl">
+        <div className="hero-copy max-w-2xl">
           <p
             aria-hidden="true"
             className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-sm font-semibold backdrop-blur-sm"

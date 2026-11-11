@@ -55,23 +55,42 @@
         "tracking": "Seguimiento de pedidos en tu cuenta"
       }
     },
-    "watch": {
+    "rows": {
       "title": "Deporte y cine, en un solo lugar",
-      "subtitle": "Pasa el puntero sobre una imagen, o tócala, para verla en movimiento.",
+      "subtitle": "Pasa el puntero sobre una imagen, o tócala, para verla.",
+      "previous": "Anterior: {row}",
+      "next": "Siguiente: {row}",
+      "play": "Reproducir el vídeo: {title}",
+      "pause": "Pausar el vídeo: {title}",
       "football": {
         "title": "Fútbol",
-        "text": "Vive cada noche de partido."
+        "tiles": {
+          "night-kick": "Saque inicial nocturno",
+          "on-the-ball": "Balón en los pies",
+          "penalty": "Penalti",
+          "corner": "Saque de esquina",
+          "indoor": "Partido en pista cubierta"
+        }
       },
       "basketball": {
         "title": "Baloncesto",
-        "text": "Cada mate, cada último segundo."
+        "tiles": {
+          "dunk": "El mate",
+          "street": "Partido callejero",
+          "layup": "Bandeja",
+          "above": "Desde el cielo",
+          "friends": "Partido entre amigos"
+        }
       },
       "cinema": {
-        "title": "Cine",
-        "text": "Tus noches de cine, en casa."
-      },
-      "play": "Reproducir el vídeo: {title}",
-      "pause": "Pausar el vídeo: {title}"
+        "title": "Noches de cine y series",
+        "tiles": {
+          "big-screen": "Pantalla grande",
+          "movie-night": "Noche de cine",
+          "front-row": "Primera fila",
+          "series-home": "Noche de series en casa"
+        }
+      }
     },
     "plans": {
       "title": "Elige la duración",

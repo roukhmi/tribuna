@@ -55,23 +55,42 @@
         "tracking": "Commandes suivies dans votre compte"
       }
     },
-    "watch": {
+    "rows": {
       "title": "Le sport et le cinéma, au même endroit",
-      "subtitle": "Survolez une image, ou touchez-la, pour la voir s’animer.",
+      "subtitle": "Survolez une image, ou touchez-la, pour la regarder.",
+      "previous": "Précédent : {row}",
+      "next": "Suivant : {row}",
+      "play": "Lire la vidéo : {title}",
+      "pause": "Mettre la vidéo en pause : {title}",
       "football": {
         "title": "Football",
-        "text": "Vivez chaque soir de match."
+        "tiles": {
+          "night-kick": "Coup d’envoi de nuit",
+          "on-the-ball": "Ballon au pied",
+          "penalty": "Penalty",
+          "corner": "Corner",
+          "indoor": "Match en salle"
+        }
       },
       "basketball": {
         "title": "Basket",
-        "text": "Chaque dunk, chaque dernière seconde."
+        "tiles": {
+          "dunk": "Le dunk",
+          "street": "Match de rue",
+          "layup": "Double pas",
+          "above": "Vu du ciel",
+          "friends": "Match entre amis"
+        }
       },
       "cinema": {
-        "title": "Cinéma",
-        "text": "Vos soirées cinéma, à la maison."
-      },
-      "play": "Lire la vidéo : {title}",
-      "pause": "Mettre la vidéo en pause : {title}"
+        "title": "Soirées cinéma et séries",
+        "tiles": {
+          "big-screen": "Grand écran",
+          "movie-night": "Soirée cinéma",
+          "front-row": "Premier rang",
+          "series-home": "Soirée séries à la maison"
+        }
+      }
     },
     "plans": {
       "title": "Choisissez votre durée",
