@@ -286,7 +286,19 @@
   }
 }
 
+/* Hero playlist: fills while a video plays, then the next one starts. */
+@keyframes hero-progress {
+  from {
+    transform: scaleX(0);
+  }
+}
+
 @layer components {
+  .hero-progress {
+    transform-origin: left;
+    animation: hero-progress 8s linear forwards;
+  }
+
   @media (prefers-reduced-motion: no-preference) {
     @supports (animation-timeline: view()) {
       .reveal {

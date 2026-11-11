@@ -55,6 +55,22 @@
         "tracking": "Commandes suivies dans votre compte"
       }
     },
+    "watch": {
+      "title": "Le sport et le cinéma, au même endroit",
+      "subtitle": "Passez la souris sur une image pour la voir s’animer.",
+      "football": {
+        "title": "Football",
+        "text": "Vivez chaque soir de match."
+      },
+      "basketball": {
+        "title": "Basket",
+        "text": "Chaque dunk, chaque dernière seconde."
+      },
+      "cinema": {
+        "title": "Cinéma",
+        "text": "Vos soirées cinéma, à la maison."
+      }
+    },
     "plans": {
       "title": "Choisissez votre durée",
       "subtitle": "Le même abonnement pour chaque durée. Plus elle est longue, moins vous payez par mois.",
@@ -107,21 +123,19 @@
     }
   },
   "Showcase": {
-    "label": "Aperçu animé",
-    "choose": "Choisir un aperçu",
-    "pause": "Mettre l’animation en pause",
-    "play": "Lancer l’animation",
+    "label": "Aperçu vidéo",
+    "choose": "Choisir une vidéo",
+    "pause": "Mettre la vidéo en pause",
+    "play": "Lire la vidéo",
     "scenes": {
       "football": "Football",
       "basketball": "Basket",
-      "tennis": "Tennis",
       "cinema": "Cinéma"
     },
     "descriptions": {
-      "football": "Illustration d’un match de football sous les projecteurs",
-      "basketball": "Illustration d’un match de basket",
-      "tennis": "Illustration d’un échange de tennis",
-      "cinema": "Illustration d’une scène de film au coucher du soleil"
+      "football": "Vidéo : un ballon frappé sur un terrain, la nuit",
+      "basketball": "Vidéo : un joueur de basket qui marque un dunk",
+      "cinema": "Vidéo : un public devant un film au cinéma"
     }
   },
   "Plans": {

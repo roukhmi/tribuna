@@ -55,6 +55,22 @@
         "tracking": "Orders tracked in your account"
       }
     },
+    "watch": {
+      "title": "Sport and cinema, in one place",
+      "subtitle": "Move the pointer over a picture to see it come to life.",
+      "football": {
+        "title": "Football",
+        "text": "Feel every match night."
+      },
+      "basketball": {
+        "title": "Basketball",
+        "text": "Every dunk, every last second."
+      },
+      "cinema": {
+        "title": "Cinema",
+        "text": "Your film nights, at home."
+      }
+    },
     "plans": {
       "title": "Choose your duration",
       "subtitle": "The same subscription for every duration. The longer it lasts, the less you pay per month.",
@@ -107,21 +123,19 @@
     }
   },
   "Showcase": {
-    "label": "Animated preview",
-    "choose": "Choose a preview",
-    "pause": "Pause the animation",
-    "play": "Play the animation",
+    "label": "Video preview",
+    "choose": "Choose a video",
+    "pause": "Pause the video",
+    "play": "Play the video",
     "scenes": {
       "football": "Football",
       "basketball": "Basketball",
-      "tennis": "Tennis",
       "cinema": "Cinema"
     },
     "descriptions": {
-      "football": "Illustration of a football match under floodlights",
-      "basketball": "Illustration of a basketball game",
-      "tennis": "Illustration of a tennis rally",
-      "cinema": "Illustration of a film scene at sunset"
+      "football": "Video: a football kicked on a pitch at night",
+      "basketball": "Video: a basketball player dunking",
+      "cinema": "Video: an audience watching a film in a cinema"
     }
   },
   "Plans": {

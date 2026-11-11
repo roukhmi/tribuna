@@ -3,7 +3,7 @@
 Storefront and customer portal for streaming subscriptions: plans and checkout, a customer dashboard to track
 orders and subscriptions, an AI assistant, WhatsApp support and a hidden admin area. English, French and Spanish.
 
-**Status: Phases 1–4 done (in review).** The public site (home with an animated preview, plans, about, FAQ, contact,
+**Status: Phases 1–4 done (in review).** The public site (home with a video hero, plans, about, FAQ, contact,
 legal drafts), accounts (sign-up with email confirmation, sign-in, password reset), checkout by bank transfer and the
 customer area with order tracking work in three languages, in light and dark mode. The admin screens (verifying
 transfers, activation), card payment and the assistant come next. The roadmap, decisions and trade-offs are in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).

@@ -2,8 +2,10 @@ import { ArrowRight, Check } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { FaqAccordion } from "@/components/faq/faq-accordion";
 import { PlanPricing } from "@/components/plans/plan-pricing";
-import { HeroShowcase } from "@/components/showcase/hero-showcase";
+import { CinematicHero } from "@/components/showcase/cinematic-hero";
+import { WatchCards } from "@/components/showcase/watch-cards";
 import { buttonVariants } from "@/components/ui/button";
+import { WATCH_CARDS } from "@/config/media";
 import type { FaqCategoryView } from "@/features/faq/queries";
 import type { PlanView } from "@/features/plans/pricing";
 import type { Locale } from "@/i18n/config";
@@ -18,36 +20,54 @@ export async function Hero() {
   const t = await getTranslations("Home.hero");
   const points = [t("points.price"), t("points.renewal"), t("points.tracking")];
 
+  // The hero is always dark (it sits on a video), so its text uses fixed light colours.
   return (
-    <section className="border-b floodlight">
-      <div className="page-container grid items-center gap-12 py-14 sm:py-20 lg:grid-cols-[1fr_1.12fr] lg:gap-14 lg:py-24">
-        <div>
-          <h1 className="text-4xl leading-[1.05] font-bold tracking-tight sm:text-5xl lg:text-[3.5rem]">
-            {t("title")}
-          </h1>
-          <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground sm:text-xl">{t("description")}</p>
-          <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-            <Link href="/plans" className={buttonVariants({ size: "xl" })}>
-              {t("primaryCta")}
-              <ArrowRight aria-hidden="true" className="size-5" />
-            </Link>
-            <Link
-              href={{ pathname: "/", hash: "how-it-works" }}
-              className={buttonVariants({ size: "xl", variant: "outline" })}
-            >
-              {t("secondaryCta")}
-            </Link>
-          </div>
-          <ul className="mt-10 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-x-6">
-            {points.map((point) => (
-              <li key={point} className="flex items-center gap-2 text-[0.9375rem] font-medium text-muted-foreground">
-                <Check aria-hidden="true" className="size-4 shrink-0 text-brand-text" />
-                {point}
-              </li>
-            ))}
-          </ul>
-        </div>
-        <HeroShowcase />
+    <CinematicHero>
+      <h1 className="text-4xl leading-[1.05] font-bold tracking-tight text-balance sm:text-5xl lg:text-6xl">
+        {t("title")}
+      </h1>
+      <p className="mt-5 max-w-xl text-lg leading-relaxed text-white/85 sm:text-xl">{t("description")}</p>
+      <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+        <Link href="/plans" className={buttonVariants({ size: "xl" })}>
+          {t("primaryCta")}
+          <ArrowRight aria-hidden="true" className="size-5" />
+        </Link>
+        <Link
+          href={{ pathname: "/", hash: "how-it-works" }}
+          className={cn(
+            buttonVariants({ size: "xl", variant: "ghost" }),
+            "border border-white/30 bg-white/10 text-white backdrop-blur-sm hover:bg-white/20 hover:text-white",
+          )}
+        >
+          {t("secondaryCta")}
+        </Link>
+      </div>
+      <ul className="mt-8 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:gap-x-6">
+        {points.map((point) => (
+          <li key={point} className="flex items-center gap-2 text-[0.9375rem] font-medium text-white/85">
+            <Check aria-hidden="true" className="size-4 shrink-0 text-primary" />
+            {point}
+          </li>
+        ))}
+      </ul>
+    </CinematicHero>
+  );
+}
+
+/** "Sport and cinema": the three kinds of content, as video cards. */
+export async function WatchSection() {
+  const t = await getTranslations("Home.watch");
+  const cards = WATCH_CARDS.map((card) => ({
+    ...card,
+    title: t(`${card.key}.title`),
+    text: t(`${card.key}.text`),
+  }));
+
+  return (
+    <section aria-labelledby="watch-title" className="page-container pt-20 sm:pt-28">
+      <SectionHeading id="watch-title" title={t("title")} description={t("subtitle")} />
+      <div className="mt-10">
+        <WatchCards items={cards} />
       </div>
     </section>
   );

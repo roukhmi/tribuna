@@ -55,6 +55,22 @@
         "tracking": "Seguimiento de pedidos en tu cuenta"
       }
     },
+    "watch": {
+      "title": "Deporte y cine, en un solo lugar",
+      "subtitle": "Pasa el puntero sobre una imagen para verla en movimiento.",
+      "football": {
+        "title": "Fútbol",
+        "text": "Vive cada noche de partido."
+      },
+      "basketball": {
+        "title": "Baloncesto",
+        "text": "Cada mate, cada último segundo."
+      },
+      "cinema": {
+        "title": "Cine",
+        "text": "Tus noches de cine, en casa."
+      }
+    },
     "plans": {
       "title": "Elige la duración",
       "subtitle": "La misma suscripción, sea cual sea la duración. Cuanto más larga, menos pagas al mes.",
@@ -107,21 +123,19 @@
     }
   },
   "Showcase": {
-    "label": "Vista previa animada",
-    "choose": "Elegir una vista previa",
-    "pause": "Pausar la animación",
-    "play": "Reproducir la animación",
+    "label": "Vista previa en vídeo",
+    "choose": "Elegir un vídeo",
+    "pause": "Pausar el vídeo",
+    "play": "Reproducir el vídeo",
     "scenes": {
       "football": "Fútbol",
       "basketball": "Baloncesto",
-      "tennis": "Tenis",
       "cinema": "Cine"
     },
     "descriptions": {
-      "football": "Ilustración de un partido de fútbol bajo los focos",
-      "basketball": "Ilustración de un partido de baloncesto",
-      "tennis": "Ilustración de un peloteo de tenis",
-      "cinema": "Ilustración de una escena de película al atardecer"
+      "football": "Vídeo: un balón golpeado en un campo, de noche",
+      "basketball": "Vídeo: un jugador de baloncesto haciendo un mate",
+      "cinema": "Vídeo: un público viendo una película en el cine"
     }
   },
   "Plans": {
