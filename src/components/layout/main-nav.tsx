@@ -25,7 +25,7 @@ export function MainNav({ className }: { className?: string }) {
                 href={item.href}
                 aria-current={current ? "page" : undefined}
                 className={cn(
-                  "relative inline-flex min-h-11 items-center rounded-lg px-3 text-[0.9375rem] font-semibold text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50",
+                  "relative inline-flex min-h-11 items-center rounded-lg px-3 text-[0.9375rem] font-semibold whitespace-nowrap text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50",
                   current &&
                     "text-foreground after:absolute after:inset-x-3 after:bottom-1.5 after:h-0.5 after:rounded-full after:bg-primary",
                 )}

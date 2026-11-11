@@ -50,7 +50,7 @@ export async function createOrder(db: Db, options: OrderOptions) {
     amount = 9900,
     currency = "MAD",
   } = options;
-  const name = { en: "Test plan", fr: "Offre test", ar: "باقة تجريبية" };
+  const name = { en: "Test plan", fr: "Offre test", es: "Plan de prueba" };
   const plan = await db.plan.create({
     data: {
       slug: `test-plan-${randomUUID().slice(0, 8)}`,

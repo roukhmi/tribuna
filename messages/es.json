@@ -1,0 +1,617 @@
+{
+  "Metadata": {
+    "title": "{brand} — Suscripciones de streaming de deporte y cine",
+    "description": "Partidos y películas con una sola suscripción: elige 1, 3, 6 o 12 meses, consulta el precio total antes de hacer tu pedido y síguelo desde tu cuenta."
+  },
+  "Common": {
+    "skipToContent": "Ir al contenido principal",
+    "languageSwitcher": "Elegir idioma",
+    "language": "Idioma",
+    "menu": "Menú",
+    "openMenu": "Abrir el menú",
+    "closeMenu": "Cerrar el menú",
+    "copy": "Copiar",
+    "copied": "Copiado",
+    "copyValue": "Copiar: {label}"
+  },
+  "Theme": {
+    "label": "Aspecto",
+    "current": "Aspecto: {theme}",
+    "light": "Claro",
+    "dark": "Oscuro",
+    "system": "Automático"
+  },
+  "Nav": {
+    "main": "Navegación principal",
+    "plans": "Planes",
+    "howItWorks": "Cómo funciona",
+    "faq": "FAQ",
+    "about": "Quiénes somos",
+    "contact": "Contacto",
+    "explorePlans": "Ver planes",
+    "signIn": "Iniciar sesión",
+    "account": "Mi cuenta"
+  },
+  "Footer": {
+    "tagline": "Partidos y películas con una suscripción sencilla: precios claros, pagos verificados y ayuda en tu idioma.",
+    "payment": "Pago por transferencia bancaria. El pago con tarjeta llegará pronto.",
+    "service": "Servicio",
+    "company": "Empresa",
+    "legal": "Información legal",
+    "terms": "Condiciones generales",
+    "privacy": "Política de privacidad",
+    "refunds": "Política de reembolso",
+    "rights": "© {year} {legalName}. Todos los derechos reservados."
+  },
+  "Home": {
+    "hero": {
+      "title": "Partidos y películas, una suscripción sencilla.",
+      "description": "Elige 1, 3, 6 o 12 meses. Ves el precio total antes de hacer tu pedido, pagas por transferencia bancaria y sigues cada paso desde tu cuenta.",
+      "primaryCta": "Ver los planes",
+      "secondaryCta": "Cómo funciona",
+      "points": {
+        "price": "Precio total visible antes de pedir",
+        "renewal": "Sin renovación automática",
+        "tracking": "Seguimiento de pedidos en tu cuenta"
+      }
+    },
+    "plans": {
+      "title": "Elige la duración",
+      "subtitle": "La misma suscripción, sea cual sea la duración. Cuanto más larga, menos pagas al mes.",
+      "cta": "Detalles de los planes"
+    },
+    "steps": {
+      "title": "Cómo funciona",
+      "subtitle": "Cuatro pasos y una sola referencia que acompaña tu pedido de principio a fin.",
+      "choose": {
+        "title": "Elige una duración",
+        "text": "Escoge 1, 3, 6 o 12 meses y crea tu cuenta."
+      },
+      "pay": {
+        "title": "Paga por transferencia bancaria",
+        "text": "Escribe la referencia del pedido en el concepto de la transferencia."
+      },
+      "verify": {
+        "title": "Verificamos tu pago",
+        "text": "Nuestro equipo comprueba tu transferencia y la confirma en tu cuenta."
+      },
+      "activate": {
+        "title": "Empieza tu suscripción",
+        "text": "Sigue la activación y consulta en tu cuenta la fecha en que termina."
+      }
+    },
+    "promises": {
+      "title": "Con lo que puedes contar",
+      "price": {
+        "title": "Un solo precio, visible antes de pedir",
+        "text": "Ves el total de todo el periodo antes de hacer tu pedido. Sin costes ocultos y sin renovación automática."
+      },
+      "tracking": {
+        "title": "Seguimiento de cada pedido",
+        "text": "Cada pedido tiene su propia referencia y un estado claro en tu cuenta, desde el pago hasta la activación."
+      },
+      "help": {
+        "title": "Ayuda en tu idioma",
+        "text": "Escríbenos en español, francés o inglés: una persona de nuestro equipo responde a cada mensaje."
+      }
+    },
+    "faq": {
+      "title": "Preguntas frecuentes",
+      "subtitle": "Respuestas rápidas sobre los planes, el pago y la asistencia.",
+      "cta": "Ver todas las preguntas"
+    },
+    "support": {
+      "title": "¿Tienes alguna duda antes de hacer tu pedido?",
+      "text": "Escríbenos y recibirás al momento una referencia de solicitud. Te respondemos por correo electrónico.",
+      "cta": "Contacta con nosotros"
+    }
+  },
+  "Showcase": {
+    "label": "Vista previa animada",
+    "choose": "Elegir una vista previa",
+    "pause": "Pausar la animación",
+    "play": "Reproducir la animación",
+    "scenes": {
+      "football": "Fútbol",
+      "basketball": "Baloncesto",
+      "tennis": "Tenis",
+      "cinema": "Cine"
+    },
+    "descriptions": {
+      "football": "Ilustración de un partido de fútbol bajo los focos",
+      "basketball": "Ilustración de un partido de baloncesto",
+      "tennis": "Ilustración de un peloteo de tenis",
+      "cinema": "Ilustración de una escena de película al atardecer"
+    }
+  },
+  "Plans": {
+    "metaTitle": "Planes y precios",
+    "metaDescription": "Una suscripción, cuatro duraciones: 1, 3, 6 o 12 meses. Consulta el precio total y el equivalente mensual antes de hacer tu pedido.",
+    "title": "Planes y precios",
+    "subtitle": "Una suscripción, cuatro duraciones. El precio que ves es el total de todo el periodo.",
+    "duration": "Duración de la suscripción",
+    "months": "{count, plural, one {# mes} other {# meses}}",
+    "perMonth": "unos {amount} al mes",
+    "perMonthExact": "{amount} al mes",
+    "saving": "Un {percent, number, percent} menos que pagando mes a mes",
+    "oneTime": "Un solo pago, sin renovación automática",
+    "bestValue": "Mayor ahorro",
+    "selected": "Seleccionado",
+    "choose": "Elegir {duration}",
+    "includedTitle": "Incluido en todas las duraciones",
+    "pricesNote": "Precios en {currency}. Siempre ves el total antes de pagar.",
+    "paymentNote": "Pagas por transferencia bancaria después de hacer tu pedido. El pago con tarjeta llegará pronto.",
+    "empty": "Nuestros planes estarán disponibles muy pronto.",
+    "faqTitle": "Preguntas sobre los planes y el pago"
+  },
+  "About": {
+    "metaTitle": "Quiénes somos",
+    "metaDescription": "Quiénes somos, cómo trabajamos y qué puedes esperar de {brand}.",
+    "title": "Streaming sin sorpresas",
+    "intro": "{brand} vende suscripciones de streaming con una promesa sencilla: precios claros, pagos verificados y una asistencia que de verdad te atiende.",
+    "valuesTitle": "Nuestros compromisos",
+    "values": {
+      "transparency": {
+        "title": "Transparencia",
+        "text": "Antes de pagar, siempre ves qué incluye cada plan, cuánto dura y su precio total."
+      },
+      "reliability": {
+        "title": "Fiabilidad",
+        "text": "Nuestro equipo verifica cada pago y puedes seguir cada pedido paso a paso."
+      },
+      "respect": {
+        "title": "Respeto",
+        "text": "Te respondemos en tu idioma, solo te pedimos la información necesaria y la guardamos de forma segura."
+      }
+    },
+    "howTitle": "Cómo trabajamos",
+    "how1": "Cuando haces un pedido, recibes una referencia que lo acompaña de principio a fin. Nuestro equipo verifica tu pago, activa tu suscripción y te mantiene al tanto de cada paso.",
+    "how2": "Si algo no está claro, escríbenos cuando quieras: en español, francés o inglés, una persona de nuestro equipo te responderá.",
+    "ctaTitle": "¿Tienes alguna duda antes de elegir?",
+    "cta": "Habla con nosotros"
+  },
+  "Faq": {
+    "metaTitle": "Preguntas frecuentes",
+    "metaDescription": "Respuestas sobre los planes, el pago, los pedidos y la asistencia.",
+    "title": "Preguntas frecuentes",
+    "subtitle": "Encuentra respuestas rápidas sobre los planes, el pago y la asistencia.",
+    "searchLabel": "Buscar en las preguntas",
+    "searchPlaceholder": "Por ejemplo: transferencia",
+    "resultCount": "{count, plural, =0 {No se ha encontrado ninguna pregunta} one {Se ha encontrado # pregunta} other {Se han encontrado # preguntas}}",
+    "categories": "Categorías de preguntas",
+    "noResults": "Ninguna pregunta coincide con tu búsqueda. Prueba con otra palabra o contacta con nosotros.",
+    "empty": "Pronto publicaremos aquí las preguntas y respuestas.",
+    "stillTitle": "¿Te queda alguna duda?",
+    "stillText": "Escríbenos: recibirás al momento una referencia de solicitud.",
+    "contactCta": "Contactar con asistencia"
+  },
+  "Contact": {
+    "metaTitle": "Contactar con asistencia",
+    "metaDescription": "Envíanos un mensaje y recibe al momento una referencia de solicitud.",
+    "title": "Contactar con asistencia",
+    "subtitle": "Envíanos un mensaje. Recibirás al momento una referencia de solicitud y, después, nuestra respuesta por correo electrónico.",
+    "form": {
+      "name": "Nombre y apellidos",
+      "email": "Correo electrónico",
+      "phone": "Número de teléfono",
+      "optional": "(opcional)",
+      "topic": "Tu mensaje trata sobre",
+      "topicPlaceholder": "Elige un tema",
+      "orderReference": "Referencia del pedido",
+      "orderReferenceHint": "Si tienes una (por ejemplo, ORD‑7KQ2‑M9XA).",
+      "message": "Tu mensaje",
+      "privacy": "Solo usamos tus datos para responder a tu solicitud.",
+      "submit": "Enviar mensaje",
+      "submitting": "Enviando…"
+    },
+    "topics": {
+      "ORDER": "Un pedido",
+      "PAYMENT": "Un pago",
+      "SUBSCRIPTION": "Una suscripción",
+      "TECHNICAL": "Un problema técnico",
+      "ACCOUNT": "Mi cuenta",
+      "OTHER": "Otra cosa"
+    },
+    "errors": {
+      "name": "Introduce tu nombre.",
+      "email": "Introduce un correo electrónico válido.",
+      "phone": "Introduce un número de teléfono válido o deja este campo vacío.",
+      "topic": "Elige un tema.",
+      "orderReference": "Esta referencia no parece correcta. Las referencias tienen este formato: ORD‑7KQ2‑M9XA.",
+      "message": "Escribe un mensaje de al menos 10 caracteres.",
+      "rateLimited": "Has enviado varios mensajes en poco tiempo. Vuelve a intentarlo dentro de unos minutos.",
+      "failed": "No se ha podido enviar tu mensaje. Vuelve a intentarlo en un momento."
+    },
+    "success": {
+      "title": "Mensaje enviado",
+      "text": "La referencia de tu solicitud es <ref>{reference}</ref>. Guárdala: nos ayuda a responderte más rápido. Te escribiremos a <mail>{email}</mail>.",
+      "another": "Enviar otro mensaje"
+    },
+    "channels": {
+      "title": "Información útil",
+      "languages": "Respondemos en español, francés e inglés.",
+      "responseTime": "{hours, plural, one {Normalmente respondemos en menos de # hora.} other {Normalmente respondemos en menos de # horas.}}",
+      "email": "Correo electrónico",
+      "whatsapp": "WhatsApp",
+      "whatsappCta": "Escríbenos por WhatsApp",
+      "whatsappText": "Hola, tengo una pregunta."
+    }
+  },
+  "Legal": {
+    "draftNotice": "Borrador: hay que completar esta página con la información legal de la empresa antes de abrir el sitio a los clientes.",
+    "terms": {
+      "title": "Condiciones generales",
+      "intro": "Estas condiciones explican cómo funciona {brand} y a qué se compromete cada parte.",
+      "sections": {
+        "who": {
+          "title": "Quiénes somos",
+          "text": "Por completar: razón social, forma jurídica, domicilio social, números de registro mercantil (RC), ICE e identificación fiscal (IF), y datos de contacto."
+        },
+        "service": {
+          "title": "Nuestro servicio",
+          "text": "Por completar: a qué dan acceso las suscripciones, qué incluye cada plan y dónde está disponible el servicio."
+        },
+        "orders": {
+          "title": "Pedidos y precios",
+          "text": "Por completar: cómo se hace y se confirma un pedido, los precios y su moneda (con impuestos incluidos o no) y durante cuánto tiempo es válida una oferta."
+        },
+        "payment": {
+          "title": "Pago",
+          "text": "Por completar: los métodos de pago aceptados (transferencia bancaria; tarjetas cuando estén disponibles) y cómo se verifican los pagos."
+        },
+        "activation": {
+          "title": "Activación y duración",
+          "text": "Por completar: cuándo empieza la suscripción, cuánto dura y qué ocurre cuando termina."
+        },
+        "withdrawal": {
+          "title": "Derecho de desistimiento",
+          "text": "Por completar: el derecho de desistimiento de 7 días previsto en la ley 31-08 y la excepción cuando el servicio empieza a petición expresa del cliente."
+        },
+        "support": {
+          "title": "Atención al cliente y reclamaciones",
+          "text": "Por completar: cómo contactar con nosotros, la dirección para reclamaciones y cómo se tramitan las reclamaciones."
+        },
+        "law": {
+          "title": "Legislación aplicable",
+          "text": "Por completar: la legislación marroquí y los tribunales competentes."
+        }
+      }
+    },
+    "privacy": {
+      "title": "Política de privacidad",
+      "intro": "Esta política explica qué datos personales recoge {brand}, por qué y cómo puedes ejercer tus derechos.",
+      "sections": {
+        "controller": {
+          "title": "Responsable del tratamiento",
+          "text": "Por completar: la empresa responsable de tus datos y cómo contactar con ella."
+        },
+        "data": {
+          "title": "Datos que recogemos",
+          "text": "Por completar: por ejemplo, nombre, correo electrónico, número de teléfono, datos de pedidos y de pago, y mensajes enviados a la asistencia."
+        },
+        "purposes": {
+          "title": "Para qué los usamos",
+          "text": "Por completar: gestión de pedidos y suscripciones, verificación de pagos, respuesta a las solicitudes y seguridad."
+        },
+        "cndp": {
+          "title": "Declaración ante la CNDP",
+          "text": "Por completar: el número de declaración o de autorización obtenido de la CNDP conforme a la ley 09-08."
+        },
+        "retention": {
+          "title": "Cuánto tiempo los conservamos",
+          "text": "Por completar: el plazo de conservación de cada tipo de datos."
+        },
+        "recipients": {
+          "title": "Quién los recibe",
+          "text": "Por completar: los proveedores de servicios (alojamiento, correo electrónico, pago) y cualquier transferencia de datos fuera de Marruecos."
+        },
+        "rights": {
+          "title": "Tus derechos",
+          "text": "Por completar: tus derechos de acceso, rectificación y oposición previstos en la ley 09-08, y cómo ejercerlos."
+        },
+        "cookies": {
+          "title": "Cookies",
+          "text": "Este sitio solo usa las cookies necesarias para funcionar: tu idioma, el aspecto que elijas y, cuando entras en tu cuenta, tu sesión."
+        }
+      }
+    },
+    "refunds": {
+      "title": "Política de reembolso",
+      "intro": "Esta política explica cuándo y cómo se puede reembolsar un pedido.",
+      "sections": {
+        "eligibility": {
+          "title": "Cuándo es posible un reembolso",
+          "text": "Por completar: los casos que dan derecho a un reembolso, incluido el derecho de desistimiento previsto en la ley 31-08."
+        },
+        "request": {
+          "title": "Cómo pedir un reembolso",
+          "text": "Por completar: cómo enviar una solicitud (formulario de contacto, correo electrónico) y qué información hay que facilitar, como la referencia del pedido."
+        },
+        "delay": {
+          "title": "Plazo de reembolso",
+          "text": "Por completar: el plazo necesario para reembolsar, dentro del límite legal."
+        },
+        "method": {
+          "title": "Forma de reembolso",
+          "text": "Por completar: cómo se devuelve el dinero (por transferencia bancaria o en la tarjeta utilizada)."
+        }
+      }
+    }
+  },
+  "OrderStatus": {
+    "PENDING_PAYMENT": "Pendiente de pago",
+    "PAYMENT_PROCESSING": "Pago en revisión",
+    "PAID": "Pago verificado",
+    "PROCESSING": "Activación en curso",
+    "ACTIVE": "Activa",
+    "EXPIRED": "Caducada",
+    "CANCELLED": "Cancelado",
+    "REFUNDED": "Reembolsado"
+  },
+  "Auth": {
+    "fields": {
+      "name": "Nombre y apellidos",
+      "email": "Correo electrónico",
+      "password": "Contraseña",
+      "newPassword": "Nueva contraseña",
+      "confirmPassword": "Confirma la nueva contraseña",
+      "passwordHint": "Al menos 10 caracteres.",
+      "showPassword": "Mostrar contraseña",
+      "hidePassword": "Ocultar contraseña"
+    },
+    "errors": {
+      "name": "Introduce tu nombre.",
+      "email": "Introduce un correo electrónico válido.",
+      "password": "Introduce tu contraseña.",
+      "passwordLength": "Tu contraseña debe tener entre 10 y 128 caracteres.",
+      "passwordMismatch": "Las dos contraseñas no coinciden.",
+      "invalidCredentials": "El correo electrónico o la contraseña no son correctos.",
+      "emailNotVerified": "Primero confirma tu correo electrónico. Te hemos enviado un nuevo enlace de confirmación.",
+      "rateLimited": "Demasiados intentos. Espera unos minutos y vuelve a intentarlo.",
+      "invalidLink": "Este enlace no es válido o ha caducado.",
+      "failed": "Algo ha salido mal. Vuelve a intentarlo en un momento."
+    },
+    "signIn": {
+      "metaTitle": "Iniciar sesión",
+      "title": "Iniciar sesión",
+      "subtitle": "Sigue tus pedidos y tu suscripción.",
+      "continue": "Inicia sesión para continuar.",
+      "submit": "Iniciar sesión",
+      "submitting": "Iniciando sesión…",
+      "forgot": "¿Has olvidado tu contraseña?",
+      "noAccount": "¿Aún no tienes cuenta?",
+      "createAccount": "Crear una cuenta",
+      "passwordChanged": "Tu contraseña se ha cambiado. Ya puedes iniciar sesión con la nueva."
+    },
+    "signUp": {
+      "metaTitle": "Crear una cuenta",
+      "title": "Crea tu cuenta",
+      "subtitle": "Necesitas una cuenta para hacer pedidos y seguir tu suscripción.",
+      "submit": "Crear mi cuenta",
+      "submitting": "Creando tu cuenta…",
+      "terms": "Al crear una cuenta, aceptas nuestras <terms>condiciones generales</terms> y nuestra <privacy>política de privacidad</privacy>.",
+      "haveAccount": "¿Ya tienes una cuenta?",
+      "signIn": "Iniciar sesión",
+      "checkTitle": "Revisa tu bandeja de entrada",
+      "checkText": "Te hemos enviado un correo electrónico a <mail>{email}</mail>. Abre el enlace que contiene para activar tu cuenta.",
+      "checkHint": "El enlace caduca en 24 horas. ¿No te ha llegado nada? Revisa la carpeta de spam o inicia sesión para recibir un enlace nuevo."
+    },
+    "forgot": {
+      "metaTitle": "Contraseña olvidada",
+      "title": "Restablece tu contraseña",
+      "subtitle": "Introduce tu correo electrónico y te enviaremos un enlace para elegir una contraseña nueva.",
+      "submit": "Enviar el enlace",
+      "submitting": "Enviando…",
+      "sentTitle": "Revisa tu bandeja de entrada",
+      "sentText": "Si hay una cuenta con <mail>{email}</mail>, recibirás un enlace en unos minutos. Caduca en 1 hora.",
+      "back": "Volver al inicio de sesión"
+    },
+    "reset": {
+      "metaTitle": "Nueva contraseña",
+      "title": "Elige una nueva contraseña",
+      "subtitle": "Por tu seguridad, se cerrará tu sesión en todos tus dispositivos.",
+      "submit": "Guardar la nueva contraseña",
+      "submitting": "Guardando…",
+      "newLink": "Pedir un enlace nuevo"
+    },
+    "verify": {
+      "metaTitle": "Confirmación del correo electrónico",
+      "title": "Este enlace ya no funciona",
+      "text": "El enlace de confirmación no es válido o ha caducado. Inicia sesión para recibir uno nuevo.",
+      "signIn": "Iniciar sesión"
+    }
+  },
+  "Account": {
+    "metaTitle": "Mi cuenta",
+    "nav": {
+      "label": "Secciones de tu cuenta",
+      "overview": "Resumen",
+      "orders": "Mis pedidos"
+    },
+    "signOut": "Cerrar sesión",
+    "overview": {
+      "title": "Hola, {name}",
+      "subtitle": "Tu suscripción y tus pedidos, en un solo lugar.",
+      "welcome": "Tu correo electrónico está confirmado. ¡Te damos la bienvenida!",
+      "subscriptionTitle": "Tu suscripción",
+      "subscriptionActive": "Activa hasta el {date}",
+      "noSubscription": "Todavía no tienes ninguna suscripción activa.",
+      "choose": "Elegir una duración",
+      "todoTitle": "Por hacer",
+      "todoPayment": "El pedido <ref>{reference}</ref> está esperando tu transferencia.",
+      "todoCta": "Ver cómo pagar",
+      "recentTitle": "Pedidos recientes",
+      "seeAll": "Ver todos los pedidos"
+    },
+    "orders": {
+      "metaTitle": "Mis pedidos",
+      "title": "Mis pedidos",
+      "subtitle": "Todos tus pedidos y en qué punto está cada uno. Abre uno para ver sus detalles.",
+      "empty": "Todavía no has hecho ningún pedido.",
+      "emptyCta": "Ver los planes",
+      "placedOn": "Realizado el {date}",
+      "view": "Ver detalles"
+    },
+    "order": {
+      "metaTitle": "Pedido {reference}",
+      "title": "Pedido {reference}",
+      "back": "Todos mis pedidos",
+      "placedOn": "Realizado el {date}",
+      "progress": "Progreso del pedido",
+      "steps": {
+        "placed": "Pedido realizado",
+        "payment": "Pago",
+        "verification": "Verificación",
+        "activation": "Activación",
+        "active": "Activa"
+      },
+      "stepState": {
+        "done": "paso completado",
+        "current": "paso actual",
+        "upcoming": "paso pendiente"
+      },
+      "summaryTitle": "Resumen",
+      "item": "Plan",
+      "duration": "Duración",
+      "total": "Total",
+      "paymentMethod": "Método de pago",
+      "methods": {
+        "bank_transfer": "Transferencia bancaria",
+        "cmi": "Tarjeta",
+        "other": "Otro"
+      },
+      "pay": {
+        "title": "Paga por transferencia bancaria",
+        "text": "Transfiere <strong>{amount}</strong> a la cuenta que aparece abajo y escribe <ref>{reference}</ref> en el concepto de la transferencia para que podamos identificar tu pago.",
+        "accountHolder": "Beneficiario",
+        "bankName": "Banco",
+        "rib": "RIB",
+        "iban": "IBAN",
+        "swift": "BIC / SWIFT",
+        "amount": "Importe",
+        "reference": "Concepto de la transferencia",
+        "unavailable": "Los datos bancarios no están disponibles en este momento. Contacta con nosotros e indica la referencia de tu pedido."
+      },
+      "declare": {
+        "title": "¿Ya has hecho la transferencia?",
+        "text": "Avísanos y nuestro equipo la comprobará.",
+        "payerName": "Nombre del titular de la cuenta desde la que has pagado",
+        "payerNameHint": "Solo si no es tu nombre. Nos ayuda a encontrar tu transferencia.",
+        "submit": "Ya he hecho la transferencia",
+        "submitting": "Enviando…"
+      },
+      "cancel": {
+        "summary": "Cancelar este pedido",
+        "text": "Cancela solo si todavía no has pagado. Esta acción no se puede deshacer.",
+        "submit": "Sí, cancelar el pedido",
+        "submitting": "Cancelando…"
+      },
+      "states": {
+        "PAYMENT_PROCESSING": {
+          "title": "Estamos comprobando tu pago",
+          "text": "Gracias. Nuestro equipo está buscando tu transferencia y verás el resultado en esta página."
+        },
+        "PAID": {
+          "title": "Pago verificado",
+          "text": "Tu pago está confirmado. Ahora estamos preparando tu suscripción."
+        },
+        "PROCESSING": {
+          "title": "Activación en curso",
+          "text": "Estamos activando tu suscripción. Esta página se actualizará en cuanto esté lista."
+        },
+        "ACTIVE": {
+          "title": "Tu suscripción está activa",
+          "text": "¡Que lo disfrutes!"
+        },
+        "EXPIRED": {
+          "title": "Esta suscripción ha terminado",
+          "text": "Puedes pedir un nuevo periodo cuando quieras."
+        },
+        "CANCELLED": {
+          "title": "Pedido cancelado",
+          "text": "Este pedido se ha cancelado. No tienes que hacer ningún pago."
+        },
+        "REFUNDED": {
+          "title": "Pedido reembolsado",
+          "text": "Este pedido se ha reembolsado."
+        }
+      },
+      "activeUntil": "Válida hasta el {date}",
+      "orderAgain": "Volver a pedir",
+      "historyTitle": "Historial",
+      "created": "Pedido realizado",
+      "helpTitle": "¿Tienes alguna duda sobre este pedido?",
+      "helpCta": "Contactar con asistencia",
+      "notices": {
+        "placed": "Tu pedido se ha realizado. Aquí te explicamos cómo pagar.",
+        "declared": "¡Gracias! Estamos comprobando tu transferencia.",
+        "cancelled": "Tu pedido se ha cancelado."
+      },
+      "errors": {
+        "changed": "Este pedido ha cambiado mientras tanto. Abajo puedes ver su estado más reciente.",
+        "payerName": "Escribe 100 caracteres como máximo.",
+        "rateLimited": "Demasiadas solicitudes en poco tiempo. Vuelve a intentarlo dentro de unos minutos.",
+        "failed": "Algo ha salido mal. Vuelve a intentarlo en un momento."
+      }
+    }
+  },
+  "Checkout": {
+    "metaTitle": "Tu pedido",
+    "title": "Confirma tu pedido",
+    "subtitle": "Revisa los detalles y después haz tu pedido. Recibirás al momento la información para pagar.",
+    "durationTitle": "Duración",
+    "summaryTitle": "Resumen",
+    "total": "Total a pagar",
+    "oneTime": "Un solo pago, sin renovación automática.",
+    "accountTitle": "Cuenta",
+    "paymentTitle": "Método de pago",
+    "bankTransfer": "Transferencia bancaria",
+    "bankTransferText": "Recibirás nuestros datos bancarios y la referencia de tu pedido en cuanto lo hagas.",
+    "card": "Pago con tarjeta",
+    "cardText": "Próximamente",
+    "terms": "Al hacer tu pedido, aceptas nuestras <terms>condiciones generales</terms> y nuestra <refunds>política de reembolso</refunds>.",
+    "submit": "Hacer mi pedido",
+    "submitting": "Enviando tu pedido…",
+    "verifiedNote": "Tu suscripción se activará en cuanto nuestro equipo haya verificado tu pago.",
+    "errors": {
+      "unavailable": "Esta duración ya no está disponible. Elige otra.",
+      "tooManyOpen": "Ya tienes pedidos sin pagar. Paga o cancela alguno antes de hacer un pedido nuevo.",
+      "noPaymentMethod": "Ahora mismo no se pueden hacer pedidos. Contacta con nosotros.",
+      "rateLimited": "Has hecho varios pedidos en poco tiempo. Vuelve a intentarlo más tarde.",
+      "failed": "No se ha podido realizar tu pedido. Vuelve a intentarlo en un momento."
+    }
+  },
+  "Errors": {
+    "title": "Algo ha salido mal",
+    "description": "No se ha podido mostrar esta página. Vuelve a intentarlo en un momento.",
+    "retry": "Volver a intentarlo",
+    "unavailable": "Este contenido no está disponible temporalmente. Vuelve a intentarlo en un momento."
+  },
+  "NotFound": {
+    "title": "Página no encontrada",
+    "description": "La página que buscas no existe o puede que se haya movido.",
+    "backHome": "Volver al inicio"
+  },
+  "Emails": {
+    "verify": {
+      "subject": "Confirma tu correo electrónico",
+      "body": "Hola, {name}:\n\nPor favor, confirma tu correo electrónico para activar tu cuenta de {brand}:\n{url}\n\nEste enlace caduca en 24 horas. Si no has creado ninguna cuenta, puedes ignorar este correo."
+    },
+    "resetPassword": {
+      "subject": "Restablece tu contraseña",
+      "body": "Hola, {name}:\n\nHemos recibido una solicitud para restablecer la contraseña de tu cuenta de {brand}. Usa este enlace para elegir una nueva:\n{url}\n\nEste enlace caduca en 1 hora. Si no lo has pedido tú, puedes ignorar este correo: tu contraseña no cambiará."
+    },
+    "contact": {
+      "subject": "Hemos recibido tu mensaje ({reference})",
+      "body": "Hola, {name}:\n\nGracias por contactar con {brand}. La referencia de tu solicitud es {reference}. Guárdala: nos ayuda a responderte más rápido.\n\nTe escribiremos a esta dirección de correo electrónico.\n\nTu mensaje:\n{message}"
+    },
+    "accountExists": {
+      "subject": "Ya tienes una cuenta",
+      "body": "Hola, {name}:\n\nAlguien ha intentado crear una cuenta de {brand} con esta dirección de correo electrónico, pero ya tienes una.\n\nSi has sido tú, inicia sesión aquí:\n{signInUrl}\n\n¿Has olvidado tu contraseña? Elige una nueva aquí:\n{resetUrl}\n\nSi no has sido tú, puedes ignorar este correo: tu cuenta no ha cambiado."
+    },
+    "orderCreated": {
+      "subject": "Pedido {reference}: cómo pagar",
+      "body": "Hola, {name}:\n\nGracias por tu pedido {reference} ({item}).\n\nPara pagar, transfiere {amount} a esta cuenta y escribe {reference} en el concepto de la transferencia:\n{bankDetails}\n\nCuando hayas hecho la transferencia, avísanos en la página de tu pedido:\n{url}\n\nTu suscripción se activará en cuanto nuestro equipo haya verificado tu pago."
+    }
+  }
+}

@@ -2,16 +2,16 @@
 
 import { ChevronDown, CircleCheck, LoaderCircle } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { useActionState, useEffect, useRef, useState, type ReactNode } from "react";
+import { useActionState, useEffect, useRef, useState } from "react";
 import { sendContactMessage, type ContactFormState } from "@/app/[locale]/contact/actions";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { FormField } from "@/components/forms/form-field";
 import { CONTACT_TOPICS, type ContactField, type ContactTopic } from "@/features/support/contact-schema";
 import type { Locale } from "@/i18n/config";
 
-type Defaults = { topic?: ContactTopic; message?: string };
+type Defaults = { topic?: ContactTopic; orderReference?: string; message?: string };
 
 type ContactFormProps = {
   locale: Locale;
@@ -20,42 +20,6 @@ type ContactFormProps = {
 
 const selectClass =
   "h-11 w-full appearance-none rounded-xl border border-input bg-card px-3.5 text-base outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/40 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20";
-
-function Field({
-  id,
-  label,
-  optional,
-  hint,
-  error,
-  children,
-}: {
-  id: string;
-  label: string;
-  optional?: string;
-  hint?: string;
-  error?: string;
-  children: ReactNode;
-}) {
-  return (
-    <div className="space-y-2">
-      <Label htmlFor={id}>
-        {label}
-        {optional ? <span className="font-normal text-muted-foreground">{optional}</span> : null}
-      </Label>
-      {children}
-      {hint && !error ? (
-        <p id={`${id}-hint`} className="text-sm text-muted-foreground">
-          {hint}
-        </p>
-      ) : null}
-      {error ? (
-        <p id={`${id}-error`} className="text-sm font-medium text-destructive">
-          {error}
-        </p>
-      ) : null}
-    </div>
-  );
-}
 
 function Form({ locale, defaults, onSent }: ContactFormProps & { onSent: (state: ContactFormState) => void }) {
   const t = useTranslations("Contact");
@@ -66,7 +30,7 @@ function Form({ locale, defaults, onSent }: ContactFormProps & { onSent: (state:
     email: "",
     phone: "",
     topic: defaults?.topic ?? "",
-    orderReference: "",
+    orderReference: defaults?.orderReference ?? "",
     message: defaults?.message ?? "",
   });
 
@@ -107,16 +71,16 @@ function Form({ locale, defaults, onSent }: ContactFormProps & { onSent: (state:
       ) : null}
 
       <div className="grid gap-6 sm:grid-cols-2">
-        <Field id="contact-name" label={t("form.name")} error={errorText("name")}>
+        <FormField id="contact-name" label={t("form.name")} error={errorText("name")}>
           <Input {...bind("name")} autoComplete="name" required />
-        </Field>
-        <Field id="contact-email" label={t("form.email")} error={errorText("email")}>
+        </FormField>
+        <FormField id="contact-email" label={t("form.email")} error={errorText("email")}>
           <Input {...bind("email")} type="email" autoComplete="email" inputMode="email" dir="ltr" required />
-        </Field>
-        <Field id="contact-phone" label={t("form.phone")} optional={t("form.optional")} error={errorText("phone")}>
+        </FormField>
+        <FormField id="contact-phone" label={t("form.phone")} optional={t("form.optional")} error={errorText("phone")}>
           <Input {...bind("phone")} type="tel" autoComplete="tel" inputMode="tel" dir="ltr" />
-        </Field>
-        <Field id="contact-topic" label={t("form.topic")} error={errorText("topic")}>
+        </FormField>
+        <FormField id="contact-topic" label={t("form.topic")} error={errorText("topic")}>
           {/* A visible arrow, so the field reads as a list to choose from. */}
           <div className="relative">
             <select {...bind("topic")} className={`${selectClass} pe-11`} required>
@@ -134,10 +98,10 @@ function Form({ locale, defaults, onSent }: ContactFormProps & { onSent: (state:
               className="pointer-events-none absolute end-3.5 top-1/2 size-5 -translate-y-1/2 text-muted-foreground"
             />
           </div>
-        </Field>
+        </FormField>
       </div>
 
-      <Field
+      <FormField
         id="contact-orderReference"
         label={t("form.orderReference")}
         optional={t("form.optional")}
@@ -151,11 +115,11 @@ function Form({ locale, defaults, onSent }: ContactFormProps & { onSent: (state:
           spellCheck={false}
           aria-describedby={errors.orderReference ? "contact-orderReference-error" : "contact-orderReference-hint"}
         />
-      </Field>
+      </FormField>
 
-      <Field id="contact-message" label={t("form.message")} error={errorText("message")}>
+      <FormField id="contact-message" label={t("form.message")} error={errorText("message")}>
         <Textarea {...bind("message")} rows={6} required />
-      </Field>
+      </FormField>
 
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-sm text-muted-foreground">{t("form.privacy")}</p>

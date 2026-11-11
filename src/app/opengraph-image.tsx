@@ -16,34 +16,29 @@ export default function OpengraphImage() {
         alignItems: "center",
         justifyContent: "center",
         gap: 40,
-        background: "radial-gradient(circle at 50% 45%, #3a2f17 0%, #0e1116 62%)",
+        background: "radial-gradient(circle at 15% 0%, #3a2f17 0%, #0e1116 60%)",
         color: "#f5f1ea",
         fontSize: 120,
-        fontWeight: 700,
-        letterSpacing: -2,
+        fontWeight: 800,
+        letterSpacing: -3,
       }}
     >
+      {/* The mark: three stepped stands forming a play button, on an amber tile. */}
       <div
         style={{
           width: 170,
           height: 170,
-          borderRadius: 999,
+          borderRadius: 46,
           background: "#f2b84b",
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
+          gap: 14,
         }}
       >
-        <div
-          style={{
-            width: 0,
-            height: 0,
-            marginLeft: 14,
-            borderTop: "38px solid transparent",
-            borderBottom: "38px solid transparent",
-            borderLeft: "62px solid #17181c",
-          }}
-        />
+        {[80, 52, 22].map((height) => (
+          <div key={height} style={{ width: 20, height, borderRadius: 6, background: "#171a21" }} />
+        ))}
       </div>
       {brand.name}
     </div>,

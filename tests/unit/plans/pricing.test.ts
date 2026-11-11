@@ -1,92 +1,72 @@
 import { describe, expect, it } from "vitest";
-import {
-  availableDurations,
-  buildComparison,
-  priceFor,
-  resolveDuration,
-  type PlanView,
-} from "@/features/plans/pricing";
+import { buildDurationOptions, priceFor, resolveDuration, type PlanView } from "@/features/plans/pricing";
 
-function plan(id: string, overrides: Partial<PlanView> = {}): PlanView {
-  return {
-    id,
-    slug: id,
-    name: id.toUpperCase(),
-    maxDevices: 1,
-    isRecommended: false,
-    isSample: false,
-    features: [],
-    prices: [],
-    ...overrides,
-  };
-}
+// The business's real prices, in cents (prisma/catalog.ts).
+const PRICES = [
+  { durationMonths: 12, amount: 4_999, currency: "EUR" },
+  { durationMonths: 1, amount: 999, currency: "EUR" },
+  { durationMonths: 6, amount: 3_499, currency: "EUR" },
+  { durationMonths: 3, amount: 1_999, currency: "EUR" },
+];
 
-const basic = plan("basic", {
-  prices: [
-    { durationMonths: 1, amount: 9_900, currency: "MAD" },
-    { durationMonths: 12, amount: 89_900, currency: "MAD" },
-  ],
-  features: [
-    { key: "quality", label: "Quality", value: "HD", included: true },
-    { key: "setup", label: "Setup help", included: false },
-  ],
-});
-const family = plan("family", {
-  prices: [
-    { durationMonths: 3, amount: 55_900, currency: "MAD" },
-    { durationMonths: 12, amount: 189_900, currency: "MAD" },
-  ],
-  features: [
-    { key: "setup", label: "Setup help", included: true },
-    { key: "support", label: "Support", value: "Priority", included: true },
-  ],
-});
-
-describe("plan pricing helpers", () => {
-  it("lists every offered duration once, shortest first", () => {
-    expect(availableDurations([family, basic])).toEqual([1, 3, 12]);
-    expect(availableDurations([])).toEqual([]);
+describe("duration options", () => {
+  it("lists every duration shortest first, with the honest monthly price", () => {
+    const options = buildDurationOptions(PRICES);
+    expect(options.map((option) => option.months)).toEqual([1, 3, 6, 12]);
+    expect(options.map((option) => option.monthlyAmount)).toEqual([999, 666, 583, 417]);
   });
 
-  it("keeps a valid requested duration and falls back to the shortest one", () => {
-    expect(resolveDuration([1, 3, 12], "12")).toBe(12);
-    expect(resolveDuration([1, 3, 12], "7")).toBe(1);
-    expect(resolveDuration([1, 3, 12], "abc")).toBe(1);
-    expect(resolveDuration([1, 3, 12], undefined)).toBe(1);
+  it("computes the saving against paying month by month, rounded down", () => {
+    const options = buildDurationOptions(PRICES);
+    // 12 × 9.99 = 119.88 → 49.99 is 58.3% less: shown as 58%, never 59%.
+    expect(options.map((option) => option.savingRatio)).toEqual([null, 0.33, 0.41, 0.58]);
+  });
+
+  it("marks only the lowest price per month as the best value", () => {
+    const best = buildDurationOptions(PRICES).filter((option) => option.isBestValue);
+    expect(best.map((option) => option.months)).toEqual([12]);
+  });
+
+  it("claims no saving and no best value when longer durations are not cheaper", () => {
+    const flat = buildDurationOptions([
+      { durationMonths: 1, amount: 1_000, currency: "EUR" },
+      { durationMonths: 3, amount: 3_000, currency: "EUR" },
+    ]);
+    expect(flat.map((option) => option.savingRatio)).toEqual([null, null]);
+    expect(flat.some((option) => option.isBestValue)).toBe(false);
+  });
+
+  it("handles a catalogue without prices", () => {
+    expect(buildDurationOptions([])).toEqual([]);
+  });
+});
+
+describe("duration from the address bar", () => {
+  const options = buildDurationOptions(PRICES);
+
+  it("keeps a duration that is offered", () => {
+    expect(resolveDuration(options, "3")).toBe(3);
+    expect(resolveDuration(options, ["6"])).toBe(6);
+  });
+
+  it("falls back to the best value for anything else", () => {
+    expect(resolveDuration(options, "24")).toBe(12);
+    expect(resolveDuration(options, "abc")).toBe(12);
+    expect(resolveDuration(options, undefined)).toBe(12);
+  });
+
+  it("falls back to the shortest duration when none is the best value", () => {
+    const single = buildDurationOptions([{ durationMonths: 1, amount: 999, currency: "EUR" }]);
+    expect(resolveDuration(single, undefined)).toBe(1);
     expect(resolveDuration([], "12")).toBeNull();
   });
+});
 
-  it("finds the price of a plan for a duration, or nothing", () => {
-    expect(priceFor(basic, 12)?.amount).toBe(89_900);
-    expect(priceFor(basic, 3)).toBeNull();
-  });
+describe("priceFor", () => {
+  const plan: PlanView = { id: "p", slug: "subscription", name: "Subscription", features: [], prices: PRICES };
 
-  it("builds a comparison of every feature, marking missing ones as not included", () => {
-    expect(buildComparison([basic, family])).toEqual([
-      {
-        key: "quality",
-        label: "Quality",
-        cells: [
-          { planId: "basic", included: true, value: "HD" },
-          { planId: "family", included: false, value: undefined },
-        ],
-      },
-      {
-        key: "setup",
-        label: "Setup help",
-        cells: [
-          { planId: "basic", included: false, value: undefined },
-          { planId: "family", included: true, value: undefined },
-        ],
-      },
-      {
-        key: "support",
-        label: "Support",
-        cells: [
-          { planId: "basic", included: false, value: undefined },
-          { planId: "family", included: true, value: "Priority" },
-        ],
-      },
-    ]);
+  it("finds the price of a duration", () => {
+    expect(priceFor(plan, 6)).toEqual({ durationMonths: 6, amount: 3_499, currency: "EUR" });
+    expect(priceFor(plan, 2)).toBeNull();
   });
 });

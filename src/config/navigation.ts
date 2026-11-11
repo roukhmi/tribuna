@@ -1,13 +1,15 @@
-/** Public navigation. Labels come from messages (Nav.<key>). */
+/** Header navigation (kept short so it never wraps). "About us" lives in the footer. Labels: messages Nav.<key>. */
 export const MAIN_NAV = [
   { key: "plans", href: "/plans" },
   { key: "howItWorks", href: { pathname: "/", hash: "how-it-works" } },
   { key: "faq", href: "/faq" },
-  { key: "about", href: "/about" },
   { key: "contact", href: "/contact" },
 ] as const;
 
-export type MainNavItem = (typeof MAIN_NAV)[number];
+/** The phone menu has room for every page. */
+export const MOBILE_NAV = [...MAIN_NAV, { key: "about", href: "/about" }] as const;
+
+export type MainNavItem = (typeof MOBILE_NAV)[number];
 
 export const LEGAL_DOCUMENTS = ["terms", "privacy", "refunds"] as const;
 export type LegalDocument = (typeof LEGAL_DOCUMENTS)[number];

@@ -55,6 +55,8 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
     <html
       lang={locale}
       dir={getDirection(locale)}
+      // Smooth scrolling for in-page links only; Next.js turns it off during route changes.
+      data-scroll-behavior="smooth"
       className={cn(fontVariables, themeClassName(theme))}
       suppressHydrationWarning
     >

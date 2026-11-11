@@ -1,10 +1,13 @@
+import { getSessionCookie } from "better-auth/cookies";
 import createIntlMiddleware from "next-intl/middleware";
 import { NextRequest, NextResponse } from "next/server";
 import { getPaymentRegistry } from "@/features/payments/server";
 import { routing } from "@/i18n/routing";
 import { toInternalAdminPath } from "@/server/admin/paths";
+import { AUTH_COOKIE_PREFIX } from "@/server/auth";
 import { resolveStaffFromHeaders } from "@/server/authz/staff";
 import { env } from "@/server/env";
+import { signInRedirectFor } from "@/server/protected-paths";
 import { buildContentSecurityPolicy, createNonce } from "@/server/security/csp";
 
 const handleI18nRouting = createIntlMiddleware(routing);
@@ -15,7 +18,9 @@ const handleI18nRouting = createIntlMiddleware(routing);
  *  2. Serves the admin area — only at the secret ADMIN_PATH and only for staff
  *     sessions. For everyone else that URL (and /admin) is just an unknown page
  *     and gets the site's normal 404, so the admin area cannot be discovered.
- *  3. Applies locale routing (/, /fr, /ar) for everything else.
+ *  3. Sends visitors without a session cookie from the customer area and checkout
+ *     to sign-in (and back afterwards).
+ *  4. Applies locale routing (/, /fr, /es) for everything else.
  *
  * This is not the security boundary — admin layouts and every admin action
  * re-check the session and permissions on the server.
@@ -43,6 +48,13 @@ export async function proxy(request: NextRequest) {
     response.headers.set("X-Robots-Tag", "noindex, nofollow, noarchive");
     response.headers.set("Cache-Control", "private, no-store");
     return response;
+  }
+
+  const signIn = signInRedirectFor(request.nextUrl.pathname, request.nextUrl.search);
+  if (signIn && !getSessionCookie(request.headers, { cookiePrefix: AUTH_COOKIE_PREFIX })) {
+    const redirect = NextResponse.redirect(new URL(signIn, request.url));
+    redirect.headers.set("Cache-Control", "private, no-store");
+    return redirect;
   }
 
   const response = handleI18nRouting(new NextRequest(request, { headers: requestHeaders }));

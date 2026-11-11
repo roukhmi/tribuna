@@ -22,12 +22,14 @@
 }
 
 /*
- * ─── Design tokens ("calm cinema") ─────────────────────────────────────────
- * Ink-graphite surfaces at night, warm paper by day, one amber signature colour
- * reserved for primary actions, focus and highlights. Components use these
- * semantic tokens only — never raw colours.
+ * ─── Design tokens ("floodlight") ──────────────────────────────────────────
+ * Night-ink surfaces lit like a stadium or a cinema; warm paper by day. Amber —
+ * the floodlight — is the only action colour (buttons, focus, the selected plan).
+ * Each kind of content has its own light (pitch green, court blue, cinema red,
+ * arena orange), used only as directional shading on its own surfaces, so a
+ * colour always means something. Components use these semantic tokens only.
  * Contrast (WCAG AA) was checked for text, muted text, links, inputs and focus rings
- * in both themes; tests/e2e/accessibility.spec.ts re-checks every page with axe.
+ * in both themes; tests/e2e/accessibility-and-seo.spec.ts re-checks every page with axe.
  */
 :root {
   color-scheme: light;
@@ -51,7 +53,19 @@
   --primary-foreground: oklch(0.19 0.02 260);
   --brand-text: oklch(0.5 0.12 60);
   --brand-soft: oklch(0.96 0.04 85);
-  --brand-glow: oklch(0.8 0.14 75 / 0.28);
+  --selection: oklch(0.8 0.14 75 / 0.28);
+
+  /* Lights for directional shading (see the shade and floodlight utilities). */
+  --light-amber: oklch(0.8 0.15 70);
+  --light-pitch: oklch(0.72 0.15 152);
+  --light-court: oklch(0.68 0.12 245);
+  --light-cinema: oklch(0.64 0.19 27);
+  --light-arena: oklch(0.74 0.16 52);
+  /* How strongly a light tints a surface: soft on paper, deeper at night. */
+  --shade-strength: 16%;
+  --shade-strength-soft: 7%;
+  --shade-strength-strong: 24%;
+  --floodlight-strength: 9%;
 
   --destructive: oklch(0.52 0.2 25);
   --border: oklch(0.905 0.008 85);
@@ -95,20 +109,25 @@
   @variant dark {
     color-scheme: dark;
 
-    --background: oklch(0.16 0.012 260);
+    --background: oklch(0.155 0.014 258);
     --foreground: oklch(0.96 0.008 85);
-    --card: oklch(0.2 0.014 260);
-    --popover: oklch(0.21 0.014 260);
-    --muted: oklch(0.235 0.014 260);
-    --muted-foreground: oklch(0.75 0.012 260);
-    --secondary: oklch(0.255 0.015 260);
-    --accent: oklch(0.27 0.016 260);
+    --card: oklch(0.195 0.016 258);
+    --popover: oklch(0.21 0.016 258);
+    --muted: oklch(0.235 0.016 258);
+    --muted-foreground: oklch(0.75 0.012 258);
+    --secondary: oklch(0.255 0.017 258);
+    --accent: oklch(0.27 0.018 258);
 
     --primary: oklch(0.8 0.14 75);
     --primary-foreground: oklch(0.18 0.02 260);
     --brand-text: oklch(0.83 0.13 78);
     --brand-soft: oklch(0.27 0.04 75);
-    --brand-glow: oklch(0.8 0.14 75 / 0.18);
+    --selection: oklch(0.8 0.14 75 / 0.3);
+
+    --shade-strength: 30%;
+    --shade-strength-soft: 13%;
+    --shade-strength-strong: 44%;
+    --floodlight-strength: 15%;
 
     --destructive: oklch(0.72 0.17 25);
     --border: oklch(1 0 0 / 0.1);
@@ -155,7 +174,11 @@
   --color-ring: var(--ring);
   --color-brand-text: var(--brand-text);
   --color-brand-soft: var(--brand-soft);
-  --color-brand-glow: var(--brand-glow);
+  --color-light-amber: var(--light-amber);
+  --color-light-pitch: var(--light-pitch);
+  --color-light-court: var(--light-court);
+  --color-light-cinema: var(--light-cinema);
+  --color-light-arena: var(--light-arena);
 
   --color-status-neutral-bg: var(--status-neutral-bg);
   --color-status-neutral-fg: var(--status-neutral-fg);
@@ -188,10 +211,8 @@
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
 
-  /* Figtree for Latin text, Readex Pro for Arabic (both legible at every age);
-     the browser picks per character, so mixed text renders correctly. */
-  --font-sans:
-    var(--font-figtree, ui-sans-serif), var(--font-readex, ui-sans-serif), system-ui, "Segoe UI", Tahoma, sans-serif;
+  /* Figtree: open, friendly letterforms that stay legible at every size and age. */
+  --font-sans: var(--font-figtree, ui-sans-serif), system-ui, "Segoe UI", Tahoma, sans-serif;
   --font-heading: var(--font-sans);
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
@@ -215,6 +236,65 @@
   }
   @media (width >= 64rem) {
     padding-inline: 2rem;
+  }
+}
+
+/* The animated preview's frame light: registered so it can fade between scenes. */
+@property --frame-light {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: oklch(0.72 0.15 152);
+}
+
+/*
+ * Directional light on a surface, like the edge of a screen lighting a room.
+ * Pick the light with --shade (a --color-light-* token) and where it comes from
+ * with --shade-at, e.g. class="shade [--shade:var(--color-light-pitch)]".
+ */
+@utility shade {
+  background-image: radial-gradient(
+    var(--shade-size, 120% 110%) at var(--shade-at, 100% 100%),
+    color-mix(in oklab, var(--shade, var(--light-amber)) var(--shade-strength), transparent),
+    transparent 68%
+  );
+}
+
+/* The hero's light: amber floodlight from the top corner, pitch green from below. */
+@utility floodlight {
+  background-image:
+    radial-gradient(
+      70% 85% at 0% 0%,
+      color-mix(in oklab, var(--light-amber) var(--floodlight-strength), transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      60% 80% at 100% 100%,
+      color-mix(in oklab, var(--light-pitch) var(--floodlight-strength), transparent),
+      transparent 72%
+    );
+}
+
+/*
+ * Fades content up as it scrolls into view. Progressive enhancement: browsers
+ * without scroll-driven animations, and people who prefer reduced motion, simply
+ * see the content — nothing is ever hidden waiting for JavaScript.
+ */
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    translate: 0 1.25rem;
+  }
+}
+
+@layer components {
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .reveal {
+        animation: reveal-up linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 160px;
+      }
+    }
   }
 }
 
@@ -246,15 +326,7 @@
     text-wrap: pretty;
   }
   ::selection {
-    background-color: var(--brand-glow);
-  }
-
-  /* Arabic: taller lines, and never letter-spacing (it breaks the joined letters). */
-  html:lang(ar) body {
-    line-height: 1.85;
-  }
-  html:lang(ar) * {
-    letter-spacing: normal !important;
+    background-color: var(--selection);
   }
 
   @media (prefers-reduced-motion: reduce) {

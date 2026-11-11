@@ -1,11 +1,11 @@
 import { z } from "zod";
 import { defaultLocale, type Locale } from "@/i18n/config";
 
-/** Catalogue text stored as JSON: { "en": "…", "fr": "…", "ar": "…" }. */
+/** Catalogue text stored as JSON: { "en": "…", "fr": "…", "es": "…" }. */
 export const localizedTextSchema = z.object({
   en: z.string().trim().min(1),
   fr: z.string().trim().min(1),
-  ar: z.string().trim().min(1),
+  es: z.string().trim().min(1),
 });
 
 export type LocalizedText = z.infer<typeof localizedTextSchema>;

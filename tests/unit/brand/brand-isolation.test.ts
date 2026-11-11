@@ -22,9 +22,12 @@ function* walk(dir: string): Generator<string> {
 
 describe("brand isolation", () => {
   it("writes the product name only in src/config/brand.ts, so a rebrand is a one-file change", () => {
-    const needle = brand.name.toLowerCase();
+    // Whole words only: a name can also be part of ordinary words (e.g. a name inside "tribunal").
+    const needle = new RegExp(String.raw`\b${brand.name}\b`, "i");
+    expect(needle.test(`Welcome to ${brand.name.toUpperCase()}.`)).toBe(true);
+    expect(needle.test(`${brand.name}x`)).toBe(false);
     const offenders = SCANNED_DIRS.flatMap((dir) => [...walk(dir)]).filter(
-      (file) => file !== ALLOWED_FILE && readFileSync(path.join(ROOT, file), "utf8").toLowerCase().includes(needle),
+      (file) => file !== ALLOWED_FILE && needle.test(readFileSync(path.join(ROOT, file), "utf8")),
     );
     expect(offenders).toEqual([]);
   });

@@ -4,7 +4,7 @@ import { localized, PUBLIC_PAGES } from "./public-pages";
 const LOCALES = [
   { prefix: "", lang: "en", dir: "ltr" },
   { prefix: "/fr", lang: "fr", dir: "ltr" },
-  { prefix: "/ar", lang: "ar", dir: "rtl" },
+  { prefix: "/es", lang: "es", dir: "ltr" },
 ] as const;
 
 test.describe("public pages", () => {
@@ -23,7 +23,7 @@ test.describe("public pages", () => {
 
         const canonical = await page.locator('link[rel="canonical"]').getAttribute("href");
         expect(new URL(canonical!).pathname).toBe(url);
-        for (const hreflang of ["en", "fr", "ar", "x-default"]) {
+        for (const hreflang of ["en", "fr", "es", "x-default"]) {
           await expect(page.locator(`link[rel="alternate"][hreflang="${hreflang}"]`)).toHaveCount(1);
         }
       });
@@ -34,7 +34,7 @@ test.describe("public pages", () => {
 test.describe("phones", () => {
   test.use({ viewport: { width: 320, height: 640 } });
 
-  for (const prefix of ["", "/ar"]) {
+  for (const prefix of ["", "/es"]) {
     for (const path of PUBLIC_PAGES) {
       const url = localized(prefix, path);
       test(`${url} never scrolls sideways at 320px`, async ({ page }) => {

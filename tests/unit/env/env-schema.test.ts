@@ -17,7 +17,7 @@ describe("environment validation", () => {
     expect(env.APP_URL).toBe("https://shop.example.ma");
     expect(env.SMTP_PORT).toBe(587);
     expect(env.SMTP_SECURE).toBe(false);
-    expect(env.DEFAULT_CURRENCY).toBe("MAD");
+    expect(env.DEFAULT_CURRENCY).toBe("EUR");
     expect(env.PAYMENT_PROVIDERS).toEqual(["bank_transfer"]);
   });
 

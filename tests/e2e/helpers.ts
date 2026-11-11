@@ -8,7 +8,7 @@ export const testEnv = parse(readFileSync(path.resolve(__dirname, "../../.env.te
 export const BASE_URL = "http://localhost:3100";
 export const ADMIN_PATH = testEnv.ADMIN_PATH!;
 
-export type E2ERole = keyof typeof E2E_USERS;
+export type E2ERole = keyof typeof E2E_USERS | "demo";
 type Credentials = { email: string; password: string };
 
 /** Saved session of each test account (written by auth.setup.ts). */

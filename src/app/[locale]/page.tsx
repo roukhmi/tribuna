@@ -4,17 +4,17 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 import {
-  Benefits,
   FaqPreview,
   Hero,
   HowItWorks,
-  PlansPreview,
+  PlansSection,
+  Promises,
   SupportBand,
 } from "@/components/marketing/home-sections";
 import { JsonLd } from "@/components/seo/json-ld";
 import { brand } from "@/config/brand";
 import { getFaqCategories } from "@/features/faq/queries";
-import { getPublicPlans } from "@/features/plans/queries";
+import { getMainPlan } from "@/features/plans/queries";
 import { locales } from "@/i18n/config";
 import { routing } from "@/i18n/routing";
 import { pageMetadata } from "@/lib/page-metadata";
@@ -34,7 +34,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
   setRequestLocale(locale);
 
   const [plans, faq] = await Promise.all([
-    loadSafely("home.plans", () => getPublicPlans(locale)),
+    loadSafely("home.plans", () => getMainPlan(locale)),
     loadSafely("home.faq", () => getFaqCategories(locale, { limitPerCategory: 2 })),
   ]);
   const nonce = (await headers()).get("x-nonce") ?? undefined;
@@ -52,9 +52,9 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
         }}
       />
       <Hero />
-      <Benefits />
-      <PlansPreview plans={plans} locale={locale} />
+      <PlansSection plan={plans} locale={locale} />
       <HowItWorks />
+      <Promises />
       <FaqPreview faq={faq} />
       <SupportBand />
     </>

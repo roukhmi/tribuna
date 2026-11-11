@@ -8,3 +8,6 @@ export const E2E_USERS = {
   support: { name: "E2E Support", email: "support@e2e.test", password: E2E_PASSWORD, roleKey: "support" },
   customer: { name: "E2E Customer", email: "customer@e2e.test", password: E2E_PASSWORD, roleKey: "customer" },
 } as const satisfies Record<string, CredentialUserInput>;
+
+/** Created by prisma/demo-data.ts with orders in every status (review screenshots). */
+export const E2E_DEMO = { name: "Demo Customer", email: "demo@e2e.test", password: E2E_PASSWORD } as const;

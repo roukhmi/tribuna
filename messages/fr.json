@@ -1,7 +1,7 @@
 {
   "Metadata": {
-    "title": "{brand} — Abonnements de streaming premium",
-    "description": "Choisissez une offre de streaming aux prix clairs, payez en toute sécurité et obtenez de l’aide en français, en anglais ou en arabe."
+    "title": "{brand} — Abonnements streaming sport et cinéma",
+    "description": "Matchs et films avec un seul abonnement : choisissez 1, 3, 6 ou 12 mois, voyez le prix total avant de commander et suivez votre commande depuis votre compte."
   },
   "Common": {
     "skipToContent": "Aller au contenu principal",
@@ -9,7 +9,10 @@
     "language": "Langue",
     "menu": "Menu",
     "openMenu": "Ouvrir le menu",
-    "closeMenu": "Fermer le menu"
+    "closeMenu": "Fermer le menu",
+    "copy": "Copier",
+    "copied": "Copié",
+    "copyValue": "Copier : {label}"
   },
   "Theme": {
     "label": "Affichage",
@@ -25,10 +28,12 @@
     "faq": "FAQ",
     "about": "Qui sommes-nous",
     "contact": "Contact",
-    "explorePlans": "Voir les offres"
+    "explorePlans": "Voir les offres",
+    "signIn": "Se connecter",
+    "account": "Mon compte"
   },
   "Footer": {
-    "tagline": "Des abonnements de streaming aux prix clairs, avec des paiements vérifiés et une assistance dans votre langue.",
+    "tagline": "Matchs et films avec un abonnement simple : des prix clairs, des paiements vérifiés et de l’aide dans votre langue.",
     "payment": "Paiement par virement bancaire. Le paiement par carte arrive bientôt.",
     "service": "Service",
     "company": "Entreprise",
@@ -40,70 +45,54 @@
   },
   "Home": {
     "hero": {
-      "eyebrow": "Le streaming par abonnement, en toute clarté",
-      "title": "Choisissez votre offre. Nous nous occupons du reste.",
-      "description": "Des prix clairs, des paiements vérifiés et une vraie assistance en français, en anglais et en arabe, de votre première commande à chaque renouvellement.",
+      "title": "Matchs et films, un seul abonnement.",
+      "description": "Choisissez 1, 3, 6 ou 12 mois. Vous voyez le prix total avant de commander, vous payez par virement et vous suivez chaque étape depuis votre compte.",
       "primaryCta": "Voir les offres",
-      "secondaryCta": "Contacter l’assistance",
-      "trust": {
-        "payments": "Paiements vérifiés",
-        "languages": "Aide en 3 langues",
-        "fees": "Aucun frais caché"
-      }
-    },
-    "benefits": {
-      "title": "Simple pour tout le monde",
-      "subtitle": "Chaque étape est pensée pour être claire, quels que soient votre âge et votre appareil.",
-      "items": {
-        "prices": {
-          "title": "Des prix clairs",
-          "text": "Le total pour toute la période est affiché avant de payer. Aucun frais caché, aucun renouvellement automatique."
-        },
-        "payment": {
-          "title": "Des paiements vérifiés",
-          "text": "Payez par virement bancaire : notre équipe vérifie chaque paiement. Le paiement par carte arrive bientôt."
-        },
-        "tracking": {
-          "title": "Chaque étape suivie",
-          "text": "Chaque commande a sa propre référence, et vous êtes informé du paiement jusqu’à l’activation."
-        },
-        "language": {
-          "title": "De l’aide dans votre langue",
-          "text": "Écrivez-nous en français, en anglais ou en arabe. Notre équipe lit chaque message et y répond."
-        },
-        "devices": {
-          "title": "Plusieurs écrans",
-          "text": "Selon l’offre, regardez sur un ou plusieurs appareils en même temps."
-        },
-        "privacy": {
-          "title": "Vos données protégées",
-          "text": "Nous ne demandons que le nécessaire, et les données de carte ne sont jamais enregistrées sur nos serveurs."
-        }
+      "secondaryCta": "Comment ça marche",
+      "points": {
+        "price": "Prix total affiché d’avance",
+        "renewal": "Sans renouvellement automatique",
+        "tracking": "Commandes suivies dans votre compte"
       }
     },
     "plans": {
-      "title": "Nos offres",
-      "subtitle": "Prix affichés pour {duration}. Toutes les durées sont sur la page des offres.",
-      "cta": "Comparer toutes les offres"
+      "title": "Choisissez votre durée",
+      "subtitle": "Le même abonnement pour chaque durée. Plus elle est longue, moins vous payez par mois.",
+      "cta": "Détails des offres"
     },
     "steps": {
       "title": "Comment ça marche",
-      "subtitle": "Quatre étapes simples, et une référence qui suit votre commande.",
+      "subtitle": "Quatre étapes, et une référence qui suit votre commande du début à la fin.",
       "choose": {
-        "title": "Choisissez votre offre",
-        "text": "Comparez les offres et choisissez la durée qui vous convient."
+        "title": "Choisissez une durée",
+        "text": "Choisissez 1, 3, 6 ou 12 mois et créez votre compte."
       },
       "pay": {
-        "title": "Payez en toute sécurité",
-        "text": "Faites un virement bancaire en indiquant la référence de votre commande."
+        "title": "Payez par virement",
+        "text": "Indiquez la référence de votre commande dans le libellé du virement."
+      },
+      "verify": {
+        "title": "Nous vérifions votre paiement",
+        "text": "Notre équipe contrôle votre virement et le confirme dans votre compte."
       },
       "activate": {
-        "title": "Nous l’activons",
-        "text": "Notre équipe vérifie votre paiement et active votre abonnement."
+        "title": "Votre abonnement démarre",
+        "text": "Suivez l’activation et retrouvez votre date de fin dans votre compte."
+      }
+    },
+    "promises": {
+      "title": "Ce sur quoi vous pouvez compter",
+      "price": {
+        "title": "Un prix, affiché d’avance",
+        "text": "Le total de toute la période est affiché avant la commande. Aucun frais caché et aucun renouvellement automatique."
       },
-      "enjoy": {
-        "title": "Profitez-en",
-        "text": "Les détails de votre abonnement, dont sa date de fin, restent faciles à retrouver."
+      "tracking": {
+        "title": "Chaque commande suivie",
+        "text": "Chaque commande a sa propre référence et un statut clair dans votre compte, du paiement à l’activation."
+      },
+      "help": {
+        "title": "De l’aide dans votre langue",
+        "text": "Écrivez-nous en français, en anglais ou en espagnol : un membre de notre équipe répond à chaque message."
       }
     },
     "faq": {
@@ -112,40 +101,52 @@
       "cta": "Voir toutes les questions"
     },
     "support": {
-      "title": "Vous hésitez entre deux offres ?",
-      "text": "Dites-nous comment vous regardez et sur combien d’écrans, et nous vous conseillerons la bonne offre.",
-      "cta": "Contacter l’assistance"
+      "title": "Une question avant de commander ?",
+      "text": "Écrivez-nous et recevez immédiatement une référence de demande. Nous répondons par e-mail.",
+      "cta": "Nous contacter"
+    }
+  },
+  "Showcase": {
+    "label": "Aperçu animé",
+    "choose": "Choisir un aperçu",
+    "pause": "Mettre l’animation en pause",
+    "play": "Lancer l’animation",
+    "scenes": {
+      "football": "Football",
+      "basketball": "Basket",
+      "tennis": "Tennis",
+      "cinema": "Cinéma"
+    },
+    "descriptions": {
+      "football": "Illustration d’un match de football sous les projecteurs",
+      "basketball": "Illustration d’un match de basket",
+      "tennis": "Illustration d’un échange de tennis",
+      "cinema": "Illustration d’une scène de film au coucher du soleil"
     }
   },
   "Plans": {
-    "metaTitle": "Offres et prix",
-    "metaDescription": "Comparez nos offres : le prix total pour chaque durée, le nombre d’appareils inclus et ce que comprend chaque offre.",
-    "title": "Offres et prix",
-    "subtitle": "Choisissez la durée de votre abonnement. Le prix affiché est le total pour toute la période.",
+    "metaTitle": "Offres et tarifs",
+    "metaDescription": "Un abonnement, quatre durées : 1, 3, 6 ou 12 mois. Voyez le prix total et l’équivalent mensuel avant de commander.",
+    "title": "Offres et tarifs",
+    "subtitle": "Un abonnement, quatre durées. Le prix affiché est le total pour toute la période.",
     "duration": "Durée de l’abonnement",
     "months": "{count, plural, one {# mois} other {# mois}}",
-    "totalFor": "Total pour {duration}",
     "perMonth": "environ {amount} par mois",
-    "devices": "{count, plural, one {# appareil à la fois} other {# appareils en même temps}}",
-    "recommended": "Recommandée",
-    "example": "Exemple",
-    "sampleNotice": "Ces offres sont des exemples pour cet aperçu. Vos vraies offres et vos vrais prix les remplaceront.",
-    "order": "Commander cette offre",
-    "unavailable": "Non disponible pour cette durée",
-    "checkoutSoon": "Le paiement en ligne ouvre bientôt. En attendant, envoyez-nous votre demande et nous vous répondrons avec les informations de paiement.",
-    "compareTitle": "Comparer les offres",
-    "feature": "Caractéristique",
-    "devicesRow": "Appareils en même temps",
-    "included": "Inclus",
-    "notIncluded": "Non inclus",
+    "perMonthExact": "{amount} par mois",
+    "saving": "{percent, number, percent} de moins qu’au mois",
+    "oneTime": "Paiement unique, sans renouvellement automatique",
+    "bestValue": "Le plus avantageux",
+    "selected": "Sélectionné",
+    "choose": "Choisir {duration}",
+    "includedTitle": "Inclus quelle que soit la durée",
+    "pricesNote": "Prix en {currency}. Le total est toujours affiché avant de payer.",
+    "paymentNote": "Vous payez par virement après avoir passé commande. Le paiement par carte arrive bientôt.",
     "empty": "Nos offres seront disponibles très bientôt.",
-    "faqTitle": "Questions sur les offres et le paiement",
-    "pricesNote": "Prix en {currency}. Le total est toujours affiché avant de payer."
+    "faqTitle": "Questions sur les offres et le paiement"
   },
   "About": {
     "metaTitle": "Qui sommes-nous",
     "metaDescription": "Qui nous sommes, comment nous travaillons et ce que vous pouvez attendre de {brand}.",
-    "eyebrow": "Qui sommes-nous",
     "title": "Le streaming, sans mauvaise surprise",
     "intro": "{brand} vend des abonnements de streaming avec une promesse simple : des prix clairs, des paiements vérifiés et une assistance vraiment joignable.",
     "valuesTitle": "Nos engagements",
@@ -165,7 +166,7 @@
     },
     "howTitle": "Notre façon de travailler",
     "how1": "Quand vous commandez, vous recevez une référence qui suit votre demande du début à la fin. Notre équipe vérifie votre paiement, active votre abonnement et vous informe à chaque étape.",
-    "how2": "Si quelque chose n’est pas clair, écrivez-nous à tout moment : en français, en anglais ou en arabe, un membre de notre équipe vous répondra.",
+    "how2": "Si quelque chose n’est pas clair, écrivez-nous à tout moment : en français, en anglais ou en espagnol, un membre de notre équipe vous répondra.",
     "ctaTitle": "Une question avant de choisir ?",
     "cta": "Parlez-nous"
   },
@@ -226,10 +227,9 @@
       "text": "La référence de votre demande est <ref>{reference}</ref>. Conservez-la : elle nous aide à vous répondre plus vite. Nous vous répondrons à <mail>{email}</mail>.",
       "another": "Envoyer un autre message"
     },
-    "prefill": "Bonjour, je souhaite commander l’offre {plan} pour {duration}.",
     "channels": {
       "title": "Bon à savoir",
-      "languages": "Nous répondons en français, en anglais et en arabe.",
+      "languages": "Nous répondons en français, en anglais et en espagnol.",
       "responseTime": "{hours, plural, one {Nous répondons généralement sous # heure.} other {Nous répondons généralement sous # heures.}}",
       "email": "E-mail",
       "whatsapp": "WhatsApp",
@@ -253,7 +253,7 @@
         },
         "orders": {
           "title": "Commandes et prix",
-          "text": "À compléter : comment une commande est passée et confirmée, les prix en MAD (TTC ou non), et la durée de validité d’une offre."
+          "text": "À compléter : comment une commande est passée et confirmée, les prix et leur devise (TTC ou non), et la durée de validité d’une offre."
         },
         "payment": {
           "title": "Paiement",
@@ -340,13 +340,246 @@
   },
   "OrderStatus": {
     "PENDING_PAYMENT": "En attente de paiement",
-    "PAYMENT_PROCESSING": "Paiement en cours",
+    "PAYMENT_PROCESSING": "Paiement en vérification",
     "PAID": "Paiement vérifié",
-    "PROCESSING": "En traitement",
-    "ACTIVE": "Abonnement actif",
+    "PROCESSING": "Activation en cours",
+    "ACTIVE": "Actif",
     "EXPIRED": "Expiré",
     "CANCELLED": "Annulé",
     "REFUNDED": "Remboursé"
+  },
+  "Auth": {
+    "fields": {
+      "name": "Nom complet",
+      "email": "Adresse e-mail",
+      "password": "Mot de passe",
+      "newPassword": "Nouveau mot de passe",
+      "confirmPassword": "Confirmez le nouveau mot de passe",
+      "passwordHint": "Au moins 10 caractères.",
+      "showPassword": "Afficher le mot de passe",
+      "hidePassword": "Masquer le mot de passe"
+    },
+    "errors": {
+      "name": "Veuillez indiquer votre nom.",
+      "email": "Veuillez indiquer une adresse e-mail valide.",
+      "password": "Veuillez indiquer votre mot de passe.",
+      "passwordLength": "Votre mot de passe doit contenir entre 10 et 128 caractères.",
+      "passwordMismatch": "Les deux mots de passe sont différents.",
+      "invalidCredentials": "Adresse e-mail ou mot de passe incorrect.",
+      "emailNotVerified": "Veuillez d’abord confirmer votre adresse e-mail. Nous vous avons envoyé un nouveau lien de confirmation.",
+      "rateLimited": "Trop de tentatives. Veuillez patienter quelques minutes et réessayer.",
+      "invalidLink": "Ce lien n’est pas valide ou a expiré.",
+      "failed": "Un problème est survenu. Veuillez réessayer dans un instant."
+    },
+    "signIn": {
+      "metaTitle": "Connexion",
+      "title": "Connexion",
+      "subtitle": "Suivez vos commandes et votre abonnement.",
+      "continue": "Connectez-vous pour continuer.",
+      "submit": "Se connecter",
+      "submitting": "Connexion…",
+      "forgot": "Mot de passe oublié ?",
+      "noAccount": "Pas encore de compte ?",
+      "createAccount": "Créer un compte",
+      "passwordChanged": "Votre mot de passe a été modifié. Vous pouvez vous connecter avec le nouveau."
+    },
+    "signUp": {
+      "metaTitle": "Créer un compte",
+      "title": "Créez votre compte",
+      "subtitle": "Un compte vous permet de commander et de suivre votre abonnement.",
+      "submit": "Créer mon compte",
+      "submitting": "Création du compte…",
+      "terms": "En créant un compte, vous acceptez nos <terms>conditions générales</terms> et notre <privacy>politique de confidentialité</privacy>.",
+      "haveAccount": "Vous avez déjà un compte ?",
+      "signIn": "Se connecter",
+      "checkTitle": "Vérifiez votre boîte mail",
+      "checkText": "Nous avons envoyé un e-mail à <mail>{email}</mail>. Ouvrez le lien qu’il contient pour activer votre compte.",
+      "checkHint": "Le lien expire dans 24 heures. Rien reçu ? Vérifiez vos courriers indésirables, ou connectez-vous pour recevoir un nouveau lien."
+    },
+    "forgot": {
+      "metaTitle": "Mot de passe oublié",
+      "title": "Réinitialisez votre mot de passe",
+      "subtitle": "Indiquez votre adresse e-mail et nous vous enverrons un lien pour choisir un nouveau mot de passe.",
+      "submit": "Envoyer le lien",
+      "submitting": "Envoi…",
+      "sentTitle": "Vérifiez votre boîte mail",
+      "sentText": "Si un compte utilise <mail>{email}</mail>, vous recevrez un lien dans quelques minutes. Il expire dans 1 heure.",
+      "back": "Retour à la connexion"
+    },
+    "reset": {
+      "metaTitle": "Nouveau mot de passe",
+      "title": "Choisissez un nouveau mot de passe",
+      "subtitle": "Pour votre sécurité, vous serez déconnecté de tous vos appareils.",
+      "submit": "Enregistrer le mot de passe",
+      "submitting": "Enregistrement…",
+      "newLink": "Demander un nouveau lien"
+    },
+    "verify": {
+      "metaTitle": "Confirmation de l’adresse e-mail",
+      "title": "Ce lien ne fonctionne plus",
+      "text": "Le lien de confirmation n’est pas valide ou a expiré. Connectez-vous pour en recevoir un nouveau.",
+      "signIn": "Se connecter"
+    }
+  },
+  "Account": {
+    "metaTitle": "Mon compte",
+    "nav": {
+      "label": "Rubriques du compte",
+      "overview": "Vue d’ensemble",
+      "orders": "Mes commandes"
+    },
+    "signOut": "Se déconnecter",
+    "overview": {
+      "title": "Bonjour, {name}",
+      "subtitle": "Votre abonnement et vos commandes, au même endroit.",
+      "welcome": "Votre adresse e-mail est confirmée. Bienvenue !",
+      "subscriptionTitle": "Votre abonnement",
+      "subscriptionActive": "Actif jusqu’au {date}",
+      "noSubscription": "Vous n’avez pas encore d’abonnement actif.",
+      "choose": "Choisir une durée",
+      "todoTitle": "À faire",
+      "todoPayment": "La commande <ref>{reference}</ref> attend votre virement.",
+      "todoCta": "Voir comment payer",
+      "recentTitle": "Commandes récentes",
+      "seeAll": "Voir toutes les commandes"
+    },
+    "orders": {
+      "metaTitle": "Mes commandes",
+      "title": "Mes commandes",
+      "subtitle": "Toutes vos commandes et leur avancement. Ouvrez-en une pour voir le détail.",
+      "empty": "Vous n’avez pas encore passé de commande.",
+      "emptyCta": "Voir les offres",
+      "placedOn": "Passée le {date}",
+      "view": "Détails"
+    },
+    "order": {
+      "metaTitle": "Commande {reference}",
+      "title": "Commande {reference}",
+      "back": "Toutes mes commandes",
+      "placedOn": "Passée le {date}",
+      "progress": "Avancement de la commande",
+      "steps": {
+        "placed": "Commande passée",
+        "payment": "Paiement",
+        "verification": "Vérification",
+        "activation": "Activation",
+        "active": "Actif"
+      },
+      "stepState": {
+        "done": "terminée",
+        "current": "étape en cours",
+        "upcoming": "à venir"
+      },
+      "summaryTitle": "Récapitulatif",
+      "item": "Offre",
+      "duration": "Durée",
+      "total": "Total",
+      "paymentMethod": "Moyen de paiement",
+      "methods": {
+        "bank_transfer": "Virement bancaire",
+        "cmi": "Carte bancaire",
+        "other": "Autre"
+      },
+      "pay": {
+        "title": "Payez par virement",
+        "text": "Virez <strong>{amount}</strong> sur le compte ci-dessous en indiquant <ref>{reference}</ref> dans le libellé du virement, pour que nous puissions retrouver votre paiement.",
+        "accountHolder": "Bénéficiaire",
+        "bankName": "Banque",
+        "rib": "RIB",
+        "iban": "IBAN",
+        "swift": "BIC / SWIFT",
+        "amount": "Montant",
+        "reference": "Libellé du virement",
+        "unavailable": "Les coordonnées bancaires ne sont pas disponibles pour le moment. Contactez-nous en indiquant la référence de votre commande."
+      },
+      "declare": {
+        "title": "Virement effectué ?",
+        "text": "Prévenez-nous, et notre équipe le vérifiera.",
+        "payerName": "Nom du titulaire du compte qui a payé",
+        "payerNameHint": "Seulement si ce n’est pas votre nom. Cela nous aide à retrouver votre virement.",
+        "submit": "J’ai fait le virement",
+        "submitting": "Envoi…"
+      },
+      "cancel": {
+        "summary": "Annuler cette commande",
+        "text": "Annulez seulement si vous n’avez pas payé. Cette action est définitive.",
+        "submit": "Oui, annuler la commande",
+        "submitting": "Annulation…"
+      },
+      "states": {
+        "PAYMENT_PROCESSING": {
+          "title": "Nous vérifions votre paiement",
+          "text": "Merci. Notre équipe recherche votre virement, et cette page affichera le résultat."
+        },
+        "PAID": {
+          "title": "Paiement vérifié",
+          "text": "Votre paiement est confirmé. Nous préparons maintenant votre abonnement."
+        },
+        "PROCESSING": {
+          "title": "Activation en cours",
+          "text": "Nous activons votre abonnement. Cette page sera mise à jour dès qu’il sera prêt."
+        },
+        "ACTIVE": {
+          "title": "Votre abonnement est actif",
+          "text": "Bon visionnage."
+        },
+        "EXPIRED": {
+          "title": "Cet abonnement est terminé",
+          "text": "Vous pouvez commander une nouvelle période quand vous le souhaitez."
+        },
+        "CANCELLED": {
+          "title": "Commande annulée",
+          "text": "Cette commande a été annulée. Aucun paiement n’est attendu."
+        },
+        "REFUNDED": {
+          "title": "Commande remboursée",
+          "text": "Cette commande a été remboursée."
+        }
+      },
+      "activeUntil": "Valable jusqu’au {date}",
+      "orderAgain": "Commander à nouveau",
+      "historyTitle": "Historique",
+      "created": "Commande passée",
+      "helpTitle": "Une question sur cette commande ?",
+      "helpCta": "Contacter l’assistance",
+      "notices": {
+        "placed": "Votre commande est passée. Voici comment payer.",
+        "declared": "Merci ! Nous vérifions votre virement.",
+        "cancelled": "Votre commande a été annulée."
+      },
+      "errors": {
+        "changed": "Cette commande a changé entre-temps. Son dernier statut est affiché ci-dessous.",
+        "payerName": "Veuillez indiquer au maximum 100 caractères.",
+        "rateLimited": "Trop de demandes en peu de temps. Veuillez réessayer dans quelques minutes.",
+        "failed": "Un problème est survenu. Veuillez réessayer dans un instant."
+      }
+    }
+  },
+  "Checkout": {
+    "metaTitle": "Votre commande",
+    "title": "Confirmez votre commande",
+    "subtitle": "Vérifiez les informations, puis passez commande. Vous recevrez aussitôt les informations de paiement.",
+    "durationTitle": "Durée",
+    "summaryTitle": "Récapitulatif",
+    "total": "Total à payer",
+    "oneTime": "Paiement unique, sans renouvellement automatique.",
+    "accountTitle": "Compte",
+    "paymentTitle": "Moyen de paiement",
+    "bankTransfer": "Virement bancaire",
+    "bankTransferText": "Vous recevez nos coordonnées bancaires et la référence de votre commande dès la commande passée.",
+    "card": "Paiement par carte",
+    "cardText": "Bientôt disponible",
+    "terms": "En passant commande, vous acceptez nos <terms>conditions générales</terms> et notre <refunds>politique de remboursement</refunds>.",
+    "submit": "Passer ma commande",
+    "submitting": "Commande en cours…",
+    "verifiedNote": "Votre abonnement est activé dès que notre équipe a vérifié votre paiement.",
+    "errors": {
+      "unavailable": "Cette durée n’est plus disponible. Veuillez en choisir une autre.",
+      "tooManyOpen": "Vous avez déjà des commandes non payées. Payez-en une ou annulez-la avant de passer une nouvelle commande.",
+      "noPaymentMethod": "La commande n’est pas disponible pour le moment. Veuillez nous contacter.",
+      "rateLimited": "Vous avez passé plusieurs commandes en peu de temps. Veuillez réessayer plus tard.",
+      "failed": "Votre commande n’a pas pu être passée. Veuillez réessayer dans un instant."
+    }
   },
   "Errors": {
     "title": "Un problème est survenu",
@@ -371,6 +604,14 @@
     "contact": {
       "subject": "Nous avons bien reçu votre message ({reference})",
       "body": "Bonjour {name},\n\nMerci d’avoir contacté {brand}. La référence de votre demande est {reference}. Conservez-la : elle nous aide à vous répondre plus vite.\n\nNous vous répondrons à cette adresse e-mail.\n\nVotre message :\n{message}"
+    },
+    "accountExists": {
+      "subject": "Vous avez déjà un compte",
+      "body": "Bonjour {name},\n\nQuelqu’un a essayé de créer un compte {brand} avec cette adresse e-mail, mais vous en avez déjà un.\n\nSi c’était vous, connectez-vous ici :\n{signInUrl}\n\nMot de passe oublié ? Choisissez-en un nouveau ici :\n{resetUrl}\n\nSi ce n’était pas vous, ignorez cet e-mail : votre compte n’a pas changé."
+    },
+    "orderCreated": {
+      "subject": "Commande {reference} : comment payer",
+      "body": "Bonjour {name},\n\nMerci pour votre commande {reference} ({item}).\n\nPour payer, virez {amount} sur ce compte en indiquant {reference} dans le libellé du virement :\n{bankDetails}\n\nUne fois le virement effectué, prévenez-nous sur la page de votre commande :\n{url}\n\nVotre abonnement est activé dès que notre équipe a vérifié votre paiement."
     }
   }
 }

@@ -1,33 +1,39 @@
 # Architecture
 
-Living document: update it when a decision changes. Last updated: Phases 2 and 3 (10 Nov 2026).
+Living document: update it when a decision changes. Last updated: Phase 4 and the design revision (11 Nov 2026).
 
 ## Decisions
 
 | Topic        | Decision                                                                                                                                        |
 | ------------ | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| Languages    | English, French, Arabic from day one; Arabic right-to-left. English at `/`, French at `/fr`, Arabic at `/ar`.                                   |
+| Languages    | English, French and Spanish: English at `/`, French at `/fr`, Spanish at `/es`. Arabic removed on 11 Nov 2026 (layouts stay RTL-ready).         |
 | Brand        | Temporary working name, defined only in `src/config/brand.ts` (enforced by a test).                                                             |
 | Admin UI     | English only.                                                                                                                                   |
 | Admin access | Secret path (`ADMIN_PATH`), staff sessions only. Everyone else gets the normal 404, `/admin` is never served, and there is no admin login page. |
 | Payments     | Modular providers. Bank transfer now (confirmed by staff, audit-logged); CMI planned (needs an acquirer contract and the official kit).         |
-| Currency     | MAD (`DEFAULT_CURRENCY`), amounts stored in minor units.                                                                                        |
+| Currency     | EUR (`DEFAULT_CURRENCY`, must match `prisma/catalog.ts`), amounts stored in minor units.                                                        |
 | Checkout     | Requires an account (sign-up inline), so every order can be tracked.                                                                            |
-| Example data | Example plans are flagged `isSample`, always badged "Example", and hidden unless `SHOW_SAMPLE_CONTENT=true` (never in production).              |
-| Ordering now | Until checkout exists (Phase 6), "Order this plan" opens the contact form pre-filled with the plan and duration, and says so on the page.       |
+| Catalogue    | One subscription, four durations: 1 month €9.99, 3 months €19.99, 6 months €34.99, 12 months €49.99 (`prisma/catalog.ts`, seeded).              |
+| Savings      | "Best value" and "x% less than paying monthly" are computed from the prices (rounded down), never typed by hand.                                |
+| Demo data    | Development only: a demo customer with orders in every status (`SEED_DEMO_DATA`), made through the real order flows.                            |
 
 ## Design system
 
-- **Identity ("calm cinema"):** ink-graphite surfaces in dark mode, warm paper in light mode, one amber signature colour
-  for primary actions, focus and highlights. No neon and no heavy gradients: one soft glow in the hero.
+- **Identity ("floodlight"):** night-ink surfaces lit like a stadium or a cinema, warm paper by day. Amber, the
+  floodlight, is the only action colour (buttons, focus, the selected plan). Each kind of content has its own light
+  (pitch green, court blue, cinema red, arena orange), used only as directional shading (`shade` utility) on its own
+  surfaces, so a colour always means something. No purple gradients, glow blobs or emoji labels (/unslop audit).
 - **Tokens:** all colours are OKLCH CSS variables in `src/app/globals.css`, exposed to Tailwind (`bg-card`,
   `text-brand-text`, `bg-status-success-bg`…). Components never use raw colours. Contrast was checked for body
   text, muted text, links, form borders (3:1) and focus rings in both themes, and axe re-checks every page in the
   end-to-end tests.
 - **Themes without a script:** the visitor's choice (light, dark, automatic) is a cookie. The server renders the class
   on `<html>`; "automatic" uses `prefers-color-scheme`. That gives no flash and no inline script to allow in the CSP.
-- **Type:** Figtree for Latin and Readex Pro for Arabic, both self-hosted by `next/font`. Body text is 17px with tall
-  lines (1.65; 1.85 in Arabic), and letter-spacing is never applied to Arabic (it breaks the joined letters).
+- **Type:** Figtree, self-hosted by `next/font` (latin + latin-ext). Body text is 17px with tall lines (1.65); titles
+  are bold with tight tracking, and every section and page title is start-aligned on one scale (`SectionHeading`).
+- **Motion:** the hero's animated preview plays original SVG scenes (football, basketball, tennis, cinema) with a
+  pause button, stops off-screen or in a hidden tab, and stays still for reduced motion. Content fades in on scroll
+  with CSS scroll-driven animations (progressive: nothing is hidden waiting for JavaScript).
 - **Comfort for every age:** buttons and links are at least 44px high, inputs use 16px text (no zoom on iOS), and focus
   rings are always visible. Animations are short and off for visitors who ask for reduced motion. Statuses always pair
   an icon and a text label, never colour alone.
@@ -39,10 +45,10 @@ Living document: update it when a decision changes. Last updated: Phases 2 and 3
 
 | Page       | What it does                                                                                                                                                                             |
 | ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `/`        | Hero with two CTAs, benefits, plans preview, how it works (`#how-it-works`), FAQ preview, support band, Organization/WebSite JSON-LD                                                     |
-| `/plans`   | Duration selector (links, `?duration=12`), plan cards (total and monthly equivalent, devices, features), comparison (table on wide screens, stacked on phones), plan FAQ                 |
+| `/`        | Hero with the animated preview, the four duration cards, how it works (`#how-it-works`), three promises, FAQ preview, contact band, JSON-LD                                              |
+| `/plans`   | Duration buttons (native radios) synced with four horizontal cards (`?duration=12`), what every duration includes, plan FAQ                                                              |
 | `/about`   | Commitments and way of working, with no invented facts (no founding year, customer counts or team size)                                                                                  |
-| `/faq`     | Published questions by category, with instant search that ignores accents and Arabic diacritics                                                                                          |
+| `/faq`     | Published questions by category, with instant search that ignores case and accents                                                                                                       |
 | `/contact` | Validated form → support ticket `TKT-…` + confirmation email; honeypot, rate limits (5 per IP and 3 per email per 10 min); email, WhatsApp and response time appear only when configured |
 | `/legal/*` | Terms, privacy and refunds skeletons listing what each section must contain (law 31-08, CNDP/law 09-08), marked as drafts                                                                |
 
@@ -52,10 +58,35 @@ Living document: update it when a decision changes. Last updated: Phases 2 and 3
   English). The sitemap lists the 8 pages in the 3 languages, and the Open Graph image is generated from the brand
   config.
 
+## Accounts, checkout and order tracking (Phase 4)
+
+| Page                                  | What it does                                                                                                                               |
+| ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| `/sign-up`                            | Name, email, password (10–128). Same answer for new and existing addresses; an existing owner gets an "you already have an account" email  |
+| `/verify-email`                       | Landing of the confirmation link: signs the customer in and opens the account, or explains an expired link                                 |
+| `/sign-in`                            | Email + password, `?next=` limited to `/account…` and `/checkout…`; an unconfirmed address gets a fresh link                               |
+| `/forgot-password`, `/reset-password` | Reset by email (link valid 1 hour); every session is signed out after a reset                                                              |
+| `/checkout`                           | Duration (native radios), payment method (bank transfer; card shown as "coming soon"), total recomputed on the server, one-time form token |
+| `/account`                            | To-do (orders awaiting a transfer), current subscription, recent orders                                                                    |
+| `/account/orders`                     | Every order with its status                                                                                                                |
+| `/account/orders/[ref]`               | Five-step tracker, bank details with copy buttons, "I've made the transfer", cancel (unpaid only), summary, history, help link             |
+
+- **Sessions:** Better Auth (email verification required, 7-day sessions). Forms are server actions that call
+  `auth.api` directly, so they apply their own rate limits (`src/features/auth/rate-limits.ts`); `/api/auth/*` keeps
+  Better Auth's limiter. The proxy sends visitors without a session cookie from `/account` and `/checkout` to
+  sign-in; every page and action re-checks the session.
+- **Orders:** `createOrder` takes the price from the database, writes the order, its first timeline entry, the pending
+  payment and the audit entry in one transaction, and is idempotent per form token. A customer can have at most 3
+  unpaid orders. Customer actions (`declareTransfer`, `cancelOrder`) lock the order by reference **and** owner, so
+  someone else's order is "not found" (404). Every status change goes through `transitionOrder`.
+- **Emails:** "how to pay" (bank details, reference, link to the order) after checkout, in the customer's language.
+- **Next (admin, Phase 6/8):** staff screens to confirm or reject transfers (`confirmManualPayment` is ready and
+  tested), then activation with access details.
+
 ## Stack
 
 Next.js 16.4 (App Router, Turbopack) · React 19.3 · TypeScript (strict) · Tailwind CSS 4.3 · shadcn/ui (Base UI
-primitives, RTL enabled) · Lucide · Prisma 7.10 with node-postgres · PostgreSQL 17 · Zod 4 · Better Auth 1.7 ·
+primitives) · Lucide · Prisma 7.10 with node-postgres · PostgreSQL 17 · Zod 4 · Better Auth 1.7 ·
 next-intl 4 · nodemailer · Vitest 5 · Playwright 1.65. Exact versions are pinned in `package.json`.
 
 Prisma is pinned to 7.10.1 because npm's `latest` tag for the CLI pointed at an 8.0 release candidate. Its config file
@@ -154,17 +185,17 @@ the audit log. Conventions are documented at the top of the schema file.
 - `next-intl` with `localePrefix: "as-needed"`. The first visit follows the browser language; the visitor's choice is
   remembered.
 - `<html lang dir>` is set per locale. Number formatting uses Moroccan variants (`fr-MA`, `ar-MA`, with Western digits).
-- Messages live in `messages/{en,fr,ar}.json`. Tests enforce identical keys and placeholders, Arabic script in the
-  Arabic file, ICU-safe apostrophes, and no hard-coded brand name.
+- Messages live in `messages/{en,fr,es}.json`. Tests enforce identical keys, placeholders and rich-text tags, ICU-safe
+  apostrophes, French non-breaking spaces, Spanish ¿ and ¡, and no hard-coded brand name.
 - Catalog content (plans, FAQ) is stored as localized JSON `{ en, fr, ar }`.
 
 ## Testing
 
-| Layer       | Command                             | Covers                                                                                                                                                                                                                                                                                                                               |
-| ----------- | ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Unit        | `npm test`                          | order state machine, references, payment registry and configuration, CSP, encryption, env validation, admin paths, translations (keys, placeholders, tags, script), brand isolation, roles vs migration, money formatting, pricing and comparison, search folding, contact validation, theme preference                              |
-| Integration | `npm run test:integration`          | webhook processing (duplicates, concurrency, amount, currency and provider mismatches, out-of-order events, refunds), bank-transfer confirmation and audit trail, signed webhook pipeline, append-only audit log, staff detection, proxy routing, contact tickets (honeypot, rate limits), rate limiter, plan and FAQ queries        |
-| End-to-end  | `npm run build && npm run test:e2e` | hidden admin, three languages and RTL, every page × 3 languages (one h1, metadata, canonical, hreflang), no sideways scrolling at 320px, axe WCAG 2.1 AA in light and dark, theme memory, mobile menu, plan durations and ordering, contact form with email delivery, sitemap, OG image, CSP nonce on every script, security headers |
+| Layer       | Command                             | Covers                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| ----------- | ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Unit        | `npm test`                          | order state machine, references, payment registry and configuration, CSP, encryption, env validation, admin paths, translations (keys, placeholders, tags, typography), brand isolation, roles vs migration, money formatting, durations and savings, order tracker, sign-in redirects and form rules, search folding, contact validation, theme preference                                                                                                                                                                                |
+| Integration | `npm run test:integration`          | webhook processing (duplicates, concurrency, amount, currency and provider mismatches, out-of-order events, refunds), bank-transfer confirmation and audit trail, signed webhook pipeline, append-only audit log, staff detection, proxy routing, contact tickets (honeypot, rate limits), rate limiter, catalogue and FAQ queries, checkout (server price, idempotency, limits), declaring and cancelling (owner only), customer order queries, demo data                                                                                 |
+| End-to-end  | `npm run build && npm run test:e2e` | hidden admin, three languages, animated preview (pause, reduced motion), plan cards synced with the duration buttons, sign-up with the emailed link, sign-in, checkout, "I've made the transfer", cancelling, orders private to their owner, every page × 3 languages (one h1, metadata, canonical, hreflang), no sideways scrolling at 320px, axe WCAG 2.1 AA in light and dark, theme memory, mobile menu, plan durations and ordering, contact form with email delivery, sitemap, OG image, CSP nonce on every script, security headers |
 
 ## Roadmap
 
@@ -173,9 +204,9 @@ the audit log. Conventions are documented at the top of the schema file.
 | 1     | Setup and architecture                                      | **done (in review)** |
 | 2     | Design system, typography, themes, components               | **done (in review)** |
 | 3     | Public website, responsive, SEO                             | **done (in review)** |
-| 4     | Authentication flows and customer dashboard                 | next                 |
-| 5     | Plans, orders, subscriptions                                |                      |
-| 6     | Checkout and payments (bank transfer UI; CMI once approved) |                      |
+| 4     | Authentication flows and customer dashboard                 | **done (in review)** |
+| 5     | Plans, orders, subscriptions                                | orders done; next    |
+| 6     | Checkout and payments (bank transfer UI; CMI once approved) | customer side done   |
 | 7     | AI assistant and WhatsApp                                   |                      |
 | 8     | Admin dashboard                                             |                      |
 | 9     | Security, accessibility, testing, optimization              |                      |

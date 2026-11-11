@@ -1,59 +1,67 @@
 import { afterAll, beforeEach, describe, expect, it } from "vitest";
-import { seedSampleContent } from "../../../prisma/sample-content";
+import { CATALOG_PLAN, seedCatalog } from "../../../prisma/catalog";
 import { getFaqCategories } from "@/features/faq/queries";
-import { getPublicPlans } from "@/features/plans/queries";
+import { getMainPlan, getPublicPlans } from "@/features/plans/queries";
 import { db } from "@/server/db";
 import { resetDatabase } from "../../support/db";
 
 beforeEach(async () => {
   await resetDatabase(db);
-  await seedSampleContent(db);
+  await seedCatalog(db);
 });
 afterAll(() => db.$disconnect());
 
-describe("public plans", () => {
-  it("returns active plans in order, localized, with their prices", async () => {
-    const plans = await getPublicPlans("fr", { includeSamples: true });
+describe("catalogue", () => {
+  it("sells one subscription for 1, 3, 6 or 12 months at the business's prices", async () => {
+    const plan = await getMainPlan("fr");
+    expect(plan).toMatchObject({ slug: CATALOG_PLAN.slug, name: "Abonnement" });
+    expect(plan!.prices).toEqual([
+      { durationMonths: 1, amount: 999, currency: "EUR" },
+      { durationMonths: 3, amount: 1_999, currency: "EUR" },
+      { durationMonths: 6, amount: 3_499, currency: "EUR" },
+      { durationMonths: 12, amount: 4_999, currency: "EUR" },
+    ]);
+  });
 
-    expect(plans.map((plan) => plan.slug)).toEqual(["essential", "plus", "premium"]);
-    expect(plans[0]).toMatchObject({ name: "Essentiel", tagline: "Pour un écran", maxDevices: 1, isSample: true });
-    expect(plans[0]!.prices.map((price) => price.durationMonths)).toEqual([1, 3, 6, 12]);
-    expect(plans[1]!.features.find((feature) => feature.key === "support")).toEqual({
-      key: "support",
-      label: "Assistance",
-      value: "Prioritaire",
+  it("is localized, features included", async () => {
+    const plan = await getMainPlan("es");
+    expect(plan!.name).toBe("Suscripción");
+    expect(plan!.features.find((feature) => feature.key === "no_renewal")).toEqual({
+      key: "no_renewal",
+      label: "Sin renovación automática",
+      value: undefined,
       included: true,
     });
   });
 
-  it("never shows example plans unless they are explicitly allowed", async () => {
-    expect(await getPublicPlans("en", { includeSamples: false })).toEqual([]);
+  it("can be seeded again without duplicates", async () => {
+    await seedCatalog(db);
+    expect(await db.plan.count()).toBe(1);
+    expect(await db.planPrice.count()).toBe(4);
   });
 
-  it("hides inactive plans and inactive prices", async () => {
-    await db.plan.update({ where: { slug: "premium" }, data: { isActive: false } });
-    const plus = await db.plan.findUniqueOrThrow({ where: { slug: "plus" } });
-    await db.planPrice.updateMany({ where: { planId: plus.id, durationMonths: 6 }, data: { isActive: false } });
+  it("hides inactive prices, inactive plans and prices in another currency", async () => {
+    const plan = await db.plan.findUniqueOrThrow({ where: { slug: CATALOG_PLAN.slug } });
+    await db.planPrice.updateMany({ where: { planId: plan.id, durationMonths: 6 }, data: { isActive: false } });
+    await db.planPrice.create({ data: { planId: plan.id, durationMonths: 24, amount: 50_000, currency: "MAD" } });
+    expect((await getMainPlan("en"))!.prices.map((price) => price.durationMonths)).toEqual([1, 3, 12]);
 
-    const plans = await getPublicPlans("en", { includeSamples: true });
-    expect(plans.map((plan) => plan.slug)).toEqual(["essential", "plus"]);
-    expect(plans[1]!.prices.map((price) => price.durationMonths)).toEqual([1, 3, 12]);
+    await db.plan.update({ where: { id: plan.id }, data: { isActive: false } });
+    expect(await getMainPlan("en")).toBeNull();
   });
 
   it("skips a plan whose stored content is invalid instead of breaking the page", async () => {
-    await db.plan.update({ where: { slug: "plus" }, data: { name: { en: "Only English" } } });
-    const plans = await getPublicPlans("ar", { includeSamples: true });
-    expect(plans.map((plan) => plan.slug)).toEqual(["essential", "premium"]);
-    expect(plans[0]!.name).toBe("أساسي");
+    await db.plan.update({ where: { slug: CATALOG_PLAN.slug }, data: { name: { en: "Only English" } } });
+    expect(await getPublicPlans("en")).toEqual([]);
   });
 });
 
 describe("FAQ", () => {
   it("returns published questions by category, in the requested language", async () => {
-    const categories = await getFaqCategories("ar");
+    const categories = await getFaqCategories("es");
     expect(categories.map((category) => category.slug)).toEqual(["plans-and-orders", "payment", "help"]);
-    expect(categories[0]!.name).toBe("الباقات والطلبات");
-    expect(categories[0]!.entries[0]!.question).toBe("كيف أختار باقة؟");
+    expect(categories[0]!.name).toBe("Planes y pedidos");
+    expect(categories[0]!.entries[0]!.question).toBe("¿Cómo elijo una duración?");
   });
 
   it("filters by category and limits entries", async () => {

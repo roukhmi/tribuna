@@ -59,11 +59,10 @@ test.describe("mobile menu", () => {
     await expect(page).toHaveURL(/\/fr$/);
   });
 
-  test("slides in from the left in Arabic", async ({ page }) => {
-    await page.goto("/ar");
-    await page.getByRole("button", { name: "فتح القائمة" }).click();
-    const menu = page.getByRole("dialog");
-    await expect(menu).toBeVisible();
-    await expect.poll(async () => (await menu.boundingBox())?.x ?? 999).toBeLessThan(5);
+  test("is translated, and keeps the account link one tap away", async ({ page }) => {
+    await page.goto("/es");
+    await expect(page.getByRole("banner").getByRole("link", { name: "Iniciar sesión" })).toBeVisible();
+    await page.getByRole("button", { name: "Abrir el menú" }).click();
+    await expect(page.getByRole("dialog").getByRole("link", { name: "Planes", exact: true })).toBeVisible();
   });
 });

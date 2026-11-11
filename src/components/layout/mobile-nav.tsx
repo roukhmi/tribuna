@@ -8,7 +8,7 @@ import { ThemeOptions } from "@/components/theme/theme-controls";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
-import { MAIN_NAV } from "@/config/navigation";
+import { MOBILE_NAV } from "@/config/navigation";
 import { getDirection, type Locale } from "@/i18n/config";
 import { Link, usePathname } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
@@ -44,7 +44,7 @@ export function MobileNav({ className }: { className?: string }) {
         </SheetHeader>
         <nav aria-label={t("main")} className="px-3">
           <ul className="flex flex-col">
-            {MAIN_NAV.map((item) => {
+            {MOBILE_NAV.map((item) => {
               const current = isNavItemCurrent(item, pathname);
               return (
                 <li key={item.key}>

@@ -8,16 +8,13 @@ import type { PlanView } from "./pricing";
 import { planFeaturesSchema } from "./schemas";
 
 /**
- * Active plans for the public site, localized. Example plans (isSample) only
- * appear when SHOW_SAMPLE_CONTENT=true. A plan whose stored content is invalid is
- * skipped and logged rather than breaking the page.
+ * Active plans for the public site and checkout, localized, with their active
+ * prices in the site currency. A plan whose stored content is invalid is skipped
+ * and logged rather than breaking the page.
  */
-export async function getPublicPlans(
-  locale: Locale,
-  { includeSamples = env.SHOW_SAMPLE_CONTENT }: { includeSamples?: boolean } = {},
-): Promise<PlanView[]> {
+export async function getPublicPlans(locale: Locale): Promise<PlanView[]> {
   const plans = await db.plan.findMany({
-    where: { isActive: true, ...(includeSamples ? {} : { isSample: false }) },
+    where: { isActive: true },
     orderBy: [{ sortOrder: "asc" }, { createdAt: "asc" }],
     include: {
       prices: {
@@ -34,20 +31,11 @@ export async function getPublicPlans(
       logger.error("plans.invalid_content", { planId: plan.id, slug: plan.slug });
       return [];
     }
-    const optional = (value: unknown) => {
-      const parsed = localizedTextSchema.safeParse(value);
-      return parsed.success ? localize(parsed.data, locale) : undefined;
-    };
     return [
       {
         id: plan.id,
         slug: plan.slug,
         name: localize(name.data, locale),
-        tagline: optional(plan.tagline),
-        description: optional(plan.description),
-        maxDevices: plan.maxDevices,
-        isRecommended: plan.isRecommended,
-        isSample: plan.isSample,
         features: features.data.map((feature) => ({
           key: feature.key,
           label: localize(feature.label, locale),
@@ -58,4 +46,9 @@ export async function getPublicPlans(
       },
     ];
   });
+}
+
+/** The plan sold on the site: the first active plan that has at least one price. */
+export async function getMainPlan(locale: Locale): Promise<PlanView | null> {
+  return (await getPublicPlans(locale)).find((plan) => plan.prices.length > 0) ?? null;
 }

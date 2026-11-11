@@ -1,12 +1,12 @@
 import { expect, test } from "@playwright/test";
 
 const HEADLINES = {
-  en: "Choose your plan. We take care of the rest.",
-  fr: "Choisissez votre offre. Nous nous occupons du reste.",
-  ar: "اختر باقتك، ونحن نتكفّل بالباقي.",
+  en: "Matches and films, one simple subscription.",
+  fr: "Matchs et films, un seul abonnement.",
+  es: "Partidos y películas, una suscripción sencilla.",
 };
 
-test.describe("three languages from day one", () => {
+test.describe("English, French and Spanish", () => {
   test("serves English at / without a prefix", async ({ page }) => {
     await page.goto("/");
     await expect(page.locator("html")).toHaveAttribute("lang", "en");
@@ -14,32 +14,42 @@ test.describe("three languages from day one", () => {
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(HEADLINES.en);
   });
 
-  test("serves French at /fr and Arabic right-to-left at /ar", async ({ page }) => {
+  test("serves French at /fr and Spanish at /es", async ({ page }) => {
     await page.goto("/fr");
     await expect(page.locator("html")).toHaveAttribute("lang", "fr");
-    await expect(page.locator("html")).toHaveAttribute("dir", "ltr");
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(HEADLINES.fr);
 
-    await page.goto("/ar");
-    await expect(page.locator("html")).toHaveAttribute("lang", "ar");
-    await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText(HEADLINES.ar);
+    await page.goto("/es");
+    await expect(page.locator("html")).toHaveAttribute("lang", "es");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(HEADLINES.es);
+  });
+
+  test("no longer serves Arabic", async ({ page }) => {
+    const response = await page.goto("/ar");
+    expect(response?.status()).toBe(404);
   });
 
   test("follows the browser language on a first visit", async ({ browser }) => {
-    const context = await browser.newContext({ locale: "fr-FR" });
+    const context = await browser.newContext({ locale: "es-ES" });
     const page = await context.newPage();
     await page.goto("/");
-    await expect(page).toHaveURL(/\/fr$/);
+    await expect(page).toHaveURL(/\/es$/);
     await context.close();
   });
 
   test("the language menu keeps the visitor on the same page", async ({ page }) => {
-    await page.goto("/plans?duration=12");
+    await page.goto("/plans?duration=6");
     await page.getByRole("button", { name: "Choose language" }).click();
-    await page.getByRole("menuitem", { name: "العربية" }).click();
-    await expect(page).toHaveURL(/\/ar\/plans\?duration=12$/);
-    await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
+    await page.getByRole("menuitem", { name: "Español" }).click();
+    await expect(page).toHaveURL(/\/es\/plans\?duration=6$/);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Planes y precios");
+  });
+
+  test("prices are written the way each language writes them", async ({ page }) => {
+    await page.goto("/plans?duration=12");
+    await expect(page.getByRole("article", { name: "12 months" })).toContainText("€49.99");
+    await page.goto("/fr/plans?duration=12");
+    await expect(page.getByRole("article", { name: "12 mois" })).toContainText("49,99 €");
   });
 
   test("unknown pages return a 404 in the visitor's language", async ({ page }) => {

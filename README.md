@@ -1,12 +1,12 @@
 # Streaming subscription platform
 
 Storefront and customer portal for streaming subscriptions: plans and checkout, a customer dashboard to track
-orders and subscriptions, an AI assistant, WhatsApp support and a hidden admin area. English, French and Arabic
-(right-to-left) from day one.
+orders and subscriptions, an AI assistant, WhatsApp support and a hidden admin area. English, French and Spanish.
 
-**Status: Phases 1–3 done (in review).** The public site works in three languages, in light and dark mode: home,
-plans, about, FAQ, contact and legal drafts. Sign-in, the dashboard, checkout, the assistant and the admin screens
-come next. The roadmap, decisions and trade-offs are in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+**Status: Phases 1–4 done (in review).** The public site (home with an animated preview, plans, about, FAQ, contact,
+legal drafts), accounts (sign-up with email confirmation, sign-in, password reset), checkout by bank transfer and the
+customer area with order tracking work in three languages, in light and dark mode. The admin screens (verifying
+transfers, activation), card payment and the assistant come next. The roadmap, decisions and trade-offs are in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ## Requirements
 
@@ -20,16 +20,19 @@ npm install
 cp .env.example .env   # then fill in the secrets (each variable is documented in the file)
 npm run db:up          # PostgreSQL on port 5433 + Mailpit (http://localhost:8025)
 npm run db:deploy      # apply the migrations
-npm run db:seed        # roles + the first admin account (SEED_ADMIN_*), + example content if SEED_SAMPLE_CONTENT=true
-npm run dev            # http://localhost:3000  (French: /fr, Arabic: /ar)
+npm run db:seed        # roles, catalogue + FAQ, first admin (SEED_ADMIN_*), demo customer if SEED_DEMO_DATA=true
+npm run dev            # http://localhost:3000  (French: /fr, Spanish: /es)
 npm run db:down        # stop the containers when you are done
 ```
 
 The app validates its configuration at startup and stops with a clear message if anything is missing.
 
-**Example content:** in development, `SEED_SAMPLE_CONTENT=true` creates three example plans (always badged "Example")
-and starter FAQ entries, and `SHOW_SAMPLE_CONTENT=true` displays them. Keep both `false` in production: example
-plans are then never shown, even if they exist in the database.
+**Catalogue:** `prisma/catalog.ts` holds the subscription and its prices (1, 3, 6 and 12 months, in EUR) and the
+starter FAQ; `npm run db:seed` creates or updates them. `DEFAULT_CURRENCY` must match the catalogue currency.
+
+**Demo customer (development only):** with `SEED_DEMO_DATA=true`, the seed creates `SEED_DEMO_EMAIL` (password
+`SEED_DEMO_PASSWORD`) with orders in every status, made through the real order flows, so the customer area can be
+reviewed at once. The seed refuses it when `NODE_ENV=production`.
 
 ## Scripts
 
@@ -39,7 +42,7 @@ plans are then never shown, even if they exist in the database.
 | `npm run build` / `start`  | Production build / server                                              |
 | `npm run check`            | Lint + type check + formatting + unit tests                            |
 | `npm test`                 | Unit tests (no database)                                               |
-| `npm run test:integration` | Database tests: payments, audit log, hidden admin (needs `db:up`)      |
+| `npm run test:integration` | Database tests: orders, payments, audit log, hidden admin (`db:up`)    |
 | `npm run test:e2e`         | Browser tests against the production build (run `npm run build` first) |
 | `npm run db:migrate`       | Create a migration after changing `prisma/schema.prisma`               |
 | `npm run db:studio`        | Browse the database                                                    |
@@ -73,7 +76,7 @@ The name is a temporary working name. To change it, edit `src/config/brand.ts` a
 - Served only at `/<ADMIN_PATH>` (secret, set per environment) and only to staff accounts (support, admin).
 - Everyone else, signed in or not, gets the normal "page not found", identical to any unknown URL. `/admin` itself is
   never served, there is no admin login page, and the address appears in no public page, `robots.txt` or sitemap.
-- Staff sign in through the normal sign-in page (Phase 4), then open the admin address.
+- Staff sign in through the normal sign-in page (`/sign-in`), then open the admin address.
 - The secret address hides the area; it does not protect it. Every admin page and every admin action checks the
   session and the permission on the server.
 

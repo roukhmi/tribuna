@@ -48,7 +48,7 @@ test.describe("the admin area is invisible to customers and visitors", () => {
 
   test("public pages, robots.txt and the sitemap never reveal the admin address", async () => {
     for (const client of [anonymous, customer]) {
-      for (const path of ["/", "/fr", "/ar", "/missing-page", "/robots.txt", "/sitemap.xml"]) {
+      for (const path of ["/", "/fr", "/es", "/missing-page", "/robots.txt", "/sitemap.xml"]) {
         expect(await (await client.get(path)).text(), path).not.toContain(ADMIN_PATH);
       }
     }

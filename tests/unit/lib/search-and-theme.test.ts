@@ -8,11 +8,9 @@ describe("search normalization", () => {
     expect(normalizeForSearch("Prélèvement")).toContain(normalizeForSearch("prelevement"));
   });
 
-  it("folds Arabic diacritics and letter variants", () => {
-    expect(normalizeForSearch("أسئلة")).toBe(normalizeForSearch("اسئلة"));
-    expect(normalizeForSearch("مَرْحَبًا")).toBe("مرحبا");
-    expect(normalizeForSearch("الباقة")).toBe(normalizeForSearch("الباقه"));
-    expect(normalizeForSearch("على")).toBe(normalizeForSearch("علي"));
+  it("ignores Spanish accents and the tilde", () => {
+    expect(normalizeForSearch("¿Cómo funciona la Suscripción?")).toBe("¿como funciona la suscripcion?");
+    expect(normalizeForSearch("Año")).toBe(normalizeForSearch("ano"));
   });
 
   it("collapses whitespace", () => {

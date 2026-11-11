@@ -11,11 +11,11 @@
  */
 export const brand = {
   /** Product name shown in the UI, page titles and emails. */
-  name: "Lumora",
+  name: "Tribuna",
   /** Registered company name for receipts, invoices and the footer. */
-  legalName: "Lumora",
-  /** True while the name is a temporary working name. */
-  isWorkingName: true,
+  legalName: "Tribuna",
+  /** Chosen by the business on 11 Nov 2026 (domain and trademark checks still to do). */
+  isWorkingName: false,
   /** Single-colour mark (uses currentColor via CSS mask), square. */
   markPath: "/brand/mark.svg",
 } as const;

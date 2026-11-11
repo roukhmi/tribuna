@@ -6,13 +6,11 @@ import { notFound } from "next/navigation";
 import { ContactForm } from "@/components/contact/contact-form";
 import { SectionHeading } from "@/components/marketing/section-heading";
 import { buttonVariants } from "@/components/ui/button";
-import { resolveDuration } from "@/features/plans/pricing";
-import { getPublicPlans } from "@/features/plans/queries";
+import { normalizeReference, REFERENCE_PATTERN } from "@/features/orders/reference";
 import { routing } from "@/i18n/routing";
 import { pageMetadata } from "@/lib/page-metadata";
 import { cn } from "@/lib/utils";
 import { whatsappLink } from "@/lib/whatsapp";
-import { loadSafely } from "@/server/safe-load";
 import { getSupportChannels } from "@/server/support-channels";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/contact">): Promise<Metadata> {
@@ -29,28 +27,15 @@ export default async function ContactPage({ params, searchParams }: PageProps<"/
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
   const t = await getTranslations("Contact");
-  const tPlans = await getTranslations("Plans");
   const query = await searchParams;
 
-  // "Order this plan" from the plans page arrives here with ?plan=<slug>&duration=<months>.
-  let defaults: { topic?: "ORDER"; message?: string } | undefined;
-  const planSlug = first(query.plan);
-  if (planSlug) {
-    const plans = await loadSafely("contact.plan", () => getPublicPlans(locale));
-    const plan = plans.ok ? plans.data.find((item) => item.slug === planSlug) : undefined;
-    const months = plan
-      ? resolveDuration(
-          plan.prices.map((price) => price.durationMonths),
-          first(query.duration),
-        )
-      : null;
-    if (plan && months) {
-      defaults = {
-        topic: "ORDER",
-        message: t("prefill", { plan: plan.name, duration: tPlans("months", { count: months }) }),
-      };
-    }
-  }
+  // "A question about this order?" on an order page arrives here with ?order=<reference>.
+  const orderQuery = first(query.order);
+  const orderReference = orderQuery ? normalizeReference(orderQuery) : undefined;
+  const defaults =
+    orderReference && REFERENCE_PATTERN.test(orderReference) && orderReference.startsWith("ORD-")
+      ? { topic: "ORDER" as const, orderReference }
+      : undefined;
 
   const channels = getSupportChannels();
   const cardClass = "flex items-start gap-4 rounded-2xl border bg-card p-5";

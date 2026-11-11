@@ -36,7 +36,12 @@ export function LocaleMenu({ className }: { className?: string }) {
         className={cn(buttonVariants({ variant: "ghost", size: "default" }), "gap-2 px-3", className)}
       >
         <Globe aria-hidden="true" className="size-5" />
-        <span lang={current}>{localeSettings[current].label}</span>
+        <span lang={current} className="uppercase xl:hidden">
+          {current}
+        </span>
+        <span lang={current} className="hidden xl:inline">
+          {localeSettings[current].label}
+        </span>
         <span className="sr-only">, {t("languageSwitcher")}</span>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-auto min-w-44">

@@ -23,7 +23,7 @@ test.describe("security headers and content security policy", () => {
     page.on("console", (message) => {
       if (/content security policy/i.test(message.text())) violations.push(message.text());
     });
-    for (const path of ["/", "/ar", "/fr/introuvable"]) {
+    for (const path of ["/", "/es", "/fr/introuvable"]) {
       await page.goto(path);
       await page.waitForFunction(() => "next" in window);
     }

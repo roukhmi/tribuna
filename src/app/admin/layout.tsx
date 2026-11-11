@@ -33,7 +33,13 @@ export default async function AdminLayout({ children }: LayoutProps<"/admin">) {
 
   // suppressHydrationWarning: see app/[locale]/layout.tsx (browser-extension attributes).
   return (
-    <html lang="en" dir="ltr" className={cn(fontVariables, themeClassName(theme))} suppressHydrationWarning>
+    <html
+      lang="en"
+      dir="ltr"
+      data-scroll-behavior="smooth"
+      className={cn(fontVariables, themeClassName(theme))}
+      suppressHydrationWarning
+    >
       <body className="min-h-dvh bg-background text-foreground antialiased" suppressHydrationWarning>
         {children}
       </body>

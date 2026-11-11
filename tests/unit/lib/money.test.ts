@@ -2,29 +2,28 @@ import { describe, expect, it } from "vitest";
 import { formatMoney, monthlyEquivalent } from "@/lib/money";
 
 const NBSP = " ";
-const ARABIC_INDIC_DIGITS = /[٠-٩]/;
+const NNBSP = " ";
 
 describe("money formatting", () => {
-  it("drops the decimals for whole amounts, in each language's own format", () => {
-    expect(formatMoney(9_900, "MAD", "en")).toBe(`MAD${NBSP}99`);
-    expect(formatMoney(9_900, "MAD", "fr")).toBe(`99${NBSP}MAD`);
-    expect(formatMoney(9_900, "MAD", "ar")).toContain(`99${NBSP}د.م.`);
+  it("formats euros the way each language writes them", () => {
+    expect(formatMoney(4_999, "EUR", "en")).toBe("€49.99");
+    expect(formatMoney(4_999, "EUR", "fr")).toBe(`49,99${NBSP}€`);
+    expect(formatMoney(4_999, "EUR", "es")).toBe(`49,99${NBSP}€`);
   });
 
-  it("keeps the centimes when there are some", () => {
-    expect(formatMoney(9_950, "MAD", "fr")).toBe(`99,50${NBSP}MAD`);
-    expect(formatMoney(9_950, "MAD", "en")).toBe(`MAD${NBSP}99.50`);
+  it("drops the decimals for whole amounts", () => {
+    expect(formatMoney(5_000, "EUR", "en")).toBe("€50");
+    expect(formatMoney(5_000, "EUR", "fr")).toBe(`50${NBSP}€`);
   });
 
-  it("uses Western digits in Arabic, as customers in Morocco expect", () => {
-    const formatted = formatMoney(189_900, "MAD", "ar");
-    expect(formatted).toMatch(/1[\s.,  ]?899/);
-    expect(formatted).not.toMatch(ARABIC_INDIC_DIGITS);
+  it("groups thousands with each language's separator", () => {
+    expect(formatMoney(123_450, "EUR", "en")).toBe("€1,234.50");
+    expect(formatMoney(123_450, "EUR", "fr")).toBe(`1${NNBSP}234,50${NBSP}€`);
   });
 
   it("computes an honest monthly equivalent", () => {
-    expect(monthlyEquivalent(89_900, 12)).toBe(7_492);
-    expect(monthlyEquivalent(27_900, 3)).toBe(9_300);
+    expect(monthlyEquivalent(4_999, 12)).toBe(417);
+    expect(monthlyEquivalent(1_999, 3)).toBe(666);
     expect(() => monthlyEquivalent(1_000, 0)).toThrow(RangeError);
   });
 });

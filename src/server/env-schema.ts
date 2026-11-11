@@ -14,6 +14,7 @@ export const RESERVED_PATH_SEGMENTS: ReadonlySet<string> = new Set([
   "api",
   "_next",
   "dashboard",
+  "account",
   "checkout",
   "plans",
   "about",
@@ -84,10 +85,11 @@ export const serverEnvSchema = z
     SMTP_PASSWORD: z.string().min(1).optional(),
     MAIL_FROM: z.string().min(3).optional(),
 
+    /** Currency of the catalogue prices shown and sold (ISO-4217). */
     DEFAULT_CURRENCY: z
       .string()
-      .regex(/^[A-Z]{3}$/, "must be an ISO-4217 code such as MAD")
-      .default("MAD"),
+      .regex(/^[A-Z]{3}$/, "must be an ISO-4217 code such as EUR")
+      .default("EUR"),
     PAYMENT_PROVIDERS: providerList.default(["bank_transfer"]),
 
     WHATSAPP_NUMBER: z
@@ -101,8 +103,6 @@ export const serverEnvSchema = z
     SUPPORT_EMAIL: z.email().optional(),
     /** Typical reply delay shown to customers (only when set, so we never promise an invented delay). */
     SUPPORT_RESPONSE_HOURS: z.coerce.number().int().min(1).max(168).optional(),
-    /** Show catalogue entries flagged as examples (development and previews only; keep false in production). */
-    SHOW_SAMPLE_CONTENT: booleanFromString.default(false),
   })
   .refine((env) => !env.SMTP_USER || env.SMTP_PASSWORD, {
     message: "SMTP_PASSWORD is required when SMTP_USER is set",

@@ -1,7 +1,7 @@
 {
   "Metadata": {
-    "title": "{brand} — Premium streaming subscriptions",
-    "description": "Choose a streaming plan with clear prices, pay securely and get help in English, French or Arabic."
+    "title": "{brand} — Sport and film streaming subscriptions",
+    "description": "Matches and films with one subscription: choose 1, 3, 6 or 12 months, see the full price before you order and follow your order from your account."
   },
   "Common": {
     "skipToContent": "Skip to main content",
@@ -9,7 +9,10 @@
     "language": "Language",
     "menu": "Menu",
     "openMenu": "Open menu",
-    "closeMenu": "Close menu"
+    "closeMenu": "Close menu",
+    "copy": "Copy",
+    "copied": "Copied",
+    "copyValue": "Copy: {label}"
   },
   "Theme": {
     "label": "Display",
@@ -25,10 +28,12 @@
     "faq": "FAQ",
     "about": "About us",
     "contact": "Contact",
-    "explorePlans": "Explore plans"
+    "explorePlans": "See plans",
+    "signIn": "Sign in",
+    "account": "My account"
   },
   "Footer": {
-    "tagline": "Streaming subscriptions with clear prices, verified payments and support in your language.",
+    "tagline": "Matches and films with one simple subscription: clear prices, verified payments and help in your language.",
     "payment": "Payment by bank transfer. Card payment is coming soon.",
     "service": "Service",
     "company": "Company",
@@ -40,70 +45,54 @@
   },
   "Home": {
     "hero": {
-      "eyebrow": "Streaming subscriptions, made clear",
-      "title": "Choose your plan. We take care of the rest.",
-      "description": "Clear prices, verified payments and real support in English, French and Arabic, from your first order to every renewal.",
-      "primaryCta": "Explore plans",
-      "secondaryCta": "Contact support",
-      "trust": {
-        "payments": "Verified payments",
-        "languages": "Help in 3 languages",
-        "fees": "No hidden fees"
-      }
-    },
-    "benefits": {
-      "title": "Simple for everyone",
-      "subtitle": "Every step is designed to be clear, whatever your age or your device.",
-      "items": {
-        "prices": {
-          "title": "Clear prices",
-          "text": "The total for the whole period is shown before you pay. No hidden fees and no automatic renewal."
-        },
-        "payment": {
-          "title": "Verified payments",
-          "text": "Pay by bank transfer: our team checks every payment. Card payment is coming soon."
-        },
-        "tracking": {
-          "title": "Every step followed",
-          "text": "Each order gets its own reference, and you are kept informed from payment to activation."
-        },
-        "language": {
-          "title": "Help in your language",
-          "text": "Write to us in English, French or Arabic. Our team reads and answers every message."
-        },
-        "devices": {
-          "title": "Several screens",
-          "text": "Depending on the plan, watch on one or more devices at the same time."
-        },
-        "privacy": {
-          "title": "Your data protected",
-          "text": "We only ask for what we need, and card details are never stored on our servers."
-        }
+      "title": "Matches and films, one simple subscription.",
+      "description": "Choose 1, 3, 6 or 12 months. You see the full price before you order, pay by bank transfer and follow every step from your account.",
+      "primaryCta": "See the plans",
+      "secondaryCta": "How it works",
+      "points": {
+        "price": "Full price shown up front",
+        "renewal": "No automatic renewal",
+        "tracking": "Orders tracked in your account"
       }
     },
     "plans": {
-      "title": "Our plans",
-      "subtitle": "Prices shown for {duration}. Every duration is on the plans page.",
-      "cta": "Compare all plans"
+      "title": "Choose your duration",
+      "subtitle": "The same subscription for every duration. The longer it lasts, the less you pay per month.",
+      "cta": "Plan details"
     },
     "steps": {
       "title": "How it works",
-      "subtitle": "Four simple steps, and one reference that follows your order.",
+      "subtitle": "Four steps, and one reference that follows your order from start to finish.",
       "choose": {
-        "title": "Choose your plan",
-        "text": "Compare the plans and pick the duration that suits you."
+        "title": "Choose a duration",
+        "text": "Pick 1, 3, 6 or 12 months and create your account."
       },
       "pay": {
-        "title": "Pay securely",
-        "text": "Make a bank transfer with your order reference in the description."
+        "title": "Pay by bank transfer",
+        "text": "Write your order reference in the transfer description."
+      },
+      "verify": {
+        "title": "We verify your payment",
+        "text": "Our team checks your transfer and confirms it in your account."
       },
       "activate": {
-        "title": "We activate it",
-        "text": "Our team verifies your payment and activates your subscription."
+        "title": "Your subscription starts",
+        "text": "Follow the activation and find your end date in your account."
+      }
+    },
+    "promises": {
+      "title": "What you can count on",
+      "price": {
+        "title": "One price, shown up front",
+        "text": "The total for the whole period is shown before you order. No hidden fees and no automatic renewal."
       },
-      "enjoy": {
-        "title": "Enjoy",
-        "text": "Your subscription details, including its end date, stay easy to find."
+      "tracking": {
+        "title": "Every order tracked",
+        "text": "Each order has its own reference and a clear status in your account, from payment to activation."
+      },
+      "help": {
+        "title": "Help in your language",
+        "text": "Write to us in English, French or Spanish: a member of our team answers every message."
       }
     },
     "faq": {
@@ -112,40 +101,52 @@
       "cta": "See all questions"
     },
     "support": {
-      "title": "Not sure which plan to choose?",
-      "text": "Tell us how you watch and on how many screens, and we will recommend the right plan.",
-      "cta": "Contact support"
+      "title": "A question before you order?",
+      "text": "Write to us and get a request reference straight away. We answer by email.",
+      "cta": "Contact us"
+    }
+  },
+  "Showcase": {
+    "label": "Animated preview",
+    "choose": "Choose a preview",
+    "pause": "Pause the animation",
+    "play": "Play the animation",
+    "scenes": {
+      "football": "Football",
+      "basketball": "Basketball",
+      "tennis": "Tennis",
+      "cinema": "Cinema"
+    },
+    "descriptions": {
+      "football": "Illustration of a football match under floodlights",
+      "basketball": "Illustration of a basketball game",
+      "tennis": "Illustration of a tennis rally",
+      "cinema": "Illustration of a film scene at sunset"
     }
   },
   "Plans": {
     "metaTitle": "Plans and prices",
-    "metaDescription": "Compare our plans: the total price for each duration, the number of devices included and what each plan offers.",
+    "metaDescription": "One subscription, four durations: 1, 3, 6 or 12 months. See the total price and the monthly equivalent before you order.",
     "title": "Plans and prices",
-    "subtitle": "Choose how long you want to subscribe. The price shown is the total for the whole period.",
+    "subtitle": "One subscription, four durations. The price shown is the total for the whole period.",
     "duration": "Subscription duration",
     "months": "{count, plural, one {# month} other {# months}}",
-    "totalFor": "Total for {duration}",
     "perMonth": "about {amount} per month",
-    "devices": "{count, plural, one {# device at a time} other {# devices at the same time}}",
-    "recommended": "Recommended",
-    "example": "Example",
-    "sampleNotice": "These plans are examples for this preview. Your real plans and prices will replace them.",
-    "order": "Order this plan",
-    "unavailable": "Not available for this duration",
-    "checkoutSoon": "Online checkout opens soon. For now, send us your request and we will reply with the payment details.",
-    "compareTitle": "Compare the plans",
-    "feature": "Feature",
-    "devicesRow": "Devices at the same time",
-    "included": "Included",
-    "notIncluded": "Not included",
+    "perMonthExact": "{amount} per month",
+    "saving": "{percent, number, percent} less than paying monthly",
+    "oneTime": "One payment, no automatic renewal",
+    "bestValue": "Best value",
+    "selected": "Selected",
+    "choose": "Choose {duration}",
+    "includedTitle": "Included with every duration",
+    "pricesNote": "Prices in {currency}. The total is always shown before you pay.",
+    "paymentNote": "You pay by bank transfer after placing your order. Card payment is coming soon.",
     "empty": "Our plans will be available very soon.",
-    "faqTitle": "Questions about plans and payment",
-    "pricesNote": "Prices in {currency}. The total is always shown before you pay."
+    "faqTitle": "Questions about plans and payment"
   },
   "About": {
     "metaTitle": "About us",
     "metaDescription": "Who we are, how we work and what you can expect from {brand}.",
-    "eyebrow": "About us",
     "title": "Streaming, without the guesswork",
     "intro": "{brand} sells streaming subscriptions with one simple promise: clear prices, verified payments and support you can actually reach.",
     "valuesTitle": "Our commitments",
@@ -165,7 +166,7 @@
     },
     "howTitle": "How we work",
     "how1": "When you order, you receive a reference that follows your request from start to finish. Our team verifies your payment, activates your subscription and keeps you informed at every step.",
-    "how2": "If something is unclear, write to us at any time: in English, French or Arabic, a member of our team will answer you.",
+    "how2": "If something is unclear, write to us at any time: in English, French or Spanish, a member of our team will answer you.",
     "ctaTitle": "A question before you choose?",
     "cta": "Talk to us"
   },
@@ -226,10 +227,9 @@
       "text": "Your request reference is <ref>{reference}</ref>. Keep it: it helps us answer faster. We will reply to <mail>{email}</mail>.",
       "another": "Send another message"
     },
-    "prefill": "Hello, I would like to order the {plan} plan for {duration}.",
     "channels": {
       "title": "Good to know",
-      "languages": "We answer in English, French and Arabic.",
+      "languages": "We answer in English, French and Spanish.",
       "responseTime": "{hours, plural, one {We usually reply within # hour.} other {We usually reply within # hours.}}",
       "email": "Email",
       "whatsapp": "WhatsApp",
@@ -253,7 +253,7 @@
         },
         "orders": {
           "title": "Orders and prices",
-          "text": "To complete: how an order is placed and confirmed, prices in MAD (taxes included or not), and how long an offer is valid."
+          "text": "To complete: how an order is placed and confirmed, the prices and their currency (taxes included or not), and how long an offer is valid."
         },
         "payment": {
           "title": "Payment",
@@ -339,14 +339,247 @@
     }
   },
   "OrderStatus": {
-    "PENDING_PAYMENT": "Pending payment",
-    "PAYMENT_PROCESSING": "Payment processing",
+    "PENDING_PAYMENT": "Awaiting payment",
+    "PAYMENT_PROCESSING": "Payment under review",
     "PAID": "Payment verified",
-    "PROCESSING": "Processing",
-    "ACTIVE": "Subscription active",
+    "PROCESSING": "Activation in progress",
+    "ACTIVE": "Active",
     "EXPIRED": "Expired",
     "CANCELLED": "Cancelled",
     "REFUNDED": "Refunded"
+  },
+  "Auth": {
+    "fields": {
+      "name": "Full name",
+      "email": "Email address",
+      "password": "Password",
+      "newPassword": "New password",
+      "confirmPassword": "Confirm the new password",
+      "passwordHint": "At least 10 characters.",
+      "showPassword": "Show password",
+      "hidePassword": "Hide password"
+    },
+    "errors": {
+      "name": "Please enter your name.",
+      "email": "Please enter a valid email address.",
+      "password": "Please enter your password.",
+      "passwordLength": "Your password must have between 10 and 128 characters.",
+      "passwordMismatch": "The two passwords are different.",
+      "invalidCredentials": "Incorrect email address or password.",
+      "emailNotVerified": "Please confirm your email address first. We have sent you a new confirmation link.",
+      "rateLimited": "Too many attempts. Please wait a few minutes and try again.",
+      "invalidLink": "This link is invalid or has expired.",
+      "failed": "Something went wrong. Please try again in a moment."
+    },
+    "signIn": {
+      "metaTitle": "Sign in",
+      "title": "Sign in",
+      "subtitle": "Follow your orders and your subscription.",
+      "continue": "Sign in to continue.",
+      "submit": "Sign in",
+      "submitting": "Signing in…",
+      "forgot": "Forgot your password?",
+      "noAccount": "No account yet?",
+      "createAccount": "Create an account",
+      "passwordChanged": "Your password has been changed. You can sign in with the new one."
+    },
+    "signUp": {
+      "metaTitle": "Create an account",
+      "title": "Create your account",
+      "subtitle": "You need an account to order and to follow your subscription.",
+      "submit": "Create my account",
+      "submitting": "Creating your account…",
+      "terms": "By creating an account, you accept our <terms>terms of service</terms> and our <privacy>privacy policy</privacy>.",
+      "haveAccount": "Already have an account?",
+      "signIn": "Sign in",
+      "checkTitle": "Check your inbox",
+      "checkText": "We have sent an email to <mail>{email}</mail>. Open the link inside to activate your account.",
+      "checkHint": "The link expires in 24 hours. Nothing received? Check your spam folder, or sign in to receive a new link."
+    },
+    "forgot": {
+      "metaTitle": "Forgotten password",
+      "title": "Reset your password",
+      "subtitle": "Enter your email address and we will send you a link to choose a new password.",
+      "submit": "Send the link",
+      "submitting": "Sending…",
+      "sentTitle": "Check your inbox",
+      "sentText": "If an account uses <mail>{email}</mail>, you will receive a link in a few minutes. It expires in 1 hour.",
+      "back": "Back to sign in"
+    },
+    "reset": {
+      "metaTitle": "New password",
+      "title": "Choose a new password",
+      "subtitle": "For your security, you will be signed out on all your devices.",
+      "submit": "Save the new password",
+      "submitting": "Saving…",
+      "newLink": "Ask for a new link"
+    },
+    "verify": {
+      "metaTitle": "Email confirmation",
+      "title": "This link no longer works",
+      "text": "The confirmation link is invalid or has expired. Sign in to receive a new one.",
+      "signIn": "Sign in"
+    }
+  },
+  "Account": {
+    "metaTitle": "My account",
+    "nav": {
+      "label": "Account sections",
+      "overview": "Overview",
+      "orders": "My orders"
+    },
+    "signOut": "Sign out",
+    "overview": {
+      "title": "Hello, {name}",
+      "subtitle": "Your subscription and your orders, in one place.",
+      "welcome": "Your email address is confirmed. Welcome!",
+      "subscriptionTitle": "Your subscription",
+      "subscriptionActive": "Active until {date}",
+      "noSubscription": "You don’t have an active subscription yet.",
+      "choose": "Choose a duration",
+      "todoTitle": "To do",
+      "todoPayment": "Order <ref>{reference}</ref> is waiting for your transfer.",
+      "todoCta": "See how to pay",
+      "recentTitle": "Recent orders",
+      "seeAll": "See all orders"
+    },
+    "orders": {
+      "metaTitle": "My orders",
+      "title": "My orders",
+      "subtitle": "Every order and where it stands. Open one to see its details.",
+      "empty": "You haven’t placed an order yet.",
+      "emptyCta": "See the plans",
+      "placedOn": "Placed on {date}",
+      "view": "Details"
+    },
+    "order": {
+      "metaTitle": "Order {reference}",
+      "title": "Order {reference}",
+      "back": "All my orders",
+      "placedOn": "Placed on {date}",
+      "progress": "Order progress",
+      "steps": {
+        "placed": "Order placed",
+        "payment": "Payment",
+        "verification": "Verification",
+        "activation": "Activation",
+        "active": "Active"
+      },
+      "stepState": {
+        "done": "completed",
+        "current": "current step",
+        "upcoming": "upcoming"
+      },
+      "summaryTitle": "Summary",
+      "item": "Plan",
+      "duration": "Duration",
+      "total": "Total",
+      "paymentMethod": "Payment method",
+      "methods": {
+        "bank_transfer": "Bank transfer",
+        "cmi": "Card",
+        "other": "Other"
+      },
+      "pay": {
+        "title": "Pay by bank transfer",
+        "text": "Transfer <strong>{amount}</strong> to the account below and write <ref>{reference}</ref> in the transfer description, so we can match your payment.",
+        "accountHolder": "Beneficiary",
+        "bankName": "Bank",
+        "rib": "RIB",
+        "iban": "IBAN",
+        "swift": "BIC / SWIFT",
+        "amount": "Amount",
+        "reference": "Transfer description",
+        "unavailable": "The bank details are not available right now. Please contact us with your order reference."
+      },
+      "declare": {
+        "title": "Transfer done?",
+        "text": "Let us know, and our team will check it.",
+        "payerName": "Name of the account holder who paid",
+        "payerNameHint": "Only if it is not your name. It helps us find your transfer.",
+        "submit": "I’ve made the transfer",
+        "submitting": "Sending…"
+      },
+      "cancel": {
+        "summary": "Cancel this order",
+        "text": "Cancel only if you have not paid. This cannot be undone.",
+        "submit": "Yes, cancel the order",
+        "submitting": "Cancelling…"
+      },
+      "states": {
+        "PAYMENT_PROCESSING": {
+          "title": "We are checking your payment",
+          "text": "Thank you. Our team is looking for your transfer, and this page will show the result."
+        },
+        "PAID": {
+          "title": "Payment verified",
+          "text": "Your payment is confirmed. We are now preparing your subscription."
+        },
+        "PROCESSING": {
+          "title": "Activation in progress",
+          "text": "We are activating your subscription. This page will be updated as soon as it is ready."
+        },
+        "ACTIVE": {
+          "title": "Your subscription is active",
+          "text": "Enjoy watching."
+        },
+        "EXPIRED": {
+          "title": "This subscription has ended",
+          "text": "You can order a new period whenever you want."
+        },
+        "CANCELLED": {
+          "title": "Order cancelled",
+          "text": "This order was cancelled. No payment is expected."
+        },
+        "REFUNDED": {
+          "title": "Order refunded",
+          "text": "This order was refunded."
+        }
+      },
+      "activeUntil": "Valid until {date}",
+      "orderAgain": "Order again",
+      "historyTitle": "History",
+      "created": "Order placed",
+      "helpTitle": "A question about this order?",
+      "helpCta": "Contact support",
+      "notices": {
+        "placed": "Your order is placed. Here is how to pay.",
+        "declared": "Thank you! We are checking your transfer.",
+        "cancelled": "Your order has been cancelled."
+      },
+      "errors": {
+        "changed": "This order changed in the meantime. Its latest status is shown below.",
+        "payerName": "Please enter at most 100 characters.",
+        "rateLimited": "Too many requests in a short time. Please try again in a few minutes.",
+        "failed": "Something went wrong. Please try again in a moment."
+      }
+    }
+  },
+  "Checkout": {
+    "metaTitle": "Your order",
+    "title": "Confirm your order",
+    "subtitle": "Check the details, then place your order. You will get the payment details straight away.",
+    "durationTitle": "Duration",
+    "summaryTitle": "Summary",
+    "total": "Total to pay",
+    "oneTime": "One payment, no automatic renewal.",
+    "accountTitle": "Account",
+    "paymentTitle": "Payment method",
+    "bankTransfer": "Bank transfer",
+    "bankTransferText": "You get our bank details and your order reference as soon as the order is placed.",
+    "card": "Card payment",
+    "cardText": "Coming soon",
+    "terms": "By placing your order, you accept our <terms>terms of service</terms> and our <refunds>refund policy</refunds>.",
+    "submit": "Place my order",
+    "submitting": "Placing your order…",
+    "verifiedNote": "Your subscription is activated once our team has verified your payment.",
+    "errors": {
+      "unavailable": "This duration is no longer available. Please choose another one.",
+      "tooManyOpen": "You already have unpaid orders. Pay or cancel one of them before placing a new order.",
+      "noPaymentMethod": "Ordering is not available right now. Please contact us.",
+      "rateLimited": "You have placed several orders in a short time. Please try again later.",
+      "failed": "Your order could not be placed. Please try again in a moment."
+    }
   },
   "Errors": {
     "title": "Something went wrong",
@@ -371,6 +604,14 @@
     "contact": {
       "subject": "We received your message ({reference})",
       "body": "Hello {name},\n\nThank you for contacting {brand}. Your request reference is {reference}. Keep it: it helps us answer faster.\n\nWe will reply to this email address.\n\nYour message:\n{message}"
+    },
+    "accountExists": {
+      "subject": "You already have an account",
+      "body": "Hello {name},\n\nSomeone tried to create a {brand} account with this email address, but you already have one.\n\nIf it was you, sign in here:\n{signInUrl}\n\nForgotten your password? Choose a new one here:\n{resetUrl}\n\nIf it wasn’t you, you can ignore this email: your account has not changed."
+    },
+    "orderCreated": {
+      "subject": "Order {reference}: how to pay",
+      "body": "Hello {name},\n\nThank you for your order {reference} ({item}).\n\nTo pay, transfer {amount} to this account and write {reference} in the transfer description:\n{bankDetails}\n\nWhen the transfer is done, let us know on your order page:\n{url}\n\nYour subscription is activated once our team has verified your payment."
     }
   }
 }

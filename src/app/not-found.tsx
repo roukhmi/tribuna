@@ -10,7 +10,7 @@ import "./globals.css";
 export default function RootNotFound() {
   return (
     // suppressHydrationWarning: see app/[locale]/layout.tsx (browser-extension attributes).
-    <html lang="en" dir="ltr" className={fontVariables} suppressHydrationWarning>
+    <html lang="en" dir="ltr" data-scroll-behavior="smooth" className={fontVariables} suppressHydrationWarning>
       <body className="min-h-dvh bg-background text-foreground antialiased" suppressHydrationWarning>
         <main id="main">
           <NotFoundView
