@@ -46,51 +46,14 @@
   "Home": {
     "hero": {
       "title": "Partidos y películas, una suscripción sencilla.",
-      "description": "Elige 1, 3, 6 o 12 meses. Ves el precio total antes de hacer tu pedido, pagas por transferencia bancaria y sigues cada paso desde tu cuenta.",
-      "primaryCta": "Ver los planes",
-      "secondaryCta": "Cómo funciona",
-      "points": {
-        "price": "Precio total visible antes de pedir",
-        "renewal": "Sin renovación automática",
-        "tracking": "Seguimiento de pedidos en tu cuenta"
-      }
-    },
-    "rows": {
-      "title": "Deporte y cine, en un solo lugar",
-      "subtitle": "Pasa el puntero sobre una imagen, o tócala, para verla.",
-      "previous": "Anterior: {row}",
-      "next": "Siguiente: {row}",
-      "play": "Reproducir el vídeo: {title}",
-      "pause": "Pausar el vídeo: {title}",
-      "football": {
-        "title": "Fútbol",
-        "tiles": {
-          "night-kick": "Saque inicial nocturno",
-          "on-the-ball": "Balón en los pies",
-          "penalty": "Penalti",
-          "corner": "Saque de esquina",
-          "indoor": "Partido en pista cubierta"
-        }
-      },
-      "basketball": {
-        "title": "Baloncesto",
-        "tiles": {
-          "dunk": "El mate",
-          "street": "Partido callejero",
-          "layup": "Bandeja",
-          "above": "Desde el cielo",
-          "friends": "Partido entre amigos"
-        }
-      },
-      "cinema": {
-        "title": "Noches de cine y series",
-        "tiles": {
-          "big-screen": "Pantalla grande",
-          "movie-night": "Noche de cine",
-          "front-row": "Primera fila",
-          "series-home": "Noche de series en casa"
-        }
-      }
+      "offer": "Desde {price}. Sin renovación automática.",
+      "offerNoPrice": "Sin renovación automática.",
+      "ready": "¿Quieres empezar? Escribe tu correo electrónico para crear tu cuenta.",
+      "emailLabel": "Correo electrónico",
+      "start": "Empezar",
+      "pause": "Pausar la animación de fondo",
+      "play": "Reproducir la animación de fondo",
+      "plansCta": "Ver los planes"
     },
     "plans": {
       "title": "Elige la duración",
@@ -141,22 +104,6 @@
       "title": "¿Tienes alguna duda antes de hacer tu pedido?",
       "text": "Escríbenos y recibirás al momento una referencia de solicitud. Te respondemos por correo electrónico.",
       "cta": "Contacta con nosotros"
-    }
-  },
-  "Showcase": {
-    "label": "Vista previa en vídeo",
-    "choose": "Elegir un vídeo",
-    "pause": "Pausar el vídeo",
-    "play": "Reproducir el vídeo",
-    "scenes": {
-      "football": "Fútbol",
-      "basketball": "Baloncesto",
-      "cinema": "Cine"
-    },
-    "descriptions": {
-      "football": "Vídeo: un balón golpeado en un campo, de noche",
-      "basketball": "Vídeo: un jugador de baloncesto haciendo un mate",
-      "cinema": "Vídeo: un público viendo una película en el cine"
     }
   },
   "Plans": {

@@ -1,80 +1,75 @@
-import { ArrowRight, Check } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { FaqAccordion } from "@/components/faq/faq-accordion";
 import { PlanPricing } from "@/components/plans/plan-pricing";
-import { CinematicHero } from "@/components/showcase/cinematic-hero";
-import { ContentRows } from "@/components/showcase/content-rows";
+import { PosterWallHero } from "@/components/showcase/poster-wall-hero";
 import { buttonVariants } from "@/components/ui/button";
-import { CONTENT_ROWS } from "@/config/media";
 import type { FaqCategoryView } from "@/features/faq/queries";
 import type { PlanView } from "@/features/plans/pricing";
 import type { Locale } from "@/i18n/config";
-import { Link } from "@/i18n/navigation";
+import { getPathname, Link } from "@/i18n/navigation";
+import { formatMoney } from "@/lib/money";
 import { cn } from "@/lib/utils";
 import type { Loaded } from "@/server/safe-load";
 import { CtaBand } from "./cta-band";
 import { SectionHeading } from "./section-heading";
 import { UnavailableNotice } from "./unavailable-notice";
 
-export async function Hero() {
+/**
+ * The hero: headline, the lowest real price, and an email field that starts the
+ * sign-up (a plain GET form, so it works without JavaScript), over the picture wall.
+ */
+export async function Hero({ plan, locale }: { plan: Loaded<PlanView | null>; locale: Locale }) {
   const t = await getTranslations("Home.hero");
-  const points = [t("points.price"), t("points.renewal"), t("points.tracking")];
+  const tAuth = await getTranslations("Auth.fields");
+  const cheapest =
+    plan.ok && plan.data
+      ? plan.data.prices.reduce<PlanView["prices"][number] | null>(
+          (lowest, price) => (!lowest || price.amount < lowest.amount ? price : lowest),
+          null,
+        )
+      : null;
 
-  // The hero is always dark (it sits on a video), so its text uses fixed light colours.
+  // Always dark (it sits on the picture wall), so the text uses fixed light colours.
   return (
-    <CinematicHero>
-      <h1 className="text-4xl leading-[1.05] font-bold tracking-tight text-balance sm:text-5xl lg:text-6xl">
+    <PosterWallHero>
+      <h1 className="max-w-4xl text-4xl leading-[1.05] font-extrabold tracking-tight text-balance sm:text-6xl lg:text-7xl">
         {t("title")}
       </h1>
-      <p className="mt-5 max-w-xl text-lg leading-relaxed text-white/85 sm:text-xl">{t("description")}</p>
-      <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-        <Link href="/plans" className={buttonVariants({ size: "xl" })}>
-          {t("primaryCta")}
-          <ArrowRight aria-hidden="true" className="size-5" />
-        </Link>
-        <Link
-          href={{ pathname: "/", hash: "how-it-works" }}
-          className={cn(
-            buttonVariants({ size: "xl", variant: "ghost" }),
-            "border border-white/30 bg-white/10 text-white backdrop-blur-sm hover:bg-white/20 hover:text-white",
-          )}
-        >
-          {t("secondaryCta")}
-        </Link>
-      </div>
-      <ul className="mt-8 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:gap-x-6">
-        {points.map((point) => (
-          <li key={point} className="flex items-center gap-2 text-[0.9375rem] font-medium text-white/85">
-            <Check aria-hidden="true" className="size-4 shrink-0 text-primary" />
-            {point}
-          </li>
-        ))}
-      </ul>
-    </CinematicHero>
-  );
-}
-
-/** "Sport and cinema": streaming-style rows of video tiles (football, basketball, cinema and series). */
-export async function WatchSection() {
-  const t = await getTranslations("Home.rows");
-  const rows = CONTENT_ROWS.map((row) => ({
-    key: row.key,
-    light: row.light,
-    title: t(`${row.key}.title`),
-    tiles: row.tiles.map((tile) => ({
-      ...tile,
-      // Each row's tile keys are typed by its own message namespace.
-      title: t(`${row.key}.tiles.${tile.key}` as Parameters<typeof t>[0]),
-    })),
-  }));
-
-  return (
-    <section aria-labelledby="watch-title" className="page-container pt-16 sm:pt-24">
-      <SectionHeading id="watch-title" title={t("title")} description={t("subtitle")} />
-      <div className="mt-8">
-        <ContentRows rows={rows} />
-      </div>
-    </section>
+      <p className="mt-5 text-xl font-semibold text-white sm:text-2xl">
+        {cheapest ? t("offer", { price: formatMoney(cheapest.amount, cheapest.currency, locale) }) : t("offerNoPrice")}
+      </p>
+      <p className="mt-8 max-w-2xl text-lg text-white/85">{t("ready")}</p>
+      <form
+        action={getPathname({ href: "/sign-up", locale })}
+        method="get"
+        className="mt-4 flex w-full max-w-2xl flex-col gap-3 sm:flex-row"
+      >
+        <label htmlFor="hero-email" className="sr-only">
+          {t("emailLabel")}
+        </label>
+        <input
+          id="hero-email"
+          name="email"
+          type="email"
+          autoComplete="email"
+          inputMode="email"
+          placeholder={tAuth("email")}
+          className="h-14 w-full min-w-0 rounded-xl border border-white/45 bg-black/55 px-5 text-lg text-white backdrop-blur-sm outline-none placeholder:text-white/70 focus-visible:border-white focus-visible:ring-3 focus-visible:ring-white/40 sm:w-auto sm:flex-1"
+        />
+        <button type="submit" className={cn(buttonVariants({ size: "xl" }), "h-14 shrink-0 text-xl")}>
+          {t("start")}
+          <ArrowRight aria-hidden="true" className="size-6" />
+        </button>
+      </form>
+      <Link
+        href="/plans"
+        className="mt-6 inline-flex min-h-11 items-center gap-2 font-semibold text-white underline-offset-4 hover:underline"
+      >
+        {t("plansCta")}
+        <ArrowRight aria-hidden="true" className="size-4" />
+      </Link>
+    </PosterWallHero>
   );
 }
 

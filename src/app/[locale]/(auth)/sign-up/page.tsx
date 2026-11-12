@@ -16,12 +16,15 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/sign-up"
   return { title: t("metaTitle"), robots: NO_INDEX };
 }
 
-export default async function SignUpPage({ params }: PageProps<"/[locale]/sign-up">) {
+export default async function SignUpPage({ params, searchParams }: PageProps<"/[locale]/sign-up">) {
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
   if (await getSession()) redirect({ href: "/account", locale });
   const t = await getTranslations("Auth.signUp");
+  // Arriving from the home page's email field (?email=…): only used to pre-fill the form.
+  const { email } = await searchParams;
+  const defaultEmail = typeof email === "string" ? email.trim().slice(0, 254) : "";
 
   return (
     <AuthCard
@@ -36,7 +39,7 @@ export default async function SignUpPage({ params }: PageProps<"/[locale]/sign-u
         </>
       }
     >
-      <SignUpForm locale={locale} />
+      <SignUpForm locale={locale} defaultEmail={defaultEmail} />
     </AuthCard>
   );
 }

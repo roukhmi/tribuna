@@ -1,59 +1,49 @@
 /**
- * Videos shown on the home page. Real footage from Pexels (Pexels License: free
- * for commercial use, no attribution required; not resold as-is). Chosen without
- * visible club crests, sponsors, broadcasters, brands or film titles, so nothing
- * suggests rights to particular matches, leagues, films or series. Sources and
- * authors: docs/media.md.
+ * Images and videos of the home page's background wall. Real footage from Pexels
+ * (Pexels License: free for commercial use, no attribution required; not resold
+ * as-is), with unknown players and audiences only: no famous people (their image
+ * rights would need a contract), no club crests, sponsors, broadcasters, brands or
+ * film titles. Sources and authors: docs/media.md.
  *
- * Files live in /public/media: H.264 MP4 without sound (hero 1920×1080, row tiles
- * 854×480) plus a JPEG poster each.
+ * Mostly football, some cinema, a little basketball. Posters are JPEG (640×360 or
+ * 854×480); the few moving tiles are 854×480 H.264 loops without sound.
  */
-export const SHOWCASE_SCENES = [
-  { key: "football", video: "/media/football.mp4", poster: "/media/football.jpg", light: "var(--light-pitch)" },
-  { key: "basketball", video: "/media/basketball.mp4", poster: "/media/basketball.jpg", light: "var(--light-arena)" },
-  { key: "cinema", video: "/media/cinema.mp4", poster: "/media/cinema.jpg", light: "var(--light-cinema)" },
-] as const;
+type WallTile = { poster: string; video?: string };
 
-export type ShowcaseSceneKey = (typeof SHOWCASE_SCENES)[number]["key"];
-
-const tile = <const Key extends string>(row: string, key: Key) => ({
-  key,
-  video: `/media/tiles/${row}-${key}.mp4`,
-  poster: `/media/tiles/${row}-${key}.jpg`,
+const tile = (name: string): WallTile => ({ poster: `/media/tiles/${name}.jpg` });
+const still = (name: string): WallTile => ({ poster: `/media/wall/${name}.jpg` });
+const moving = (name: string): WallTile => ({
+  poster: `/media/tiles/${name}.jpg`,
+  video: `/media/tiles/${name}.mp4`,
 });
 
-/** Rows of video tiles under the hero, like a streaming app's home screen. */
-export const CONTENT_ROWS = [
-  {
-    key: "football",
-    light: "var(--light-pitch)",
-    tiles: [
-      tile("football", "night-kick"),
-      tile("football", "on-the-ball"),
-      tile("football", "penalty"),
-      tile("football", "corner"),
-      tile("football", "indoor"),
-    ],
-  },
-  {
-    key: "basketball",
-    light: "var(--light-arena)",
-    tiles: [
-      tile("basketball", "dunk"),
-      tile("basketball", "street"),
-      tile("basketball", "layup"),
-      tile("basketball", "above"),
-      tile("basketball", "friends"),
-    ],
-  },
-  {
-    key: "cinema",
-    light: "var(--light-cinema)",
-    tiles: [
-      tile("cinema", "big-screen"),
-      tile("cinema", "movie-night"),
-      tile("cinema", "front-row"),
-      tile("cinema", "series-home"),
-    ],
-  },
-] as const;
+/** 24 tiles, laid out 6 per row on wide screens (the wall repeats them to fill the frame). */
+export const WALL_TILES: readonly WallTile[] = [
+  still("football-aerial-pitch"),
+  moving("football-night-kick"),
+  moving("cinema-big-screen"),
+  still("football-duel"),
+  tile("basketball-dunk"),
+  tile("football-penalty"),
+
+  still("football-keeper"),
+  tile("football-corner"),
+  still("football-aerial-match"),
+  tile("cinema-movie-night"),
+  moving("football-on-the-ball"),
+  still("football-sprint"),
+
+  tile("cinema-series-home"),
+  still("football-shot"),
+  still("football-night-run"),
+  tile("basketball-street"),
+  still("football-aerial-goal"),
+  tile("cinema-front-row"),
+
+  tile("football-indoor"),
+  still("football-corner-run"),
+  still("football-pitch"),
+  tile("football-night-kick"),
+  still("football-aerial-box"),
+  tile("basketball-layup"),
+];

@@ -138,12 +138,12 @@ export function SignInForm({ locale, next, notice }: { locale: Locale; next?: st
   );
 }
 
-export function SignUpForm({ locale }: { locale: Locale }) {
+export function SignUpForm({ locale, defaultEmail = "" }: { locale: Locale; defaultEmail?: string }) {
   const t = useTranslations("Auth");
   const [state, action] = useActionState(signUpAction, idle);
   const { formRef, fieldError, alert } = useAuthForm(state);
   const initial = state.status === "invalid" || state.status === "error" ? state.values : {};
-  const [values, setValues] = useState({ name: initial.name ?? "", email: initial.email ?? "" });
+  const [values, setValues] = useState({ name: initial.name ?? "", email: initial.email ?? defaultEmail });
 
   if (state.status === "sent") {
     return (

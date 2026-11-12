@@ -46,51 +46,14 @@
   "Home": {
     "hero": {
       "title": "Matches and films, one simple subscription.",
-      "description": "Choose 1, 3, 6 or 12 months. You see the full price before you order, pay by bank transfer and follow every step from your account.",
-      "primaryCta": "See the plans",
-      "secondaryCta": "How it works",
-      "points": {
-        "price": "Full price shown up front",
-        "renewal": "No automatic renewal",
-        "tracking": "Orders tracked in your account"
-      }
-    },
-    "rows": {
-      "title": "Sport and cinema, in one place",
-      "subtitle": "Move the pointer over a picture, or tap it, to watch it.",
-      "previous": "Previous: {row}",
-      "next": "Next: {row}",
-      "play": "Play the video: {title}",
-      "pause": "Pause the video: {title}",
-      "football": {
-        "title": "Football",
-        "tiles": {
-          "night-kick": "Night kick-off",
-          "on-the-ball": "On the ball",
-          "penalty": "Penalty",
-          "corner": "Corner kick",
-          "indoor": "Indoor match"
-        }
-      },
-      "basketball": {
-        "title": "Basketball",
-        "tiles": {
-          "dunk": "The dunk",
-          "street": "Street game",
-          "layup": "Layup",
-          "above": "From above",
-          "friends": "Game with friends"
-        }
-      },
-      "cinema": {
-        "title": "Cinema and series nights",
-        "tiles": {
-          "big-screen": "Big screen",
-          "movie-night": "Movie night",
-          "front-row": "Front row",
-          "series-home": "Series night at home"
-        }
-      }
+      "offer": "From {price}. No automatic renewal.",
+      "offerNoPrice": "No automatic renewal.",
+      "ready": "Ready to start? Enter your email to create your account.",
+      "emailLabel": "Email address",
+      "start": "Get started",
+      "pause": "Pause the background animation",
+      "play": "Play the background animation",
+      "plansCta": "See the plans"
     },
     "plans": {
       "title": "Choose your duration",
@@ -141,22 +104,6 @@
       "title": "A question before you order?",
       "text": "Write to us and get a request reference straight away. We answer by email.",
       "cta": "Contact us"
-    }
-  },
-  "Showcase": {
-    "label": "Video preview",
-    "choose": "Choose a video",
-    "pause": "Pause the video",
-    "play": "Play the video",
-    "scenes": {
-      "football": "Football",
-      "basketball": "Basketball",
-      "cinema": "Cinema"
-    },
-    "descriptions": {
-      "football": "Video: a football kicked on a pitch at night",
-      "basketball": "Video: a basketball player dunking",
-      "cinema": "Video: an audience watching a film in a cinema"
     }
   },
   "Plans": {

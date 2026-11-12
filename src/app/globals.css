@@ -294,20 +294,47 @@
   }
 }
 
-/* Hero playlist: fills while a video plays, then the next one starts. */
-@keyframes hero-progress {
-  from {
-    transform: scaleX(0);
+/* Home hero: a tilted wall of pictures drifting slowly behind the headline. */
+@keyframes wall-drift {
+  to {
+    translate: -6% -5%;
   }
 }
 
 @layer components {
-  .hero-progress {
-    transform-origin: left;
-    animation: hero-progress 8s linear forwards;
+  .poster-wall-frame {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 230%;
+    translate: -50% -50%;
+    rotate: -9deg;
+  }
+  .poster-wall {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.6rem;
+  }
+  @media (width >= 40rem) {
+    .poster-wall-frame {
+      width: 150%;
+    }
+    .poster-wall {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 0.9rem;
+    }
   }
 
   @media (prefers-reduced-motion: no-preference) {
+    /* Runs only while the hero is on screen and not paused (data-moving). */
+    .poster-wall {
+      animation: wall-drift 80s linear infinite alternate;
+      animation-play-state: paused;
+    }
+    .poster-wall[data-moving] {
+      animation-play-state: running;
+    }
+
     .hero-copy > * {
       animation: rise-in 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
     }

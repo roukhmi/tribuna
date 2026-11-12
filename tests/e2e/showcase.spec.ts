@@ -1,117 +1,56 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test } from "@playwright/test";
 
-const playlist = (page: Page) => page.getByRole("group", { name: "Choose a video" });
-
-test.describe("video hero", () => {
+test.describe("home hero: picture wall", () => {
   // Explicit: Windows "show animations" off would otherwise make the browser prefer reduced motion.
   test.use({ reducedMotion: "no-preference" });
 
-  test("plays real videos one after the other, and can be paused", async ({ page }) => {
-    test.setTimeout(45_000);
+  test("shows the headline, the real starting price and a wall of pictures", async ({ page }) => {
     await page.goto("/");
-    await expect(page.getByRole("img", { name: "Video: a football kicked on a pitch at night" })).toBeVisible();
-    await expect(playlist(page).getByRole("button", { name: "Football" })).toHaveAttribute("aria-pressed", "true");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Matches and films, one simple subscription.");
+    await expect(page.getByText("From €9.99. No automatic renewal.")).toBeVisible();
 
-    // The football video really plays (muted, inline).
+    // Decorative: hidden from assistive technology, nothing in it can be clicked or focused.
+    const wall = page.locator(".poster-wall");
+    await expect(wall.locator("> div")).toHaveCount(36);
+    expect(await wall.evaluate((node) => node.closest("[aria-hidden='true']") !== null)).toBe(true);
+    await expect(wall.locator("a, button, [tabindex='0']")).toHaveCount(0);
+
+    // It drifts, and a few tiles play muted loops.
+    await expect.poll(() => wall.evaluate((node) => getComputedStyle(node).animationPlayState)).toBe("running");
     await expect
-      .poll(() =>
-        page.evaluate(() => {
-          const video = document.querySelector<HTMLVideoElement>('video[src="/media/football.mp4"]');
-          return video ? video.currentTime > 0 && !video.paused : false;
-        }),
-      )
-      .toBe(true);
-
-    // Each video stays 8 seconds.
-    await expect(playlist(page).getByRole("button", { name: "Basketball" })).toHaveAttribute("aria-pressed", "true", {
-      timeout: 13_000,
-    });
-
-    await page.getByRole("button", { name: "Pause the video", exact: true }).click();
-    await expect(page.getByRole("button", { name: "Play the video", exact: true })).toBeVisible();
-    expect(
-      await page.evaluate(() => document.querySelector<HTMLVideoElement>('video[src="/media/basketball.mp4"]')?.paused),
-    ).toBe(true);
-    await page.waitForTimeout(9_000);
-    await expect(playlist(page).getByRole("button", { name: "Basketball" })).toHaveAttribute("aria-pressed", "true");
+      .poll(() => wall.evaluate((node) => [...node.querySelectorAll("video")].filter((video) => !video.paused).length))
+      .toBe(3);
   });
 
-  test("lets visitors pick a video", async ({ page }) => {
+  test("the motion can be paused", async ({ page }) => {
     await page.goto("/");
-    await playlist(page).getByRole("button", { name: "Cinema" }).click();
-    await expect(page.getByRole("img", { name: "Video: an audience watching a film in a cinema" })).toBeVisible();
-    await playlist(page).getByRole("button", { name: "Basketball" }).click();
-    await expect(page.getByRole("img", { name: "Video: a basketball player dunking" })).toBeVisible();
+    const wall = page.locator(".poster-wall");
+    await page.getByRole("button", { name: "Pause the background animation" }).click();
+    await expect(page.getByRole("button", { name: "Play the background animation" })).toBeVisible();
+    await expect.poll(() => wall.evaluate((node) => getComputedStyle(node).animationPlayState)).toBe("paused");
+    expect(await wall.evaluate((node) => [...node.querySelectorAll("video")].every((video) => video.paused))).toBe(
+      true,
+    );
   });
 
-  test("only downloads the video on screen", async ({ page }) => {
-    const requested: string[] = [];
-    page.on("request", (request) => {
-      if (request.url().endsWith(".mp4")) requested.push(new URL(request.url()).pathname);
-    });
-    await page.goto("/");
-    await page.waitForTimeout(2_000);
-    expect([...new Set(requested)]).toEqual(["/media/football.mp4"]);
-  });
-
-  test("streaming-style rows: tiles grow and play under the pointer", async ({ page }) => {
-    await page.setViewportSize({ width: 1280, height: 900 });
-    await page.goto("/");
-    const section = page.getByRole("region", { name: "Sport and cinema, in one place" });
-    await expect(section.getByRole("heading", { level: 3 })).toHaveText([
-      "Football",
-      "Basketball",
-      "Cinema and series nights",
-    ]);
-    const football = section.getByRole("region", { name: "Football" });
-    await expect(football.getByRole("listitem")).toHaveCount(5);
-
-    const isPlaying = (src: string) =>
-      page.evaluate((selector) => !document.querySelector<HTMLVideoElement>(selector)?.paused, `video[src="${src}"]`);
-    await football.getByRole("button", { name: "Play the video: Night kick-off" }).hover();
-    await expect.poll(() => isPlaying("/media/tiles/football-night-kick.mp4")).toBe(true);
-    // The hovered tile is enlarged (Tailwind 4 uses the CSS `scale` property, not `transform`).
-    const tile = football.getByRole("listitem").first();
-    await expect
-      .poll(() => tile.evaluate((node) => Number.parseFloat(getComputedStyle(node).scale) || 1))
-      .toBeGreaterThan(1.03);
-  });
-
-  test("rows scroll with arrows, and tiles toggle with the keyboard or a tap", async ({ page }) => {
-    await page.setViewportSize({ width: 1280, height: 900 });
-    await page.goto("/");
-    const football = page.getByRole("region", { name: "Football" });
-    const track = football.getByRole("list");
-
-    await expect(page.getByRole("button", { name: "Previous: Football" })).toBeDisabled();
-    await page.getByRole("button", { name: "Next: Football" }).click();
-    await expect.poll(() => track.evaluate((node) => node.scrollLeft)).toBeGreaterThan(100);
-    await expect(page.getByRole("button", { name: "Previous: Football" })).toBeEnabled();
-
-    const corner = football.getByRole("button", { name: "Play the video: Corner kick" });
-    await corner.focus();
-    await page.keyboard.press("Enter");
-    await expect(football.getByRole("button", { name: "Pause the video: Corner kick" })).toBeVisible();
-    await page.keyboard.press("Enter");
-    await expect(football.getByRole("button", { name: "Play the video: Corner kick" })).toBeVisible();
+  test("the email field starts the sign-up, already filled in", async ({ page }) => {
+    await page.goto("/fr");
+    await page.getByLabel("Adresse e-mail").fill("nouveau@example.test");
+    await page.getByRole("button", { name: "Démarrer" }).click();
+    await expect(page).toHaveURL(/\/fr\/sign-up\?email=nouveau%40example\.test$/);
+    await expect(page.getByLabel("Adresse e-mail")).toHaveValue("nouveau@example.test");
   });
 });
 
-test.describe("video hero with reduced motion", () => {
+test.describe("home hero with reduced motion", () => {
   test.use({ reducedMotion: "reduce" });
 
-  test("shows still pictures and never advances on its own", async ({ page }) => {
-    await page.goto("/fr");
-    const choose = page.getByRole("group", { name: "Choisir une vidéo" });
-    await expect(choose.getByRole("button", { name: "Football" })).toHaveAttribute("aria-pressed", "true");
-    await expect(page.getByRole("button", { name: "Mettre la vidéo en pause" })).toHaveCount(0);
-    await page.waitForTimeout(9_000);
-    await expect(choose.getByRole("button", { name: "Football" })).toHaveAttribute("aria-pressed", "true");
-    expect(await page.evaluate(() => [...document.querySelectorAll("video")].every((video) => video.paused))).toBe(
-      true,
-    );
-    // Videos can still be chosen by hand (their picture is shown).
-    await choose.getByRole("button", { name: "Basket" }).click();
-    await expect(page.getByRole("img", { name: /un joueur de basket qui marque un dunk/ })).toBeVisible();
+  test("stays still: no drift, no video, no pause button", async ({ page }) => {
+    await page.goto("/");
+    const wall = page.locator(".poster-wall");
+    await expect(wall.locator("> div")).toHaveCount(36);
+    expect(await wall.evaluate((node) => getComputedStyle(node).animationName)).toBe("none");
+    await expect(wall.locator("video")).toHaveCount(0);
+    await expect(page.getByRole("button", { name: "Pause the background animation" })).toHaveCount(0);
   });
 });

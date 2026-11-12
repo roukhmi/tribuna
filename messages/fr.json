@@ -46,51 +46,14 @@
   "Home": {
     "hero": {
       "title": "Matchs et films, un seul abonnement.",
-      "description": "Choisissez 1, 3, 6 ou 12 mois. Vous voyez le prix total avant de commander, vous payez par virement et vous suivez chaque étape depuis votre compte.",
-      "primaryCta": "Voir les offres",
-      "secondaryCta": "Comment ça marche",
-      "points": {
-        "price": "Prix total affiché d’avance",
-        "renewal": "Sans renouvellement automatique",
-        "tracking": "Commandes suivies dans votre compte"
-      }
-    },
-    "rows": {
-      "title": "Le sport et le cinéma, au même endroit",
-      "subtitle": "Survolez une image, ou touchez-la, pour la regarder.",
-      "previous": "Précédent : {row}",
-      "next": "Suivant : {row}",
-      "play": "Lire la vidéo : {title}",
-      "pause": "Mettre la vidéo en pause : {title}",
-      "football": {
-        "title": "Football",
-        "tiles": {
-          "night-kick": "Coup d’envoi de nuit",
-          "on-the-ball": "Ballon au pied",
-          "penalty": "Penalty",
-          "corner": "Corner",
-          "indoor": "Match en salle"
-        }
-      },
-      "basketball": {
-        "title": "Basket",
-        "tiles": {
-          "dunk": "Le dunk",
-          "street": "Match de rue",
-          "layup": "Double pas",
-          "above": "Vu du ciel",
-          "friends": "Match entre amis"
-        }
-      },
-      "cinema": {
-        "title": "Soirées cinéma et séries",
-        "tiles": {
-          "big-screen": "Grand écran",
-          "movie-night": "Soirée cinéma",
-          "front-row": "Premier rang",
-          "series-home": "Soirée séries à la maison"
-        }
-      }
+      "offer": "À partir de {price}. Sans renouvellement automatique.",
+      "offerNoPrice": "Sans renouvellement automatique.",
+      "ready": "Envie de commencer ? Indiquez votre e-mail pour créer votre compte.",
+      "emailLabel": "Adresse e-mail",
+      "start": "Démarrer",
+      "pause": "Mettre l’animation de fond en pause",
+      "play": "Lancer l’animation de fond",
+      "plansCta": "Voir les offres"
     },
     "plans": {
       "title": "Choisissez votre durée",
@@ -141,22 +104,6 @@
       "title": "Une question avant de commander ?",
       "text": "Écrivez-nous et recevez immédiatement une référence de demande. Nous répondons par e-mail.",
       "cta": "Nous contacter"
-    }
-  },
-  "Showcase": {
-    "label": "Aperçu vidéo",
-    "choose": "Choisir une vidéo",
-    "pause": "Mettre la vidéo en pause",
-    "play": "Lire la vidéo",
-    "scenes": {
-      "football": "Football",
-      "basketball": "Basket",
-      "cinema": "Cinéma"
-    },
-    "descriptions": {
-      "football": "Vidéo : un ballon frappé sur un terrain, la nuit",
-      "basketball": "Vidéo : un joueur de basket qui marque un dunk",
-      "cinema": "Vidéo : un public devant un film au cinéma"
     }
   },
   "Plans": {

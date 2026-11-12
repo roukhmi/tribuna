@@ -10,7 +10,6 @@ import {
   PlansSection,
   Promises,
   SupportBand,
-  WatchSection,
 } from "@/components/marketing/home-sections";
 import { JsonLd } from "@/components/seo/json-ld";
 import { brand } from "@/config/brand";
@@ -52,8 +51,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
           ],
         }}
       />
-      <Hero />
-      <WatchSection />
+      <Hero plan={plans} locale={locale} />
       <PlansSection plan={plans} locale={locale} />
       <HowItWorks />
       <Promises />
