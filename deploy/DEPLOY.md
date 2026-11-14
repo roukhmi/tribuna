@@ -88,12 +88,28 @@ npx netlify-cli env:import deploy/production.env
 npx netlify-cli deploy --build --prod
 ```
 
+### Or: deploy from GitHub (automatic updates)
+
+The code is in your private GitHub repository `roukhmi/tribuna`. Instead of the commands above,
+Netlify can build the site itself every time you push:
+
+1. Netlify → **Add new project** → **Import an existing project** → **GitHub** → allow Netlify to
+   see `roukhmi/tribuna` (only this repository is enough).
+2. **Branch to deploy**: the branch that holds the version to put online (`main` once the work is
+   merged into it). Build settings come from `netlify.toml`; leave them as they are.
+3. **Environment variables** → **Import from a .env file** → paste the content of
+   `deploy/production.env` → **Deploy**.
+4. Set `APP_URL` to the address Netlify gives you, then **Deploys** → **Trigger deploy**.
+
+From then on, every `git push` to that branch updates the site.
+
 ## 6. Check, and update later
 
 - Open the site, **Create an account** with your real email: the confirmation email arrives in
   your inbox (look in spam the first time).
 - Admin: sign in with your admin account, then open `https://your-site.netlify.app/<ADMIN_PATH>`.
-- After any change to the site: `npx netlify-cli deploy --build --prod`.
+- After any change to the site: `npx netlify-cli deploy --build --prod` (or just `git push` if Netlify
+  deploys from GitHub).
 - After a change to the database structure (a new folder in `prisma/migrations`), apply only the
   new part: set `DATABASE_URL` to your Supabase string, then run `npx prisma migrate deploy`.
 
