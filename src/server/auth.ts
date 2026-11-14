@@ -5,6 +5,7 @@ import { nextCookies } from "better-auth/next-js";
 import { z } from "zod";
 import { locales } from "@/i18n/config";
 import { brand } from "@/config/brand";
+import { AUTH_COOKIE_PREFIX } from "./auth-cookie";
 import { DEFAULT_ROLE_KEY } from "./authz/permissions";
 import { db } from "./db";
 import { runAfterResponse } from "./defer";
@@ -12,8 +13,7 @@ import { sendAccountExistsEmail, sendPasswordResetEmail, sendVerificationEmail }
 import { env } from "./env";
 import { emailDeliveryEnabled } from "./env-schema";
 
-/** Cookie prefix — deliberately neutral (no brand, no hint of roles). */
-export const AUTH_COOKIE_PREFIX = "sp";
+export { AUTH_COOKIE_PREFIX };
 
 /**
  * With an email service, new accounts confirm their address before signing in.

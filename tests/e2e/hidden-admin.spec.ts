@@ -40,6 +40,14 @@ test.describe("the admin area is invisible to customers and visitors", () => {
     }
   });
 
+  test("the proxy's internal staff check answers nobody else, not even staff", async () => {
+    for (const client of [anonymous, customer, admin]) {
+      const response = await client.get("/api/staff-gate");
+      expect(response.status()).toBe(404);
+      expect(await response.text()).not.toContain("staff");
+    }
+  });
+
   test("there is no admin sign-in page anywhere", async () => {
     for (const path of ["/admin/login", "/admin/sign-in", "/login", `/${ADMIN_PATH}/login`]) {
       expect((await anonymous.get(path)).status(), path).toBe(404);
