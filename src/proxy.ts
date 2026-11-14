@@ -85,7 +85,11 @@ export async function proxy(request: NextRequest) {
     return redirect;
   }
 
-  const response = handleI18nRouting(new NextRequest(request, { headers: requestHeaders }));
+  // A copy WITHOUT the body: building a Request from `request` would take over its
+  // body, and on Netlify the original request is what reaches the page, so form
+  // submissions (server actions) would arrive empty. Locale routing only needs the
+  // URL and headers.
+  const response = handleI18nRouting(new NextRequest(request.url, { method: request.method, headers: requestHeaders }));
   response.headers.set("Content-Security-Policy", csp);
   return response;
 }
