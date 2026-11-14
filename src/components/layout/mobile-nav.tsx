@@ -4,7 +4,6 @@ import { Menu } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
 import { LocaleLinks } from "@/components/i18n/locale-controls";
-import { ThemeOptions } from "@/components/theme/theme-controls";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
@@ -16,7 +15,7 @@ import { isNavItemCurrent } from "./main-nav";
 
 /**
  * Phone/tablet menu: a panel sliding in from the end side (right in English and
- * French, left in Arabic) with large links, the language list and theme choice.
+ * French, left in Arabic) with large links and the language list.
  */
 export function MobileNav({ className }: { className?: string }) {
   const t = useTranslations("Nav");
@@ -75,7 +74,6 @@ export function MobileNav({ className }: { className?: string }) {
             <p className="mb-2 text-sm font-semibold text-muted-foreground">{tCommon("language")}</p>
             <LocaleLinks onNavigate={close} />
           </div>
-          <ThemeOptions />
         </div>
       </SheetContent>
     </Sheet>

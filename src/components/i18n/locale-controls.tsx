@@ -1,9 +1,8 @@
 "use client";
 
-import { Check, Globe } from "lucide-react";
+import { Check, ChevronDown } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { useSearchParams } from "next/navigation";
-import { buttonVariants } from "@/components/ui/button";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -22,7 +21,7 @@ function useLocaleHref() {
   return { pathname, query };
 }
 
-/** Desktop header: globe button with the current language, menu of endonyms. */
+/** Desktop header: a small pill with the current language code, menu of endonyms. */
 export function LocaleMenu({ className }: { className?: string }) {
   const t = useTranslations("Common");
   const current = useLocale() as Locale;
@@ -33,14 +32,16 @@ export function LocaleMenu({ className }: { className?: string }) {
       {/* Name from content, starting with the visible text (WCAG 2.5.3 label in name):
           screen readers hear "English, Choose language"; speech users can say "English". */}
       <DropdownMenuTrigger
-        className={cn(buttonVariants({ variant: "ghost", size: "default" }), "gap-2 px-3", className)}
+        className={cn(
+          "inline-flex min-h-11 items-center gap-1 rounded-full px-1 text-[0.8125rem] font-semibold text-muted-foreground outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/60 aria-expanded:text-foreground",
+          className,
+        )}
       >
-        <Globe aria-hidden="true" className="size-5" />
-        <span lang={current} className="uppercase xl:hidden">
-          {current}
-        </span>
-        <span lang={current} className="hidden xl:inline">
-          {localeSettings[current].label}
+        <span className="inline-flex items-center gap-1 rounded-full border border-white/16 px-3 py-1.5">
+          <span lang={current} className="uppercase">
+            {current}
+          </span>
+          <ChevronDown aria-hidden="true" className="size-3.5" />
         </span>
         <span className="sr-only">, {t("languageSwitcher")}</span>
       </DropdownMenuTrigger>

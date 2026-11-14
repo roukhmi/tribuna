@@ -16,7 +16,7 @@ export function MainNav({ className }: { className?: string }) {
 
   return (
     <nav aria-label={t("main")} className={className}>
-      <ul className="flex items-center gap-1">
+      <ul className="flex items-center gap-6">
         {MAIN_NAV.map((item) => {
           const current = isCurrent(item, pathname);
           return (
@@ -25,9 +25,10 @@ export function MainNav({ className }: { className?: string }) {
                 href={item.href}
                 aria-current={current ? "page" : undefined}
                 className={cn(
-                  "relative inline-flex min-h-11 items-center rounded-lg px-3 text-[0.9375rem] font-semibold whitespace-nowrap text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50",
-                  current &&
-                    "text-foreground after:absolute after:inset-x-3 after:bottom-1.5 after:h-0.5 after:rounded-full after:bg-primary",
+                  // The lime underline slides in on hover and stays under the current page.
+                  "relative inline-flex min-h-11 items-center rounded-sm text-[0.9375rem] font-semibold whitespace-nowrap text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/60",
+                  "after:absolute after:inset-x-0 after:bottom-2 after:h-0.5 after:origin-left after:scale-x-0 after:bg-primary after:transition-transform after:duration-300 after:ease-(--ease-out-soft) hover:after:scale-x-100",
+                  current && "text-foreground after:scale-x-100",
                 )}
               >
                 {t(item.key)}

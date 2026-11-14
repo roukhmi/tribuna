@@ -19,25 +19,25 @@ Living document: update it when a decision changes. Last updated: Phase 4 and th
 
 ## Design system
 
-- **Identity ("floodlight"):** night-ink surfaces lit like a stadium or a cinema, warm paper by day. Amber, the
-  floodlight, is the only action colour (buttons, focus, the selected plan). Each kind of content has its own light
-  (pitch green, court blue, cinema red, arena orange), used only as directional shading (`shade` utility) on its own
-  surfaces, so a colour always means something. No purple gradients, glow blobs or emoji labels (/unslop audit).
-- **Tokens:** all colours are OKLCH CSS variables in `src/app/globals.css`, exposed to Tailwind (`bg-card`,
-  `text-brand-text`, `bg-status-success-bg`…). Components never use raw colours. Contrast was checked for body
-  text, muted text, links, form borders (3:1) and focus rings in both themes, and axe re-checks every page in the
-  end-to-end tests.
-- **Themes without a script:** the visitor's choice (light, dark, automatic) is a cookie. The server renders the class
-  on `<html>`; "automatic" uses `prefers-color-scheme`. That gives no flash and no inline script to allow in the CSP.
-- **Type:** Figtree, self-hosted by `next/font` (latin + latin-ext). Body text is 17px with tall lines (1.65); titles
-  are bold with tight tracking, and every section and page title is start-aligned on one scale (`SectionHeading`).
-- **Hero wall:** an always-dark hero with a tilted wall of real pictures behind a centred headline, the lowest real
-  price and an email field that starts the sign-up (`/sign-up?email=…`, plain GET form). Mostly football, some
-  cinema, a little basketball; three tiles play muted loops. Purely decorative (aria-hidden, nothing to click),
-  darkened for legibility, drifting slowly with a pause button; it stops off-screen or in a hidden tab and stays
-  still for reduced motion. Pexels License footage with unknown people only — no famous players (image rights), no
-  crests, sponsors, broadcasters or titles; credits and rejections in [media.md](media.md). Files: `public/media`,
-  listed in `src/config/media.ts`.
+- **Identity (night + lime):** one dark theme, like a stadium at night or a cinema, following the owner's
+  redesign mockup (Nov 2026). Lime (`#c8f031`) is the only action colour (buttons, focus, the selected plan,
+  highlights); red means "live", gold a note. No light theme and no theme switch: `<html class="dark">` is rendered by
+  the server, so nothing flashes and no script is needed.
+- **Tokens:** all colours are CSS variables in `src/app/globals.css`, exposed to Tailwind (`bg-card`, `text-subtle`,
+  `bg-status-success-bg`…). Components never use raw colours. Contrast was checked for body text, muted and subtle
+  text, links, form borders (3:1) and focus rings, and axe re-checks every page in the end-to-end tests.
+- **Type:** Barlow for reading and Barlow Condensed for the big uppercase display titles (`display` utility,
+  `SectionHeading` with an optional lime `eyebrow`), both self-hosted by `next/font` (latin + latin-ext). Body text
+  is 17px with tall lines. Header, footer and home sections use the wide frame (`wide-container`, 4vw gutters).
+- **Home page:** a once-per-session intro (the brand name rising letter by letter; skipped for reduced motion), a
+  rotating hero (4 slides, 9 s each, progress bars, pause button; it stops off-screen, in a hidden tab and for reduced
+  motion, and only the visible slide's clip plays), rows of pictures by category (swipe or arrows, a clip preview on
+  hover), a marquee of true facts, the plan cards, the steps, the promises beside a TV and a phone, the FAQ, and a
+  closing email field over a drifting wall of pictures (`/sign-up?email=…`, plain GET form). Prices come from the
+  database. Pictures are Pexels License footage with unknown people only (no famous players, crests, sponsors,
+  broadcasters or titles); their captions describe a category and never name real matches or films. Credits and
+  rejections: [media.md](media.md); files: `public/media`, listed in `src/config/media.ts`.
+- **Header:** fixed; transparent over the home hero, solid (blurred) once the page scrolls and on every other page.
 - **Motion:** content fades in on scroll with CSS scroll-driven animations (progressive: nothing is hidden waiting
   for JavaScript).
 - **Comfort for every age:** buttons and links are at least 44px high, inputs use 16px text (no zoom on iOS), and focus
@@ -197,11 +197,11 @@ the audit log. Conventions are documented at the top of the schema file.
 
 ## Testing
 
-| Layer       | Command                             | Covers                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-| ----------- | ----------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Unit        | `npm test`                          | order state machine, references, payment registry and configuration, CSP, encryption, env validation, admin paths, translations (keys, placeholders, tags, typography), brand isolation, roles vs migration, money formatting, durations and savings, order tracker, sign-in redirects and form rules, search folding, contact validation, theme preference                                                                                                                                                                                                                         |
-| Integration | `npm run test:integration`          | webhook processing (duplicates, concurrency, amount, currency and provider mismatches, out-of-order events, refunds), bank-transfer confirmation and audit trail, signed webhook pipeline, append-only audit log, staff detection, proxy routing, contact tickets (honeypot, rate limits), rate limiter, catalogue and FAQ queries, checkout (server price, idempotency, limits), declaring and cancelling (owner only), customer order queries, demo data                                                                                                                          |
-| End-to-end  | `npm run build && npm run test:e2e` | hidden admin, three languages, picture-wall hero (drift, playing tiles, pause, reduced motion, email to sign-up), plan cards synced with the duration buttons, sign-up with the emailed link, sign-in, checkout, "I've made the transfer", cancelling, orders private to their owner, every page × 3 languages (one h1, metadata, canonical, hreflang), no sideways scrolling at 320px, axe WCAG 2.1 AA in light and dark, theme memory, mobile menu, plan durations and ordering, contact form with email delivery, sitemap, OG image, CSP nonce on every script, security headers |
+| Layer       | Command                             | Covers                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| ----------- | ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Unit        | `npm test`                          | order state machine, references, payment registry and configuration, CSP, encryption, env validation, admin paths, translations (keys, placeholders, tags, typography), brand isolation, roles vs migration, money formatting, durations and savings, order tracker, sign-in redirects and form rules, search folding, contact validation, home texts for every slide and picture, price splitting                                                                                                                                                                                                                  |
+| Integration | `npm run test:integration`          | webhook processing (duplicates, concurrency, amount, currency and provider mismatches, out-of-order events, refunds), bank-transfer confirmation and audit trail, signed webhook pipeline, append-only audit log, staff detection, proxy routing, contact tickets (honeypot, rate limits), rate limiter, catalogue and FAQ queries, checkout (server price, idempotency, limits), declaring and cancelling (owner only), customer order queries, demo data                                                                                                                                                          |
+| End-to-end  | `npm run build && npm run test:e2e` | hidden admin, three languages, home page (slides, pause, intro once per session, rows and arrows, reduced motion, email to sign-up), plan cards synced with the duration buttons, sign-up with the emailed link, sign-in, checkout, "I've made the transfer", cancelling, orders private to their owner, every page × 3 languages (one h1, metadata, canonical, hreflang), no sideways scrolling at 320px, axe WCAG 2.1 AA, always-dark rendering, header turning solid, mobile menu, plan durations and ordering, contact form with email delivery, sitemap, OG image, CSP nonce on every script, security headers |
 
 ## Roadmap
 

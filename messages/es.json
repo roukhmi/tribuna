@@ -41,28 +41,108 @@
     "terms": "Condiciones generales",
     "privacy": "Política de privacidad",
     "refunds": "Política de reembolso",
-    "rights": "© {year} {legalName}. Todos los derechos reservados."
+    "rights": "© {year} {legalName}. Todos los derechos reservados.",
+    "paymentSoon": "Los pedidos en línea abren pronto."
   },
   "Home": {
     "hero": {
       "title": "Partidos y películas, una suscripción sencilla.",
-      "offer": "Desde {price}. Sin renovación automática.",
-      "offerNoPrice": "Sin renovación automática.",
-      "ready": "¿Quieres empezar? Escribe tu correo electrónico para crear tu cuenta.",
-      "emailLabel": "Correo electrónico",
-      "start": "Empezar",
-      "pause": "Pausar la animación de fondo",
-      "play": "Reproducir la animación de fondo",
-      "plansCta": "Ver los planes"
+      "carousel": "Destacados",
+      "slideLabel": "Diapositiva {index} de {total}",
+      "pause": "Pausar la presentación",
+      "play": "Reanudar la presentación",
+      "priceChip": {
+        "from": "Desde",
+        "note": "al mes · {duration} por {total}"
+      },
+      "facts": {
+        "fromMonthly": "Desde {amount}/mes",
+        "durations": "1 · 3 · 6 · 12 meses",
+        "noRenewal": "Sin renovación automática",
+        "languages": "Ayuda en ES · EN · FR"
+      },
+      "slides": {
+        "football": {
+          "tag": "Fútbol",
+          "title": "El fútbol <em>bajo los focos</em>",
+          "text": "Partidos y películas con una suscripción sencilla. Ves el total antes de pedir, y nada se renueva solo."
+        },
+        "cinema": {
+          "tag": "Películas",
+          "title": "El cine <em>en casa</em>",
+          "text": "Las películas también, en la misma suscripción. Un solo pago para todo el periodo que elijas."
+        },
+        "basketball": {
+          "tag": "Baloncesto",
+          "title": "El baloncesto <em>también</em>",
+          "text": "Fútbol, baloncesto y películas: una suscripción, cuatro duraciones y ayuda en tu idioma."
+        },
+        "season": {
+          "tag": "Planes",
+          "title": "Elige <em>tu temporada</em>",
+          "text": "1, 3, 6 o 12 meses. Cuanto más dura, menos pagas al mes."
+        }
+      }
+    },
+    "rows": {
+      "title": "Lo que cubre la suscripción",
+      "region": "{title}: imágenes",
+      "previous": "Anterior",
+      "next": "Siguiente",
+      "included": "Incluido en todos los planes",
+      "football": {
+        "title": "Fútbol",
+        "cards": {
+          "nightKick": "Saque nocturno",
+          "aerialPitch": "Vista aérea",
+          "duel": "Duelo",
+          "penalty": "Penalti",
+          "keeper": "El portero",
+          "corner": "Córner",
+          "onTheBall": "Balón en los pies",
+          "sprint": "A toda velocidad"
+        }
+      },
+      "films": {
+        "title": "Películas",
+        "cards": {
+          "bigScreen": "Pantalla grande",
+          "movieNight": "Noche de cine",
+          "sofa": "Desde el sofá",
+          "frontRow": "Primera fila"
+        }
+      },
+      "basketball": {
+        "title": "Baloncesto",
+        "cards": {
+          "dunk": "El mate",
+          "street": "Baloncesto callejero",
+          "layup": "Bandeja"
+        }
+      }
+    },
+    "marquee": {
+      "football": "Fútbol",
+      "basketball": "Baloncesto",
+      "films": "Películas",
+      "durations": "1 · 3 · 6 · 12 meses",
+      "noRenewal": "Sin renovación automática",
+      "total": "Total visible desde el inicio",
+      "tracking": "Seguimiento del pedido",
+      "languages": "Ayuda en 3 idiomas"
     },
     "plans": {
-      "title": "Elige la duración",
-      "subtitle": "La misma suscripción, sea cual sea la duración. Cuanto más larga, menos pagas al mes.",
-      "cta": "Detalles de los planes"
+      "eyebrow": "Una suscripción · cuatro duraciones",
+      "title": "Elige tu temporada",
+      "subtitle": "El precio indicado es el total. Se paga una vez, sin renovación automática."
     },
     "steps": {
-      "title": "Cómo funciona",
-      "subtitle": "Cuatro pasos y una sola referencia que acompaña tu pedido de principio a fin.",
+      "eyebrow": "Cómo funciona",
+      "title": "De la elección al saque inicial",
+      "payGeneric": {
+        "title": "Paga tu pedido",
+        "text": "La referencia de tu pedido acompaña tu pago de principio a fin."
+      },
       "choose": {
         "title": "Elige una duración",
         "text": "Escoge 1, 3, 6 o 12 meses y crea tu cuenta."
@@ -81,7 +161,8 @@
       }
     },
     "promises": {
-      "title": "Con lo que puedes contar",
+      "eyebrow": "Con lo que puedes contar",
+      "title": "El estadio en tu salón",
       "price": {
         "title": "Un solo precio, visible antes de pedir",
         "text": "Ves el total de todo el periodo antes de hacer tu pedido. Sin costes ocultos y sin renovación automática."
@@ -96,14 +177,16 @@
       }
     },
     "faq": {
+      "eyebrow": "FAQ",
       "title": "Preguntas frecuentes",
       "subtitle": "Respuestas rápidas sobre los planes, el pago y la asistencia.",
       "cta": "Ver todas las preguntas"
     },
-    "support": {
-      "title": "¿Tienes alguna duda antes de hacer tu pedido?",
-      "text": "Escríbenos y recibirás al momento una referencia de solicitud. Te respondemos por correo electrónico.",
-      "cta": "Contacta con nosotros"
+    "cta": {
+      "title": "¿Listo para el saque inicial?",
+      "text": "Escribe tu correo para crear tu cuenta y elegir tu duración.",
+      "emailLabel": "Correo electrónico",
+      "start": "Empezar"
     }
   },
   "Plans": {
@@ -124,7 +207,10 @@
     "pricesNote": "Precios en {currency}. Siempre ves el total antes de pagar.",
     "paymentNote": "Pagas por transferencia bancaria después de hacer tu pedido. El pago con tarjeta llegará pronto.",
     "empty": "Nuestros planes estarán disponibles muy pronto.",
-    "faqTitle": "Preguntas sobre los planes y el pago"
+    "faqTitle": "Preguntas sobre los planes y el pago",
+    "paidOnce": "pago único",
+    "savingShort": "−{percent, number, percent}",
+    "paymentSoon": "Los pedidos abren pronto: estamos preparando el pago en línea. Precios en EUR."
   },
   "About": {
     "metaTitle": "Quiénes somos",

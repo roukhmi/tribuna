@@ -3,13 +3,16 @@ import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { headers } from "next/headers";
 import { notFound } from "next/navigation";
+import { IntroSplash } from "@/components/home/intro-splash";
 import {
+  ClosingCta,
   FaqPreview,
   Hero,
   HowItWorks,
+  Marquee,
   PlansSection,
   Promises,
-  SupportBand,
+  ShowcaseRows,
 } from "@/components/marketing/home-sections";
 import { JsonLd } from "@/components/seo/json-ld";
 import { brand } from "@/config/brand";
@@ -51,12 +54,15 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
           ],
         }}
       />
+      <IntroSplash nonce={nonce} />
       <Hero plan={plans} locale={locale} />
+      <ShowcaseRows />
+      <Marquee />
       <PlansSection plan={plans} locale={locale} />
       <HowItWorks />
       <Promises />
       <FaqPreview faq={faq} />
-      <SupportBand />
+      <ClosingCta locale={locale} />
     </>
   );
 }

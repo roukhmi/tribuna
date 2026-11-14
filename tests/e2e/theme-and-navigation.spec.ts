@@ -1,25 +1,13 @@
 import { expect, test } from "@playwright/test";
 
-test.describe("display (light / dark / automatic)", () => {
-  test("a choice applies instantly and is remembered without a flash", async ({ page, context }) => {
-    await page.goto("/");
-    await page.getByRole("button", { name: /^Display:/ }).click();
-    await page.getByRole("menuitemradio", { name: "Dark" }).click();
-    await expect(page.locator("html")).toHaveClass(/\bdark\b/);
-    expect((await context.cookies()).find((cookie) => cookie.name === "theme")?.value).toBe("dark");
-
-    // The server renders the class from the cookie: correct colours on first paint.
-    const response = await page.request.get("/");
-    expect(await response.text()).toMatch(/<html[^>]*class="[^"]*\bdark\b/);
-    await page.reload();
-    await expect(page.locator("html")).toHaveClass(/\bdark\b/);
-  });
-
-  test("automatic mode follows the operating system", async ({ browser }) => {
+test.describe("display", () => {
+  test("the site is always dark, whatever the system prefers, with no theme switch", async ({ browser }) => {
     for (const colorScheme of ["light", "dark"] as const) {
       const context = await browser.newContext({ colorScheme });
       const page = await context.newPage();
-      await page.goto("/");
+      const response = await page.goto("/");
+      // Rendered dark by the server: no flash of light colours.
+      expect(await response!.text()).toMatch(/<html[^>]*class="[^"]*\bdark\b/);
       // Perceived lightness, 0–100. The built CSS may express colours as lab(), oklch() or rgb().
       const lightness = await page.evaluate(() => {
         const color = getComputedStyle(document.body).backgroundColor;
@@ -28,10 +16,20 @@ test.describe("display (light / dark / automatic)", () => {
         if (color.startsWith("oklch(") || color.startsWith("oklab(")) return color.includes("%") ? a : a * 100;
         return ((a + b + c) / 3 / 255) * 100;
       });
-      if (colorScheme === "dark") expect(lightness).toBeLessThan(20);
-      else expect(lightness).toBeGreaterThan(90);
+      expect(lightness, colorScheme).toBeLessThan(10);
+      await expect(page.getByRole("button", { name: /^Display/ })).toHaveCount(0);
       await context.close();
     }
+  });
+
+  test("the header turns solid once the page scrolls", async ({ page }) => {
+    await page.goto("/");
+    const header = page.getByRole("banner");
+    await expect(header).not.toHaveAttribute("data-solid");
+    await page.mouse.wheel(0, 600);
+    await expect(header).toHaveAttribute("data-solid", "");
+    await page.goto("/faq");
+    await expect(header).toHaveAttribute("data-solid", "");
   });
 });
 
@@ -48,13 +46,10 @@ test.describe("mobile menu", () => {
     await expect(menu).toBeHidden();
   });
 
-  test("offers the language and display choices in large buttons", async ({ page }) => {
+  test("offers the language choice in large buttons", async ({ page }) => {
     await page.goto("/");
     await page.getByRole("button", { name: "Open menu" }).click();
     const menu = page.getByRole("dialog");
-    await menu.getByRole("button", { name: "Dark" }).click();
-    await expect(page.locator("html")).toHaveClass(/\bdark\b/);
-    await expect(menu.getByRole("button", { name: "Dark" })).toHaveAttribute("aria-pressed", "true");
     await menu.getByRole("link", { name: "Français" }).click();
     await expect(page).toHaveURL(/\/fr$/);
   });

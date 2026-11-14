@@ -1,6 +1,6 @@
 # Media credits
 
-The home page's background wall uses real footage from [Pexels](https://www.pexels.com), under the
+The home page's pictures and clips (hero slides, rows, devices, closing wall) use real footage from [Pexels](https://www.pexels.com), under the
 [Pexels License](https://www.pexels.com/license/): free for commercial use, attribution not required, and the
 clips must not be sold or redistributed as they are.
 
