@@ -351,7 +351,8 @@
       "emailNotVerified": "Please confirm your email address first. We have sent you a new confirmation link.",
       "rateLimited": "Too many attempts. Please wait a few minutes and try again.",
       "invalidLink": "This link is invalid or has expired.",
-      "failed": "Something went wrong. Please try again in a moment."
+      "failed": "Something went wrong. Please try again in a moment.",
+      "emailTaken": "An account already exists with this email address. Sign in instead."
     },
     "signIn": {
       "metaTitle": "Sign in",
@@ -386,7 +387,9 @@
       "submitting": "Sending…",
       "sentTitle": "Check your inbox",
       "sentText": "If an account uses <mail>{email}</mail>, you will receive a link in a few minutes. It expires in 1 hour.",
-      "back": "Back to sign in"
+      "back": "Back to sign in",
+      "noEmailText": "Forgot your password? Contact us with the email address of your account, and we will help you choose a new one.",
+      "contact": "Contact support"
     },
     "reset": {
       "metaTitle": "New password",
@@ -414,7 +417,7 @@
     "overview": {
       "title": "Hello, {name}",
       "subtitle": "Your subscription and your orders, in one place.",
-      "welcome": "Your email address is confirmed. Welcome!",
+      "welcome": "Your account is ready. Welcome!",
       "subscriptionTitle": "Your subscription",
       "subscriptionActive": "Active until {date}",
       "noSubscription": "You don’t have an active subscription yet.",

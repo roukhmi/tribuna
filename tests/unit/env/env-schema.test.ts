@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { EnvValidationError, parseServerEnv } from "@/server/env-schema";
+import { emailDeliveryEnabled, EnvValidationError, parseServerEnv } from "@/server/env-schema";
 
 const valid = {
   APP_URL: "https://shop.example.ma/",
@@ -53,6 +53,17 @@ describe("environment validation", () => {
     expect(() => parseServerEnv({ ...valid, ADMIN_PATH: "" })).toThrow(/ADMIN_PATH/);
   });
 
+  it("runs without an email service: no SMTP settings needed", () => {
+    const env = parseServerEnv({ ...valid, SMTP_HOST: "", SMTP_PORT: "" });
+    expect(env.SMTP_HOST).toBeUndefined();
+    expect(emailDeliveryEnabled(env)).toBe(false);
+    expect(emailDeliveryEnabled(parseServerEnv(valid))).toBe(true);
+  });
+
+  it("requires SMTP_PORT when SMTP_HOST is set", () => {
+    expect(() => parseServerEnv({ ...valid, SMTP_PORT: "" })).toThrow(/SMTP_PORT/);
+  });
+
   it("requires SMTP_PASSWORD when SMTP_USER is set", () => {
     expect(() => parseServerEnv({ ...valid, SMTP_USER: "mailer" })).toThrow(/SMTP_PASSWORD/);
   });
@@ -63,7 +74,7 @@ describe("environment validation", () => {
       expect.unreachable();
     } catch (error) {
       expect(error).toBeInstanceOf(EnvValidationError);
-      expect((error as EnvValidationError).issues.length).toBeGreaterThanOrEqual(6);
+      expect((error as EnvValidationError).issues.length).toBeGreaterThanOrEqual(5);
     }
   });
 });

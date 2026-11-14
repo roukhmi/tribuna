@@ -78,8 +78,13 @@ export const serverEnvSchema = z
     ENCRYPTION_KEY: base64Key32,
     CRON_SECRET: z.string().min(32, "must be at least 32 characters").optional(),
 
-    SMTP_HOST: z.string().min(1),
-    SMTP_PORT: z.coerce.number().int().min(1).max(65535),
+    /**
+     * Email delivery (any SMTP provider). Optional: without SMTP_HOST the site runs
+     * without email — accounts work without confirmation, and customers who forget
+     * their password contact support (see emailDeliveryEnabled).
+     */
+    SMTP_HOST: z.string().min(1).optional(),
+    SMTP_PORT: z.coerce.number().int().min(1).max(65535).optional(),
     SMTP_SECURE: booleanFromString.default(false),
     SMTP_USER: z.string().min(1).optional(),
     SMTP_PASSWORD: z.string().min(1).optional(),
@@ -107,9 +112,23 @@ export const serverEnvSchema = z
   .refine((env) => !env.SMTP_USER || env.SMTP_PASSWORD, {
     message: "SMTP_PASSWORD is required when SMTP_USER is set",
     path: ["SMTP_PASSWORD"],
+  })
+  .refine((env) => !env.SMTP_HOST || env.SMTP_PORT, {
+    message: "SMTP_PORT is required when SMTP_HOST is set",
+    path: ["SMTP_PORT"],
   });
 
 export type ServerEnv = z.infer<typeof serverEnvSchema>;
+
+/**
+ * True when emails can be sent (SMTP configured). It also decides whether new
+ * accounts must confirm their email address and whether password reset by email
+ * is offered: without email, sign-up signs in directly and the forgotten-password
+ * page sends customers to support.
+ */
+export function emailDeliveryEnabled(env: Pick<ServerEnv, "SMTP_HOST">): boolean {
+  return Boolean(env.SMTP_HOST);
+}
 
 export class EnvValidationError extends Error {
   constructor(public readonly issues: string[]) {

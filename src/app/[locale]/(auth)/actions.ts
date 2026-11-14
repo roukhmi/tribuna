@@ -16,6 +16,8 @@ import {
 import { defaultLocale, isLocale, type Locale } from "@/i18n/config";
 import { getPathname, redirect } from "@/i18n/navigation";
 import { auth } from "@/server/auth";
+import { env } from "@/server/env";
+import { emailDeliveryEnabled } from "@/server/env-schema";
 import { db } from "@/server/db";
 import { logger } from "@/server/logger";
 import { consumeRateLimit } from "@/server/rate-limit";
@@ -100,16 +102,23 @@ export async function signUpAction(_previous: AuthFormState, formData: FormData)
     return { status: "error", error: "rateLimited", values };
   }
 
+  const withEmail = emailDeliveryEnabled(env);
   try {
-    // Same answer for new and already-registered addresses (see onExistingUserSignUp).
+    // With email: same answer for new and already-registered addresses (see
+    // onExistingUserSignUp). Without email: the account is created and signed in.
     await auth.api.signUpEmail({
       body: { ...parsed.data, locale, callbackURL: verifyEmailPath(locale) },
       headers: requestHeaders,
     });
   } catch (error) {
-    logger.error("auth.sign_up.failed", { error, code: errorCode(error) });
+    const code = errorCode(error);
+    if (code === "USER_ALREADY_EXISTS" || code === "USER_ALREADY_EXISTS_USE_ANOTHER_EMAIL") {
+      return { status: "error", error: "emailTaken", values };
+    }
+    logger.error("auth.sign_up.failed", { error, code });
     return { status: "error", error: "failed", values };
   }
+  if (!withEmail) return redirect({ href: { pathname: "/account", query: { welcome: "1" } }, locale });
   return { status: "sent", email: parsed.data.email };
 }
 

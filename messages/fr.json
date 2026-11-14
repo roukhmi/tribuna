@@ -351,7 +351,8 @@
       "emailNotVerified": "Veuillez d’abord confirmer votre adresse e-mail. Nous vous avons envoyé un nouveau lien de confirmation.",
       "rateLimited": "Trop de tentatives. Veuillez patienter quelques minutes et réessayer.",
       "invalidLink": "Ce lien n’est pas valide ou a expiré.",
-      "failed": "Un problème est survenu. Veuillez réessayer dans un instant."
+      "failed": "Un problème est survenu. Veuillez réessayer dans un instant.",
+      "emailTaken": "Un compte existe déjà avec cette adresse e-mail. Connectez-vous plutôt."
     },
     "signIn": {
       "metaTitle": "Connexion",
@@ -386,7 +387,9 @@
       "submitting": "Envoi…",
       "sentTitle": "Vérifiez votre boîte mail",
       "sentText": "Si un compte utilise <mail>{email}</mail>, vous recevrez un lien dans quelques minutes. Il expire dans 1 heure.",
-      "back": "Retour à la connexion"
+      "back": "Retour à la connexion",
+      "noEmailText": "Mot de passe oublié ? Contactez-nous en indiquant l’adresse e-mail de votre compte, et nous vous aiderons à en choisir un nouveau.",
+      "contact": "Contacter l’assistance"
     },
     "reset": {
       "metaTitle": "Nouveau mot de passe",
@@ -414,7 +417,7 @@
     "overview": {
       "title": "Bonjour, {name}",
       "subtitle": "Votre abonnement et vos commandes, au même endroit.",
-      "welcome": "Votre adresse e-mail est confirmée. Bienvenue !",
+      "welcome": "Votre compte est prêt. Bienvenue !",
       "subscriptionTitle": "Votre abonnement",
       "subscriptionActive": "Actif jusqu’au {date}",
       "noSubscription": "Vous n’avez pas encore d’abonnement actif.",

@@ -24,7 +24,8 @@
     "postinstall": "prisma generate",
     "deploy:schema": "tsx scripts/build-schema-sql.ts",
     "deploy:admin": "tsx scripts/admin-sql.ts",
-    "deploy:secrets": "node scripts/generate-secrets.mjs"
+    "deploy:secrets": "node scripts/generate-secrets.mjs",
+    "deploy:password": "tsx scripts/password-sql.ts"
   },
   "dependencies": {
     "@base-ui/react": "1.9.0",

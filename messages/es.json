@@ -351,7 +351,8 @@
       "emailNotVerified": "Primero confirma tu correo electrónico. Te hemos enviado un nuevo enlace de confirmación.",
       "rateLimited": "Demasiados intentos. Espera unos minutos y vuelve a intentarlo.",
       "invalidLink": "Este enlace no es válido o ha caducado.",
-      "failed": "Algo ha salido mal. Vuelve a intentarlo en un momento."
+      "failed": "Algo ha salido mal. Vuelve a intentarlo en un momento.",
+      "emailTaken": "Ya existe una cuenta con este correo electrónico. Inicia sesión."
     },
     "signIn": {
       "metaTitle": "Iniciar sesión",
@@ -386,7 +387,9 @@
       "submitting": "Enviando…",
       "sentTitle": "Revisa tu bandeja de entrada",
       "sentText": "Si hay una cuenta con <mail>{email}</mail>, recibirás un enlace en unos minutos. Caduca en 1 hora.",
-      "back": "Volver al inicio de sesión"
+      "back": "Volver al inicio de sesión",
+      "noEmailText": "¿Has olvidado tu contraseña? Escríbenos indicando el correo electrónico de tu cuenta y te ayudaremos a elegir una nueva.",
+      "contact": "Contactar con asistencia"
     },
     "reset": {
       "metaTitle": "Nueva contraseña",
@@ -414,7 +417,7 @@
     "overview": {
       "title": "Hola, {name}",
       "subtitle": "Tu suscripción y tus pedidos, en un solo lugar.",
-      "welcome": "Tu correo electrónico está confirmado. ¡Te damos la bienvenida!",
+      "welcome": "Tu cuenta está lista. ¡Te damos la bienvenida!",
       "subscriptionTitle": "Tu suscripción",
       "subscriptionActive": "Activa hasta el {date}",
       "noSubscription": "Todavía no tienes ninguna suscripción activa.",

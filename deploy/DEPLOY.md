@@ -2,11 +2,16 @@
 
 Three free services:
 
-| What         | Service                   | Why                                                            |
-| ------------ | ------------------------- | -------------------------------------------------------------- |
-| The website  | **Netlify**               | Free plan allows commercial sites, runs Next.js 16             |
-| The database | **Supabase**              | Free PostgreSQL; you create the tables by pasting one SQL file |
-| Real emails  | **Brevo** (or your Gmail) | Sends the confirmation, password and "how to pay" emails       |
+| What              | Service                   | Why                                                            |
+| ----------------- | ------------------------- | -------------------------------------------------------------- |
+| The website       | **Netlify**               | Free plan allows commercial sites, runs Next.js 16             |
+| The database      | **Supabase**              | Free PostgreSQL; you create the tables by pasting one SQL file |
+| Emails (optional) | **Brevo** (or your Gmail) | Sends the confirmation, password and "how to pay" emails       |
+
+**Without email** (the default in `deploy/production.env`): accounts are signed in right after
+sign-up, with no confirmation link. A customer who forgets their password contacts you, and you set
+a new one (see "A customer forgot their password" below). Order pages always show the bank details,
+so payment works the same.
 
 > Why not drag the folder onto Netlify like a simple site? This site has a server (sign-in, orders,
 > emails). Drag-and-drop only works for static sites. Instead you run **one command** from the
@@ -37,7 +42,7 @@ You do steps 1 to 5 once. After that, step 6 is the only thing to repeat.
 5. **Connect** (top of the project page) → **Session pooler** → copy the connection string.
    Replace `[YOUR-PASSWORD]` with your database password. This is your `DATABASE_URL`.
 
-## 2. Emails (Brevo)
+## 2. Emails (optional — skip this step to run without email)
 
 1. Go to <https://www.brevo.com>, create a free account (300 emails per day).
 2. **Senders, domains** → add the address your emails will come from (for example your Gmail or
@@ -62,8 +67,8 @@ It prints 4 lines (`BETTER_AUTH_SECRET`, `ENCRYPTION_KEY`, `CRON_SECRET`, `ADMIN
 
 1. Copy `deploy/production.env.example` to `deploy/production.env` (this copy is never shared or
    committed).
-2. Fill it in: `DATABASE_URL` (step 1), the 4 secrets (step 3), the Brevo login, SMTP key and
-   sender (step 2), your bank details (IBAN…). Leave `APP_URL` as it is for now.
+2. Fill it in: `DATABASE_URL` (step 1), the 4 secrets (step 3), your bank details (IBAN…), and
+   if you use email, the Brevo login and SMTP key (step 2). Leave `APP_URL` as it is for now.
 
 ## 5. First upload (Netlify)
 
@@ -105,16 +110,34 @@ From then on, every `git push` to that branch updates the site.
 
 ## 6. Check, and update later
 
-- Open the site, **Create an account** with your real email: the confirmation email arrives in
-  your inbox (look in spam the first time).
+- Open the site, **Create an account** with your real email. With email on, the confirmation
+  email arrives in your inbox (look in spam the first time); without email, you are signed in
+  straight away.
 - Admin: sign in with your admin account, then open `https://your-site.netlify.app/<ADMIN_PATH>`.
 - After any change to the site: `npx netlify-cli deploy --build --prod` (or just `git push` if Netlify
   deploys from GitHub).
 - After a change to the database structure (a new folder in `prisma/migrations`), apply only the
   new part: set `DATABASE_URL` to your Supabase string, then run `npx prisma migrate deploy`.
 
+## A customer forgot their password (site without email)
+
+1. The customer writes to you (contact form, WhatsApp…). Check it is really them.
+2. In the project folder, run (their email, and a new password of 10+ characters):
+
+   ```bash
+   npm run deploy:password -- customer@example.com "their-new-password"
+   ```
+
+3. Copy the printed SQL into Supabase → **SQL Editor** → **New query** → **Run**.
+4. Give the customer the new password; they can sign in straight away.
+
+Contact-form messages are saved in the database: Supabase → **Table Editor** →
+`support_tickets` and `support_messages` (the admin screens come in a later phase).
+
 ## Good to know
 
+- **Turning email on later**: fill in the email lines in `deploy/production.env`, import it into
+  Netlify again and redeploy. Sign-up then sends a confirmation link.
 - **Local emails**: on your computer, emails go to the test mailbox Mailpit
   (<http://localhost:8025>, while Docker runs), never to real inboxes. To receive real emails while
   testing locally, put the Brevo settings in your local `.env` too.

@@ -43,6 +43,7 @@ export type AuthErrorKey =
   | "emailNotVerified"
   | "rateLimited"
   | "invalidLink"
+  | "emailTaken"
   | "failed";
 
 /** The first problem of each field, as a message key. */

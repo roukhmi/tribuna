@@ -10,9 +10,17 @@ import { db } from "./db";
 import { runAfterResponse } from "./defer";
 import { sendAccountExistsEmail, sendPasswordResetEmail, sendVerificationEmail } from "./email/auth-emails";
 import { env } from "./env";
+import { emailDeliveryEnabled } from "./env-schema";
 
 /** Cookie prefix — deliberately neutral (no brand, no hint of roles). */
 export const AUTH_COOKIE_PREFIX = "sp";
+
+/**
+ * With an email service, new accounts confirm their address before signing in.
+ * Without one (SMTP_HOST unset), sign-up signs in directly, and customers who
+ * forget their password contact support (staff set a new one).
+ */
+const withEmail = emailDeliveryEnabled(env);
 
 export const auth = betterAuth({
   appName: brand.name,
@@ -42,7 +50,7 @@ export const auth = betterAuth({
 
   emailAndPassword: {
     enabled: true,
-    requireEmailVerification: true,
+    requireEmailVerification: withEmail,
     minPasswordLength: 10,
     maxPasswordLength: 128,
     revokeSessionsOnPasswordReset: true,
@@ -58,9 +66,9 @@ export const auth = betterAuth({
   },
 
   emailVerification: {
-    sendOnSignUp: true,
+    sendOnSignUp: withEmail,
     // Signing in before confirming sends a fresh link (the old one may have expired).
-    sendOnSignIn: true,
+    sendOnSignIn: withEmail,
     autoSignInAfterVerification: true,
     expiresIn: 60 * 60 * 24,
     sendVerificationEmail: async ({ user, url }) => {

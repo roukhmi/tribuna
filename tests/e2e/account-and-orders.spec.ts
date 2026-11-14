@@ -45,7 +45,7 @@ test.describe("signing up and in", () => {
     await page.goto(link!);
     await expect(page).toHaveURL(/\/fr\/account\?welcome=1$/);
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Bonjour, Lucía Gómez");
-    await expect(page.getByText("Votre adresse e-mail est confirmée. Bienvenue !")).toBeVisible();
+    await expect(page.getByText("Votre compte est prêt. Bienvenue !")).toBeVisible();
   });
 
   test("a wrong password is explained without saying which part was wrong", async ({ page }) => {
