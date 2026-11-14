@@ -21,7 +21,10 @@
     "db:deploy": "prisma migrate deploy",
     "db:seed": "prisma db seed",
     "db:studio": "prisma studio",
-    "postinstall": "prisma generate"
+    "postinstall": "prisma generate",
+    "deploy:schema": "tsx scripts/build-schema-sql.ts",
+    "deploy:admin": "tsx scripts/admin-sql.ts",
+    "deploy:secrets": "node scripts/generate-secrets.mjs"
   },
   "dependencies": {
     "@base-ui/react": "1.9.0",

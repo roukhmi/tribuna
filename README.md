@@ -27,6 +27,10 @@ npm run db:down        # stop the containers when you are done
 
 The app validates its configuration at startup and stops with a clear message if anything is missing.
 
+**Going online:** [deploy/DEPLOY.md](deploy/DEPLOY.md) (Netlify + Supabase + Brevo, free plans).
+`npm run deploy:schema` regenerates `deploy/schema.sql` (paste into the Supabase SQL editor),
+`npm run deploy:admin` prints the SQL for an admin account, `npm run deploy:secrets` generates fresh secrets.
+
 **Catalogue:** `prisma/catalog.ts` holds the subscription and its prices (1, 3, 6 and 12 months, in EUR) and the
 starter FAQ; `npm run db:seed` creates or updates them. `DEFAULT_CURRENCY` must match the catalogue currency.
 

@@ -1,0 +1,10 @@
+# Netlify deployment (free plan allows commercial sites). Netlify detects Next.js
+# and runs it with its Next.js adapter: pages, server actions, sign-in, images.
+# Settings (database, email, secrets) are environment variables set in Netlify:
+# see deploy/DEPLOY.md and deploy/production.env.example.
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "22"

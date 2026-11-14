@@ -92,7 +92,7 @@ export function PosterWallHero({ children }: { children: ReactNode }) {
                     alt=""
                     fill
                     sizes="(min-width: 1024px) 18rem, 40vw"
-                    priority={index < 12}
+                    loading={index < 12 ? "eager" : "lazy"}
                     className="object-cover"
                   />
                 )}

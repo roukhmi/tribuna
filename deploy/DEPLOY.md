@@ -1,0 +1,110 @@
+# Put the site online (free)
+
+Three free services:
+
+| What         | Service                   | Why                                                            |
+| ------------ | ------------------------- | -------------------------------------------------------------- |
+| The website  | **Netlify**               | Free plan allows commercial sites, runs Next.js 16             |
+| The database | **Supabase**              | Free PostgreSQL; you create the tables by pasting one SQL file |
+| Real emails  | **Brevo** (or your Gmail) | Sends the confirmation, password and "how to pay" emails       |
+
+> Why not drag the folder onto Netlify like a simple site? This site has a server (sign-in, orders,
+> emails). Drag-and-drop only works for static sites. Instead you run **one command** from the
+> project folder, and Netlify builds and uploads everything.
+
+You do steps 1 to 5 once. After that, step 6 is the only thing to repeat.
+
+---
+
+## 1. Database (Supabase)
+
+1. Go to <https://supabase.com>, sign in, **New project**.
+   - Name: `tribuna`. Choose a strong **database password** and keep it.
+   - Region: **East US (Ohio)** (close to Netlify's servers, so pages load faster).
+2. When the project is ready: **SQL Editor** → **New query**.
+3. Open `deploy/schema.sql` from the project folder, copy **everything**, paste, click **Run**.
+   You should see "Success". This creates the 24 tables, the roles, your 4 prices and the FAQ.
+4. Create your admin account. In the project folder, run (with your name, email and a password of
+   12+ characters):
+
+   ```bash
+   npm run deploy:admin -- "Your Name" you@example.com "a-long-password-here"
+   ```
+
+   It prints some SQL. Copy it, paste it in a **New query** in Supabase, **Run**.
+   (Your password is not in that SQL: only its encrypted form.)
+
+5. **Connect** (top of the project page) → **Session pooler** → copy the connection string.
+   Replace `[YOUR-PASSWORD]` with your database password. This is your `DATABASE_URL`.
+
+## 2. Emails (Brevo)
+
+1. Go to <https://www.brevo.com>, create a free account (300 emails per day).
+2. **Senders, domains** → add the address your emails will come from (for example your Gmail or
+   `contact@your-domain.com`) and confirm it from the email Brevo sends you.
+3. **SMTP & API** → **SMTP** → note the **login** and create an **SMTP key**.
+
+Using Gmail instead is possible (see "Option B" in `deploy/production.env.example`): you need
+2-step verification and an _App password_.
+
+## 3. Secret keys
+
+In the project folder:
+
+```bash
+npm run deploy:secrets
+```
+
+It prints 4 lines (`BETTER_AUTH_SECRET`, `ENCRYPTION_KEY`, `CRON_SECRET`, `ADMIN_PATH`). Keep them.
+`ADMIN_PATH` is the secret address of your admin area.
+
+## 4. Fill in the settings
+
+1. Copy `deploy/production.env.example` to `deploy/production.env` (this copy is never shared or
+   committed).
+2. Fill it in: `DATABASE_URL` (step 1), the 4 secrets (step 3), the Brevo login, SMTP key and
+   sender (step 2), your bank details (IBAN…). Leave `APP_URL` as it is for now.
+
+## 5. First upload (Netlify)
+
+In the project folder:
+
+```bash
+npx netlify-cli login
+npx netlify-cli sites:create --name tribuna-yourname
+npx netlify-cli env:import deploy/production.env
+npx netlify-cli deploy --build --prod
+```
+
+- `login` opens your browser to sign in to Netlify (free account).
+- `sites:create` creates the site; its address is `https://tribuna-yourname.netlify.app`.
+- `env:import` sends your settings to Netlify.
+- `deploy --build --prod` builds the site on your computer and uploads it (a few minutes).
+
+Then put the real address in `APP_URL` (in `deploy/production.env`), and run again:
+
+```bash
+npx netlify-cli env:import deploy/production.env
+npx netlify-cli deploy --build --prod
+```
+
+## 6. Check, and update later
+
+- Open the site, **Create an account** with your real email: the confirmation email arrives in
+  your inbox (look in spam the first time).
+- Admin: sign in with your admin account, then open `https://your-site.netlify.app/<ADMIN_PATH>`.
+- After any change to the site: `npx netlify-cli deploy --build --prod`.
+- After a change to the database structure (a new folder in `prisma/migrations`), apply only the
+  new part: set `DATABASE_URL` to your Supabase string, then run `npx prisma migrate deploy`.
+
+## Good to know
+
+- **Local emails**: on your computer, emails go to the test mailbox Mailpit
+  (<http://localhost:8025>, while Docker runs), never to real inboxes. To receive real emails while
+  testing locally, put the Brevo settings in your local `.env` too.
+- **Free plans have limits** (traffic, emails per day). A free Supabase project is paused after a
+  week without visits; you can resume it from the Supabase dashboard. Check each service's pricing
+  page before launch.
+- **Payment**: bank transfer works now (staff confirm the transfer). Card payment comes next and
+  needs a contract with a payment provider (see `docs/payments/cmi.md`).
+- Never share `deploy/production.env`: it contains the keys to your site and database.

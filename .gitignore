@@ -48,3 +48,6 @@ yarn-error.log*
 next-env.d.ts
 
 /src/generated/prisma
+
+# Production settings with real secrets (deploy/production.env.example is the template)
+deploy/production.env
