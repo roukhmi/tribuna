@@ -564,6 +564,11 @@
       "noPaymentMethod": "Ahora mismo no se pueden hacer pedidos. Contacta con nosotros.",
       "rateLimited": "Has hecho varios pedidos en poco tiempo. Vuelve a intentarlo más tarde.",
       "failed": "No se ha podido realizar tu pedido. Vuelve a intentarlo en un momento."
+    },
+    "paused": {
+      "title": "Los pedidos abren pronto",
+      "text": "Estamos preparando el pago en línea. Escríbenos y te avisaremos en cuanto puedas suscribirte.",
+      "contact": "Contactar"
     }
   },
   "Errors": {

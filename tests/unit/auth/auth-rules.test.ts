@@ -34,6 +34,11 @@ describe("protected pages", () => {
     expect(signInRedirectFor("/es/account", "")).toBe("/es/sign-in?next=%2Faccount");
   });
 
+  it("opens checkout without sign-in while no payment method is set up", () => {
+    expect(signInRedirectFor("/fr/checkout", "?duration=12", { checkoutOpen: false })).toBeNull();
+    expect(signInRedirectFor("/account", "", { checkoutOpen: false })).toBe("/sign-in?next=%2Faccount");
+  });
+
   it("leaves public pages alone", () => {
     for (const path of ["/", "/plans", "/fr/faq", "/es", "/accounting", "/sign-in"]) {
       expect(signInRedirectFor(path, "")).toBeNull();

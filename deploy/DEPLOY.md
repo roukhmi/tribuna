@@ -10,8 +10,7 @@ Three free services:
 
 **Without email** (the default in `deploy/production.env`): accounts are signed in right after
 sign-up, with no confirmation link. A customer who forgets their password contacts you, and you set
-a new one (see "A customer forgot their password" below). Order pages always show the bank details,
-so payment works the same.
+a new one (see "A customer forgot their password" below).
 
 > Why not drag the folder onto Netlify like a simple site? This site has a server (sign-in, orders,
 > emails). Drag-and-drop only works for static sites. Instead you run **one command** from the
@@ -67,7 +66,7 @@ It prints 4 lines (`BETTER_AUTH_SECRET`, `ENCRYPTION_KEY`, `CRON_SECRET`, `ADMIN
 
 1. Copy `deploy/production.env.example` to `deploy/production.env` (this copy is never shared or
    committed).
-2. Fill it in: `DATABASE_URL` (step 1), the 4 secrets (step 3), your bank details (IBAN…), and
+2. Fill it in: `DATABASE_URL` (step 1), the 4 secrets (step 3), and
    if you use email, the Brevo login and SMTP key (step 2). Leave `APP_URL` as it is for now.
 
 ## 5. First upload (Netlify)
@@ -144,6 +143,8 @@ Contact-form messages are saved in the database: Supabase → **Table Editor** �
 - **Free plans have limits** (traffic, emails per day). A free Supabase project is paused after a
   week without visits; you can resume it from the Supabase dashboard. Check each service's pricing
   page before launch.
-- **Payment**: bank transfer works now (staff confirm the transfer). Card payment comes next and
-  needs a contract with a payment provider (see `docs/payments/cmi.md`).
+- **Payment**: with `PAYMENT_PROVIDERS` empty, the site runs and checkout says that ordering
+  opens soon. Bank transfer is ready to switch on (`PAYMENT_PROVIDERS=bank_transfer` plus the
+  `BANK_TRANSFER_*` lines). Card payment needs a contract with a payment provider
+  (see `docs/payments/cmi.md`).
 - Never share `deploy/production.env`: it contains the keys to your site and database.

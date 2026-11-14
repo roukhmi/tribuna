@@ -5,10 +5,12 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { CheckoutForm, type CheckoutOption } from "@/components/checkout/checkout-form";
 import { SectionHeading } from "@/components/marketing/section-heading";
+import { buttonVariants } from "@/components/ui/button";
 import { UnavailableNotice } from "@/components/marketing/unavailable-notice";
 import { enabledPaymentMethods } from "@/features/payments/server";
 import { buildDurationOptions, resolveDuration } from "@/features/plans/pricing";
 import { getMainPlan } from "@/features/plans/queries";
+import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { formatMoney } from "@/lib/money";
 import { NO_INDEX } from "@/lib/no-index";
@@ -28,6 +30,20 @@ export default async function CheckoutPage({ params, searchParams }: PageProps<"
   setRequestLocale(locale);
   const { duration } = await searchParams;
   const requested = Array.isArray(duration) ? duration[0] : duration;
+
+  // No payment method set up yet: say so before asking anyone to sign in.
+  if (enabledPaymentMethods().length === 0) {
+    const tPaused = await getTranslations("Checkout.paused");
+    return (
+      <section className="page-container py-12 sm:py-16">
+        <SectionHeading as="h1" title={tPaused("title")} description={tPaused("text")} />
+        <Link href="/contact" className={buttonVariants({ size: "lg", className: "mt-8" })}>
+          {tPaused("contact")}
+        </Link>
+      </section>
+    );
+  }
+
   const session = await requireSession(locale, requested ? `/checkout?duration=${requested}` : "/checkout");
 
   const t = await getTranslations("Checkout");

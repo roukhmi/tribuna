@@ -18,7 +18,7 @@ describe("environment validation", () => {
     expect(env.SMTP_PORT).toBe(587);
     expect(env.SMTP_SECURE).toBe(false);
     expect(env.DEFAULT_CURRENCY).toBe("EUR");
-    expect(env.PAYMENT_PROVIDERS).toEqual(["bank_transfer"]);
+    expect(env.PAYMENT_PROVIDERS).toEqual([]);
   });
 
   it("splits the payment provider list", () => {

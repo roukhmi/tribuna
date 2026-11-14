@@ -95,7 +95,8 @@ export const serverEnvSchema = z
       .string()
       .regex(/^[A-Z]{3}$/, "must be an ISO-4217 code such as EUR")
       .default("EUR"),
-    PAYMENT_PROVIDERS: providerList.default(["bank_transfer"]),
+    // Empty: no payment method set up yet; checkout says ordering opens soon.
+    PAYMENT_PROVIDERS: providerList.default([]),
 
     WHATSAPP_NUMBER: z
       .string()

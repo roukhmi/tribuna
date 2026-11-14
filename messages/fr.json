@@ -564,6 +564,11 @@
       "noPaymentMethod": "La commande n’est pas disponible pour le moment. Veuillez nous contacter.",
       "rateLimited": "Vous avez passé plusieurs commandes en peu de temps. Veuillez réessayer plus tard.",
       "failed": "Votre commande n’a pas pu être passée. Veuillez réessayer dans un instant."
+    },
+    "paused": {
+      "title": "Les commandes ouvrent bientôt",
+      "text": "Nous mettons en place le paiement en ligne. Contactez-nous et nous vous préviendrons dès que vous pourrez vous abonner.",
+      "contact": "Nous contacter"
     }
   },
   "Errors": {

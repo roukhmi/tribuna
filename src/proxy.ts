@@ -50,7 +50,9 @@ export async function proxy(request: NextRequest) {
     return response;
   }
 
-  const signIn = signInRedirectFor(request.nextUrl.pathname, request.nextUrl.search);
+  const signIn = signInRedirectFor(request.nextUrl.pathname, request.nextUrl.search, {
+    checkoutOpen: getPaymentRegistry().list().length > 0,
+  });
   if (signIn && !getSessionCookie(request.headers, { cookiePrefix: AUTH_COOKIE_PREFIX })) {
     const redirect = NextResponse.redirect(new URL(signIn, request.url));
     redirect.headers.set("Cache-Control", "private, no-store");

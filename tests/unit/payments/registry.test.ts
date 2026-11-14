@@ -53,8 +53,11 @@ describe("payment provider registry", () => {
     expect(() => createPaymentRegistry(["bank_transfer", "cmi"], bankEnv)).toThrow(/planned integration/);
   });
 
-  it("requires at least one provider", () => {
-    expect(() => createPaymentRegistry([], bankEnv)).toThrow(PaymentConfigError);
+  it("allows no provider at all: the site runs and ordering is paused", () => {
+    const registry = createPaymentRegistry([], {});
+    expect(registry.list()).toEqual([]);
+    expect(registry.get("bank_transfer")).toBeNull();
+    expect(registry.formActionOrigins()).toEqual([]);
   });
 
   it("requires the bank details for bank transfer", () => {

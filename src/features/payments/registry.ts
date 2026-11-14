@@ -9,6 +9,7 @@ import type { EnvSource, PaymentProvider, PaymentProviderModule } from "./types"
  *   2. add it to this list,
  *   3. enable it with PAYMENT_PROVIDERS=<id>,... and its own env variables.
  * No database migration is needed: orders store the provider id as text.
+ * With none enabled, the site runs and checkout says that ordering opens soon.
  */
 export const PAYMENT_PROVIDER_MODULES: readonly PaymentProviderModule[] = [bankTransferModule, cmiModule];
 
@@ -30,8 +31,6 @@ export type PaymentRegistry = {
 
 /** Builds the set of enabled providers; fails fast on unknown, planned or misconfigured ones. */
 export function createPaymentRegistry(enabledIds: readonly string[], source: EnvSource): PaymentRegistry {
-  if (enabledIds.length === 0) throw new PaymentConfigError("PAYMENT_PROVIDERS must enable at least one provider");
-
   const providers = new Map<string, PaymentProvider>();
   for (const id of enabledIds) {
     if (providers.has(id)) continue;

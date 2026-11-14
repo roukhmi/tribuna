@@ -564,6 +564,11 @@
       "noPaymentMethod": "Ordering is not available right now. Please contact us.",
       "rateLimited": "You have placed several orders in a short time. Please try again later.",
       "failed": "Your order could not be placed. Please try again in a moment."
+    },
+    "paused": {
+      "title": "Ordering opens soon",
+      "text": "We are setting up online payment. Contact us and we will tell you as soon as you can subscribe.",
+      "contact": "Contact us"
     }
   },
   "Errors": {
