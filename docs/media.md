@@ -22,8 +22,10 @@ university name on the walls (5740603, 992693); a juggling clip whose ball looks
 
 ## Files (`public/media`)
 
-Posters are JPEG (640×360 in `wall/`, 854×480 in `tiles/`); the three moving tiles are 854×480 H.264 loops
-without sound (`football-night-kick`, `football-on-the-ball`, `cinema-big-screen`).
+Hero slides (`hero/`): 1920×1080 H.264 loops without sound, re-encoded from the 1080p originals, with 1920px
+posters. Rows: JPEG posters (640×360 in `wall/`, 854×480 in `tiles/`), each with a 640×360 clip without sound that
+plays on hover. The three original 854×480 loops in `tiles/` (`football-night-kick`, `football-on-the-ball`,
+`cinema-big-screen`) were re-encoded at 640×360 for the rows.
 
 | Files                                                                      | Pexels clip                                                                                                                                                | Author (as listed on Pexels) |
 | -------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------- |

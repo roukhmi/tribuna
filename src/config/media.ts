@@ -7,7 +7,8 @@
  *
  * Captions are illustrations of a category (messages Home.rows.*), never titles of
  * real matches or films: those can be added only with the providers' material.
- * Posters are JPEG (640×360 or 854×480); clips are 854×480 H.264 loops without sound.
+ * Hero: 1920×1080 H.264 loops without sound + 1920px posters (public/media/hero).
+ * Rows: JPEG posters (640×360 or 854×480) with 640×360 clips played on hover.
  */
 export type MediaItem = { poster: string; video?: string };
 
@@ -17,13 +18,21 @@ const moving = (name: string): MediaItem => ({
   poster: `/media/tiles/${name}.jpg`,
   video: `/media/tiles/${name}.mp4`,
 });
+const movingStill = (name: string): MediaItem => ({
+  poster: `/media/wall/${name}.jpg`,
+  video: `/media/wall/${name}.mp4`,
+});
+const hero = (name: string): MediaItem => ({
+  poster: `/media/hero/${name}.jpg`,
+  video: `/media/hero/${name}.mp4`,
+});
 
 /** Hero slides, in order. Texts: messages Home.hero.slides.<key>. */
 export const HERO_SLIDES = [
-  { key: "football", media: moving("football-night-kick") },
-  { key: "cinema", media: moving("cinema-big-screen") },
-  { key: "basketball", media: tile("basketball-dunk") },
-  { key: "season", media: moving("football-on-the-ball") },
+  { key: "football", media: hero("football") },
+  { key: "cinema", media: hero("cinema") },
+  { key: "basketball", media: hero("basketball") },
+  { key: "season", media: hero("season") },
 ] as const;
 
 export type HeroSlideKey = (typeof HERO_SLIDES)[number]["key"];
@@ -33,31 +42,31 @@ export const SHOWCASE_ROWS = [
   {
     key: "football",
     cards: [
-      { key: "aerialPitch", media: still("football-aerial-pitch") },
-      { key: "duel", media: still("football-duel") },
+      { key: "aerialPitch", media: movingStill("football-aerial-pitch") },
+      { key: "duel", media: movingStill("football-duel") },
       { key: "nightKick", media: moving("football-night-kick") },
-      { key: "penalty", media: tile("football-penalty") },
-      { key: "keeper", media: still("football-keeper") },
-      { key: "corner", media: tile("football-corner") },
+      { key: "penalty", media: moving("football-penalty") },
+      { key: "keeper", media: movingStill("football-keeper") },
+      { key: "corner", media: moving("football-corner") },
       { key: "onTheBall", media: moving("football-on-the-ball") },
-      { key: "sprint", media: still("football-sprint") },
+      { key: "sprint", media: movingStill("football-sprint") },
     ],
   },
   {
     key: "films",
     cards: [
       { key: "bigScreen", media: moving("cinema-big-screen") },
-      { key: "movieNight", media: tile("cinema-movie-night") },
-      { key: "sofa", media: tile("cinema-series-home") },
-      { key: "frontRow", media: tile("cinema-front-row") },
+      { key: "movieNight", media: moving("cinema-movie-night") },
+      { key: "sofa", media: moving("cinema-series-home") },
+      { key: "frontRow", media: moving("cinema-front-row") },
     ],
   },
   {
     key: "basketball",
     cards: [
-      { key: "dunk", media: tile("basketball-dunk") },
-      { key: "street", media: tile("basketball-street") },
-      { key: "layup", media: tile("basketball-layup") },
+      { key: "dunk", media: moving("basketball-dunk") },
+      { key: "street", media: moving("basketball-street") },
+      { key: "layup", media: moving("basketball-layup") },
     ],
   },
 ] as const;

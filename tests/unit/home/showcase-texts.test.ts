@@ -35,11 +35,17 @@ describe.each(Object.entries(catalogs))("home texts in %s", (_locale, messages) 
 });
 
 describe("home media", () => {
+  it("gives every picture in the rows its own clip", () => {
+    for (const row of SHOWCASE_ROWS) {
+      for (const card of row.cards) expect(card.media, card.key).toHaveProperty("video");
+    }
+  });
+
   it("uses only the site's own licensed files", () => {
     const files = [
       ...HERO_SLIDES.flatMap((slide) => Object.values(slide.media)),
       ...SHOWCASE_ROWS.flatMap((row) => row.cards.flatMap((card) => Object.values(card.media))),
     ];
-    for (const file of files) expect(file).toMatch(/^\/media\/(tiles|wall)\/[a-z-]+\.(jpg|mp4)$/);
+    for (const file of files) expect(file).toMatch(/^\/media\/(hero|tiles|wall)\/[a-z-]+\.(jpg|mp4)$/);
   });
 });

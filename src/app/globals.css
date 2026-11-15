@@ -515,6 +515,10 @@
     .cta-wall {
       animation: wall-drift 40s linear infinite alternate;
     }
+    /* Pictures in the rows drift slowly, so the rows feel alive before a clip plays. */
+    .row-card img {
+      animation: ken-burns-soft 14s ease-in-out infinite alternate;
+    }
     @media (hover: hover) {
       .row-card:hover {
         transform: scale(1.12);
