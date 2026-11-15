@@ -103,9 +103,24 @@
           "sprint": "Full speed"
         }
       },
+      "matchNight": {
+        "title": "Match night",
+        "cards": {
+          "unison": "All together",
+          "fireworks": "Lights in the sky",
+          "wigs": "Painted faces",
+          "atHome": "With friends",
+          "sign": "Fight on!",
+          "skyburst": "Fireworks"
+        }
+      },
       "films": {
         "title": "Films",
         "cards": {
+          "audience3d": "3D screening",
+          "redSeats": "Red seats",
+          "glasses": "Glasses on",
+          "spellbound": "Spellbound",
           "bigScreen": "Big screen",
           "movieNight": "Movie night",
           "sofa": "From the sofa",

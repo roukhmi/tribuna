@@ -103,9 +103,24 @@
           "sprint": "Pleine vitesse"
         }
       },
+      "matchNight": {
+        "title": "Soir de match",
+        "cards": {
+          "unison": "Tous ensemble",
+          "fireworks": "Le ciel s’illumine",
+          "wigs": "Visages peints",
+          "atHome": "Entre amis",
+          "sign": "On lâche rien !",
+          "skyburst": "Feu d’artifice"
+        }
+      },
       "films": {
         "title": "Films",
         "cards": {
+          "audience3d": "Séance 3D",
+          "redSeats": "Fauteuils rouges",
+          "glasses": "Lunettes prêtes",
+          "spellbound": "Captivée",
           "bigScreen": "Grand écran",
           "movieNight": "Soirée cinéma",
           "sofa": "Depuis le canapé",

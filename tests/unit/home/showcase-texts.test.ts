@@ -1,5 +1,6 @@
+import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { DEVICE_SCREENS, HERO_SLIDES, SHOWCASE_ROWS } from "@/config/media";
+import { DEVICE_SCREENS, HERO_SLIDES, SHOWCASE_ROWS, WALL_POSTERS } from "@/config/media";
 import en from "../../../messages/en.json";
 import es from "../../../messages/es.json";
 import fr from "../../../messages/fr.json";
@@ -46,6 +47,10 @@ describe("home media", () => {
       ...HERO_SLIDES.flatMap((slide) => Object.values(slide.media)),
       ...SHOWCASE_ROWS.flatMap((row) => row.cards.flatMap((card) => Object.values(card.media))),
     ];
-    for (const file of files) expect(file).toMatch(/^\/media\/(hero|tiles|wall)\/[a-z-]+\.(jpg|mp4)$/);
+    for (const file of files) {
+      expect(file).toMatch(/^\/media\/(hero|tiles|wall)\/[a-z0-9-]+\.(jpg|mp4)$/);
+      expect(existsSync(`public${file}`), file).toBe(true);
+    }
+    for (const poster of WALL_POSTERS) expect(existsSync(`public${poster}`), poster).toBe(true);
   });
 });

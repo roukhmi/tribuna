@@ -53,8 +53,23 @@ export const SHOWCASE_ROWS = [
     ],
   },
   {
+    key: "matchNight",
+    cards: [
+      { key: "unison", media: moving("fans-unison") },
+      { key: "fireworks", media: moving("fireworks-stadium") },
+      { key: "wigs", media: moving("fans-wigs") },
+      { key: "atHome", media: moving("fans-at-home") },
+      { key: "sign", media: moving("fans-sign") },
+      { key: "skyburst", media: moving("fireworks-roof") },
+    ],
+  },
+  {
     key: "films",
     cards: [
+      { key: "audience3d", media: moving("cinema-3d-audience") },
+      { key: "redSeats", media: moving("cinema-red-seats") },
+      { key: "glasses", media: moving("cinema-glasses") },
+      { key: "spellbound", media: moving("cinema-spellbound") },
       { key: "bigScreen", media: moving("cinema-big-screen") },
       { key: "movieNight", media: moving("cinema-movie-night") },
       { key: "sofa", media: moving("cinema-series-home") },
@@ -85,6 +100,12 @@ export const DEVICE_SCREENS = {
 
 /** The closing wall of pictures behind the sign-up call to action. */
 export const WALL_POSTERS: readonly string[] = [
+  tile("fans-unison"),
+  tile("fireworks-stadium"),
+  tile("cinema-3d-audience"),
+  tile("fans-wigs"),
+  tile("cinema-red-seats"),
+  tile("fireworks-roof"),
   still("football-aerial-pitch"),
   tile("football-night-kick"),
   tile("cinema-big-screen"),

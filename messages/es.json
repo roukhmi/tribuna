@@ -103,9 +103,24 @@
           "sprint": "A toda velocidad"
         }
       },
+      "matchNight": {
+        "title": "Noche de partido",
+        "cards": {
+          "unison": "Todos a una",
+          "fireworks": "El cielo se ilumina",
+          "wigs": "Caras pintadas",
+          "atHome": "Con amigos",
+          "sign": "¡A por todas!",
+          "skyburst": "Fuegos artificiales"
+        }
+      },
       "films": {
         "title": "Películas",
         "cards": {
+          "audience3d": "Sesión 3D",
+          "redSeats": "Butacas rojas",
+          "glasses": "Gafas puestas",
+          "spellbound": "Hipnotizada",
           "bigScreen": "Pantalla grande",
           "movieNight": "Noche de cine",
           "sofa": "Desde el sofá",
