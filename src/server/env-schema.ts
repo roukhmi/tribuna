@@ -109,6 +109,18 @@ export const serverEnvSchema = z
     SUPPORT_EMAIL: z.email().optional(),
     /** Typical reply delay shown to customers (only when set, so we never promise an invented delay). */
     SUPPORT_RESPONSE_HOURS: z.coerce.number().int().min(1).max(168).optional(),
+
+    /** Google Search Console "HTML tag" verification: only the content="…" value. */
+    // Forgiving on purpose: the whole <meta> tag works too, and anything unusable is
+    // ignored (an SEO setting must never stop the site from starting).
+    GOOGLE_SITE_VERIFICATION: z.preprocess(
+      (value) => (typeof value === "string" ? (value.match(/content="([^"]+)"/)?.[1] ?? value).trim() : value),
+      z
+        .string()
+        .regex(/^[A-Za-z0-9_-]{20,100}$/)
+        .optional()
+        .catch(undefined),
+    ),
   })
   .refine((env) => !env.SMTP_USER || env.SMTP_PASSWORD, {
     message: "SMTP_PASSWORD is required when SMTP_USER is set",

@@ -60,6 +60,16 @@ describe("environment validation", () => {
     expect(emailDeliveryEnabled(parseServerEnv(valid))).toBe(true);
   });
 
+  it("takes the Search Console code alone or inside the whole tag, and never blocks start-up", () => {
+    const code = "AbCdEf123_-xyzAbCdEf123_-xyzAbCdEf123_-x";
+    const read = (value: string) =>
+      parseServerEnv({ ...valid, GOOGLE_SITE_VERIFICATION: value }).GOOGLE_SITE_VERIFICATION;
+    expect(read(code)).toBe(code);
+    expect(read(`<meta name="google-site-verification" content="${code}" />`)).toBe(code);
+    expect(read("not a code")).toBeUndefined();
+    expect(parseServerEnv(valid).GOOGLE_SITE_VERIFICATION).toBeUndefined();
+  });
+
   it("requires SMTP_PORT when SMTP_HOST is set", () => {
     expect(() => parseServerEnv({ ...valid, SMTP_PORT: "" })).toThrow(/SMTP_PORT/);
   });

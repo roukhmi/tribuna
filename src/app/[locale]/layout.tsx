@@ -28,6 +28,8 @@ export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Pr
     title: { default: t("title"), template: `%s · ${brand.name}` },
     description: t("description"),
     applicationName: brand.name,
+    // Lets the owner prove the site to Google Search Console (only when the code is set).
+    verification: env.GOOGLE_SITE_VERIFICATION ? { google: env.GOOGLE_SITE_VERIFICATION } : undefined,
     openGraph: { siteName: brand.name, locale: localeSettings[locale].ogLocale, type: "website" },
   };
 }
