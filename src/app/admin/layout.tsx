@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
-import { cookies, headers } from "next/headers";
+import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 import { brand } from "@/config/brand";
-import { parseThemePreference, THEME_COOKIE, themeClassName } from "@/lib/theme";
 import { cn } from "@/lib/utils";
 import { getStaffContext } from "@/server/authz/staff";
 import { fontVariables } from "../fonts";
@@ -29,7 +28,6 @@ export default async function AdminLayout({ children }: LayoutProps<"/admin">) {
   await headers(); // per-request rendering for the CSP nonce
   const staff = await getStaffContext();
   if (!staff) notFound();
-  const theme = parseThemePreference((await cookies()).get(THEME_COOKIE)?.value);
 
   // suppressHydrationWarning: see app/[locale]/layout.tsx (browser-extension attributes).
   return (
@@ -37,7 +35,7 @@ export default async function AdminLayout({ children }: LayoutProps<"/admin">) {
       lang="en"
       dir="ltr"
       data-scroll-behavior="smooth"
-      className={cn(fontVariables, themeClassName(theme))}
+      className={cn(fontVariables, "dark")}
       suppressHydrationWarning
     >
       <body className="min-h-dvh bg-background text-foreground antialiased" suppressHydrationWarning>

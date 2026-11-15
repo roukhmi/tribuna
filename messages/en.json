@@ -41,28 +41,123 @@
     "terms": "Terms of service",
     "privacy": "Privacy policy",
     "refunds": "Refund policy",
-    "rights": "© {year} {legalName}. All rights reserved."
+    "rights": "© {year} {legalName}. All rights reserved.",
+    "paymentSoon": "Online ordering opens soon."
   },
   "Home": {
     "hero": {
       "title": "Matches and films, one simple subscription.",
-      "offer": "From {price}. No automatic renewal.",
-      "offerNoPrice": "No automatic renewal.",
-      "ready": "Ready to start? Enter your email to create your account.",
-      "emailLabel": "Email address",
-      "start": "Get started",
-      "pause": "Pause the background animation",
-      "play": "Play the background animation",
-      "plansCta": "See the plans"
+      "carousel": "Featured",
+      "slideLabel": "Slide {index} of {total}",
+      "pause": "Pause the slideshow",
+      "play": "Play the slideshow",
+      "priceChip": {
+        "from": "From",
+        "note": "per month · {duration} for {total}"
+      },
+      "facts": {
+        "fromMonthly": "From {amount}/month",
+        "durations": "1 · 3 · 6 · 12 months",
+        "noRenewal": "No automatic renewal",
+        "languages": "Help in EN · FR · ES"
+      },
+      "slides": {
+        "football": {
+          "tag": "Football",
+          "title": "Football <em>under the lights</em>",
+          "text": "Matches and films with one simple subscription. The total is shown before you order, and nothing renews by itself."
+        },
+        "cinema": {
+          "tag": "Films",
+          "title": "Cinema <em>at home</em>",
+          "text": "Films too, in the same subscription. One payment covers the whole period you choose."
+        },
+        "basketball": {
+          "tag": "Basketball",
+          "title": "Basketball <em>too</em>",
+          "text": "Football, basketball and films: one subscription, four durations, and help in your language."
+        },
+        "season": {
+          "tag": "Plans",
+          "title": "Choose <em>your season</em>",
+          "text": "1, 3, 6 or 12 months. The longer it lasts, the less you pay per month."
+        }
+      }
+    },
+    "rows": {
+      "title": "What the subscription covers",
+      "region": "{title}: pictures",
+      "previous": "Previous",
+      "next": "Next",
+      "included": "Included in every plan",
+      "football": {
+        "title": "Football",
+        "cards": {
+          "nightKick": "Night kick-off",
+          "aerialPitch": "Seen from above",
+          "duel": "One-on-one",
+          "penalty": "Penalty",
+          "keeper": "The keeper",
+          "corner": "Corner kick",
+          "onTheBall": "On the ball",
+          "sprint": "Full speed"
+        }
+      },
+      "matchNight": {
+        "title": "Match night",
+        "cards": {
+          "unison": "All together",
+          "fireworks": "Lights in the sky",
+          "wigs": "Painted faces",
+          "atHome": "With friends",
+          "sign": "Fight on!",
+          "skyburst": "Fireworks"
+        }
+      },
+      "films": {
+        "title": "Films",
+        "cards": {
+          "audience3d": "3D screening",
+          "redSeats": "Red seats",
+          "glasses": "Glasses on",
+          "spellbound": "Spellbound",
+          "bigScreen": "Big screen",
+          "movieNight": "Movie night",
+          "sofa": "From the sofa",
+          "frontRow": "Front row"
+        }
+      },
+      "basketball": {
+        "title": "Basketball",
+        "cards": {
+          "dunk": "The dunk",
+          "street": "Street game",
+          "layup": "Layup"
+        }
+      }
+    },
+    "marquee": {
+      "football": "Football",
+      "basketball": "Basketball",
+      "films": "Films",
+      "durations": "1 · 3 · 6 · 12 months",
+      "noRenewal": "No automatic renewal",
+      "total": "Total shown up front",
+      "tracking": "Order tracking",
+      "languages": "Help in 3 languages"
     },
     "plans": {
-      "title": "Choose your duration",
-      "subtitle": "The same subscription for every duration. The longer it lasts, the less you pay per month.",
-      "cta": "Plan details"
+      "eyebrow": "One subscription · four durations",
+      "title": "Choose your season",
+      "subtitle": "The price shown is the total. Paid once, with no automatic renewal."
     },
     "steps": {
-      "title": "How it works",
-      "subtitle": "Four steps, and one reference that follows your order from start to finish.",
+      "eyebrow": "How it works",
+      "title": "From choice to kick-off",
+      "payGeneric": {
+        "title": "Pay for your order",
+        "text": "Your order reference follows your payment from start to finish."
+      },
       "choose": {
         "title": "Choose a duration",
         "text": "Pick 1, 3, 6 or 12 months and create your account."
@@ -81,7 +176,8 @@
       }
     },
     "promises": {
-      "title": "What you can count on",
+      "eyebrow": "What you can count on",
+      "title": "The stadium in your living room",
       "price": {
         "title": "One price, shown up front",
         "text": "The total for the whole period is shown before you order. No hidden fees and no automatic renewal."
@@ -96,14 +192,16 @@
       }
     },
     "faq": {
+      "eyebrow": "FAQ",
       "title": "Frequently asked questions",
       "subtitle": "Quick answers about plans, payment and support.",
       "cta": "See all questions"
     },
-    "support": {
-      "title": "A question before you order?",
-      "text": "Write to us and get a request reference straight away. We answer by email.",
-      "cta": "Contact us"
+    "cta": {
+      "title": "Ready for kick-off?",
+      "text": "Enter your email to create your account and choose your duration.",
+      "emailLabel": "Email address",
+      "start": "Get started"
     }
   },
   "Plans": {
@@ -124,7 +222,10 @@
     "pricesNote": "Prices in {currency}. The total is always shown before you pay.",
     "paymentNote": "You pay by bank transfer after placing your order. Card payment is coming soon.",
     "empty": "Our plans will be available very soon.",
-    "faqTitle": "Questions about plans and payment"
+    "faqTitle": "Questions about plans and payment",
+    "paidOnce": "paid once",
+    "savingShort": "−{percent, number, percent}",
+    "paymentSoon": "Ordering opens soon: online payment is being set up. Prices in EUR."
   },
   "About": {
     "metaTitle": "About us",

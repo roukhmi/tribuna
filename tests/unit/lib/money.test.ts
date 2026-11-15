@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { formatMoney, monthlyEquivalent } from "@/lib/money";
+import { formatMoney, formatMoneyParts, monthlyEquivalent } from "@/lib/money";
 
 const NBSP = " ";
 const NNBSP = " ";
@@ -19,6 +19,17 @@ describe("money formatting", () => {
   it("groups thousands with each language's separator", () => {
     expect(formatMoney(123_450, "EUR", "en")).toBe("€1,234.50");
     expect(formatMoney(123_450, "EUR", "fr")).toBe(`1${NNBSP}234,50${NBSP}€`);
+  });
+
+  it("splits a price for display without changing what it says", () => {
+    expect(formatMoneyParts(4_999, "EUR", "en")).toEqual({ lead: "€", integer: "49", rest: ".99" });
+    expect(formatMoneyParts(4_999, "EUR", "fr")).toEqual({ lead: "", integer: "49", rest: `,99${NBSP}€` });
+    for (const locale of ["en", "fr", "es"] as const) {
+      for (const amount of [999, 4_999, 5_000, 123_450]) {
+        const { lead, integer, rest } = formatMoneyParts(amount, "EUR", locale);
+        expect(lead + integer + rest).toBe(formatMoney(amount, "EUR", locale));
+      }
+    }
   });
 
   it("computes an honest monthly equivalent", () => {

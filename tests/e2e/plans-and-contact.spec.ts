@@ -49,7 +49,7 @@ test.describe("plans", () => {
 
   test("the home page offers the same choice", async ({ page }) => {
     await page.goto("/");
-    const plans = page.getByRole("region", { name: "Choose your duration" });
+    const plans = page.getByRole("region", { name: "Choose your season" });
     await expect(plans.getByRole("article")).toHaveCount(4);
     await plans.getByText("6 months", { exact: true }).first().click();
     await expect(plans.getByRole("article", { name: "6 months" })).toHaveAttribute("aria-current", "true");

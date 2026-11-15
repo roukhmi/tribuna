@@ -3,18 +3,21 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "cn";
 
 /**
- * Buttons are comfortable to tap (44px by default) and keep a visible focus ring
- * in both themes. For navigation, apply `buttonVariants()` to a link instead of
- * rendering a <button>, so it keeps link semantics.
+ * Buttons are comfortable to tap (44px by default) and keep a visible focus ring.
+ * The lime button is the one action of a screen; "glass" sits on pictures (hero).
+ * For navigation, apply `buttonVariants()` to a link instead of rendering a
+ * <button>, so it keeps link semantics.
  */
 const buttonVariants = cva(
-  "group/button inline-flex shrink-0 items-center justify-center gap-2 rounded-xl border border-transparent bg-clip-padding font-semibold whitespace-nowrap transition-[color,background-color,border-color,box-shadow,transform] duration-150 outline-none select-none focus-visible:ring-3 focus-visible:ring-ring/60 focus-visible:ring-offset-2 focus-visible:ring-offset-background active:not-aria-[haspopup]:translate-y-px disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 aria-invalid:border-destructive [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-5",
+  "group/button inline-flex shrink-0 items-center justify-center gap-2 rounded-[0.625rem] border border-transparent bg-clip-padding font-bold whitespace-nowrap transition-[color,background-color,border-color,box-shadow,scale] duration-200 ease-(--ease-out-soft) outline-none select-none focus-visible:ring-3 focus-visible:ring-ring/60 focus-visible:ring-offset-2 focus-visible:ring-offset-background active:not-aria-[haspopup]:scale-[0.97] disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 aria-invalid:border-destructive [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-5",
   {
     variants: {
       variant: {
-        default: "bg-primary text-primary-foreground shadow-sm hover:bg-[color-mix(in_oklch,var(--primary),black_9%)]",
+        default:
+          "bg-primary text-primary-foreground hover:bg-primary-hover hover:shadow-[0_10px_40px_-8px_var(--primary-glow)]",
+        glass: "bg-white/14 text-foreground backdrop-blur-md hover:bg-white/24",
         outline:
-          "border-[color-mix(in_oklch,var(--input),transparent_45%)] bg-card text-foreground hover:bg-muted aria-expanded:bg-muted",
+          "border-[color-mix(in_oklch,var(--foreground),transparent_80%)] bg-transparent text-foreground hover:bg-white/6 aria-expanded:bg-muted",
         secondary:
           "bg-secondary text-secondary-foreground hover:bg-[color-mix(in_oklch,var(--secondary),var(--foreground)_7%)] aria-expanded:bg-muted",
         ghost: "text-foreground hover:bg-muted aria-expanded:bg-muted",

@@ -41,28 +41,123 @@
     "terms": "Conditions générales",
     "privacy": "Politique de confidentialité",
     "refunds": "Politique de remboursement",
-    "rights": "© {year} {legalName}. Tous droits réservés."
+    "rights": "© {year} {legalName}. Tous droits réservés.",
+    "paymentSoon": "Les commandes en ligne ouvrent bientôt."
   },
   "Home": {
     "hero": {
       "title": "Matchs et films, un seul abonnement.",
-      "offer": "À partir de {price}. Sans renouvellement automatique.",
-      "offerNoPrice": "Sans renouvellement automatique.",
-      "ready": "Envie de commencer ? Indiquez votre e-mail pour créer votre compte.",
-      "emailLabel": "Adresse e-mail",
-      "start": "Démarrer",
-      "pause": "Mettre l’animation de fond en pause",
-      "play": "Lancer l’animation de fond",
-      "plansCta": "Voir les offres"
+      "carousel": "À la une",
+      "slideLabel": "Diapositive {index} sur {total}",
+      "pause": "Mettre le diaporama en pause",
+      "play": "Relancer le diaporama",
+      "priceChip": {
+        "from": "Dès",
+        "note": "par mois · {duration} pour {total}"
+      },
+      "facts": {
+        "fromMonthly": "Dès {amount}/mois",
+        "durations": "1 · 3 · 6 · 12 mois",
+        "noRenewal": "Sans renouvellement auto",
+        "languages": "Aide en FR · EN · ES"
+      },
+      "slides": {
+        "football": {
+          "tag": "Football",
+          "title": "Le foot <em>sous les projecteurs</em>",
+          "text": "Matchs et films avec un abonnement simple. Le total s’affiche avant de commander, et rien ne se renouvelle tout seul."
+        },
+        "cinema": {
+          "tag": "Films",
+          "title": "Le cinéma <em>chez vous</em>",
+          "text": "Les films aussi, dans le même abonnement. Un seul paiement pour toute la durée choisie."
+        },
+        "basketball": {
+          "tag": "Basket",
+          "title": "Le basket <em>aussi</em>",
+          "text": "Football, basket et films : un abonnement, quatre durées et de l’aide dans votre langue."
+        },
+        "season": {
+          "tag": "Offres",
+          "title": "Choisissez <em>votre saison</em>",
+          "text": "1, 3, 6 ou 12 mois. Plus la durée est longue, moins vous payez par mois."
+        }
+      }
+    },
+    "rows": {
+      "title": "Ce que couvre l’abonnement",
+      "region": "{title} : images",
+      "previous": "Précédent",
+      "next": "Suivant",
+      "included": "Inclus dans chaque offre",
+      "football": {
+        "title": "Football",
+        "cards": {
+          "nightKick": "Coup d’envoi en nocturne",
+          "aerialPitch": "Vu du ciel",
+          "duel": "Duel",
+          "penalty": "Penalty",
+          "keeper": "Le gardien",
+          "corner": "Corner",
+          "onTheBall": "Ballon au pied",
+          "sprint": "Pleine vitesse"
+        }
+      },
+      "matchNight": {
+        "title": "Soir de match",
+        "cards": {
+          "unison": "Tous ensemble",
+          "fireworks": "Le ciel s’illumine",
+          "wigs": "Visages peints",
+          "atHome": "Entre amis",
+          "sign": "On lâche rien !",
+          "skyburst": "Feu d’artifice"
+        }
+      },
+      "films": {
+        "title": "Films",
+        "cards": {
+          "audience3d": "Séance 3D",
+          "redSeats": "Fauteuils rouges",
+          "glasses": "Lunettes prêtes",
+          "spellbound": "Captivée",
+          "bigScreen": "Grand écran",
+          "movieNight": "Soirée cinéma",
+          "sofa": "Depuis le canapé",
+          "frontRow": "Premier rang"
+        }
+      },
+      "basketball": {
+        "title": "Basket",
+        "cards": {
+          "dunk": "Le dunk",
+          "street": "Basket de rue",
+          "layup": "Double pas"
+        }
+      }
+    },
+    "marquee": {
+      "football": "Football",
+      "basketball": "Basket",
+      "films": "Films",
+      "durations": "1 · 3 · 6 · 12 mois",
+      "noRenewal": "Sans renouvellement automatique",
+      "total": "Total affiché d’avance",
+      "tracking": "Suivi de commande",
+      "languages": "Aide en 3 langues"
     },
     "plans": {
-      "title": "Choisissez votre durée",
-      "subtitle": "Le même abonnement pour chaque durée. Plus elle est longue, moins vous payez par mois.",
-      "cta": "Détails des offres"
+      "eyebrow": "Un abonnement · quatre durées",
+      "title": "Choisissez votre saison",
+      "subtitle": "Le prix affiché est le total. Payé une fois, sans renouvellement automatique."
     },
     "steps": {
-      "title": "Comment ça marche",
-      "subtitle": "Quatre étapes, et une référence qui suit votre commande du début à la fin.",
+      "eyebrow": "Comment ça marche",
+      "title": "Du choix au coup d’envoi",
+      "payGeneric": {
+        "title": "Payez votre commande",
+        "text": "La référence de votre commande suit votre paiement du début à la fin."
+      },
       "choose": {
         "title": "Choisissez une durée",
         "text": "Choisissez 1, 3, 6 ou 12 mois et créez votre compte."
@@ -81,7 +176,8 @@
       }
     },
     "promises": {
-      "title": "Ce sur quoi vous pouvez compter",
+      "eyebrow": "Ce sur quoi vous pouvez compter",
+      "title": "Le stade dans votre salon",
       "price": {
         "title": "Un prix, affiché d’avance",
         "text": "Le total de toute la période est affiché avant la commande. Aucun frais caché et aucun renouvellement automatique."
@@ -96,14 +192,16 @@
       }
     },
     "faq": {
+      "eyebrow": "FAQ",
       "title": "Questions fréquentes",
       "subtitle": "Des réponses rapides sur les offres, le paiement et l’assistance.",
       "cta": "Voir toutes les questions"
     },
-    "support": {
-      "title": "Une question avant de commander ?",
-      "text": "Écrivez-nous et recevez immédiatement une référence de demande. Nous répondons par e-mail.",
-      "cta": "Nous contacter"
+    "cta": {
+      "title": "Prêt pour le coup d’envoi ?",
+      "text": "Entrez votre e-mail pour créer votre compte et choisir votre durée.",
+      "emailLabel": "Adresse e-mail",
+      "start": "Démarrer"
     }
   },
   "Plans": {
@@ -124,7 +222,10 @@
     "pricesNote": "Prix en {currency}. Le total est toujours affiché avant de payer.",
     "paymentNote": "Vous payez par virement après avoir passé commande. Le paiement par carte arrive bientôt.",
     "empty": "Nos offres seront disponibles très bientôt.",
-    "faqTitle": "Questions sur les offres et le paiement"
+    "faqTitle": "Questions sur les offres et le paiement",
+    "paidOnce": "payé une fois",
+    "savingShort": "−{percent, number, percent}",
+    "paymentSoon": "Les commandes ouvrent bientôt : le paiement en ligne est en cours de mise en place. Prix en EUR."
   },
   "About": {
     "metaTitle": "Qui sommes-nous",

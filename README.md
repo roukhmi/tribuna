@@ -5,7 +5,7 @@ orders and subscriptions, an AI assistant, WhatsApp support and a hidden admin a
 
 **Status: Phases 1–4 done (in review).** The public site (home with a picture-wall hero, plans, about, FAQ, contact,
 legal drafts), accounts (sign-up with email confirmation, sign-in, password reset), checkout by bank transfer and the
-customer area with order tracking work in three languages, in light and dark mode. The admin screens (verifying
+customer area with order tracking work in three languages, in one dark theme. The admin screens (verifying
 transfers, activation), card payment and the assistant come next. The roadmap, decisions and trade-offs are in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ## Requirements

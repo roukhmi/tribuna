@@ -1,6 +1,6 @@
 # Media credits
 
-The home page's background wall uses real footage from [Pexels](https://www.pexels.com), under the
+The home page's pictures and clips (hero slides, rows, devices, closing wall) use real footage from [Pexels](https://www.pexels.com), under the
 [Pexels License](https://www.pexels.com/license/): free for commercial use, attribution not required, and the
 clips must not be sold or redistributed as they are.
 
@@ -22,8 +22,10 @@ university name on the walls (5740603, 992693); a juggling clip whose ball looks
 
 ## Files (`public/media`)
 
-Posters are JPEG (640×360 in `wall/`, 854×480 in `tiles/`); the three moving tiles are 854×480 H.264 loops
-without sound (`football-night-kick`, `football-on-the-ball`, `cinema-big-screen`).
+Hero slides (`hero/`): 1920×1080 H.264 loops without sound, re-encoded from the 1080p originals, with 1920px
+posters. Rows: JPEG posters (640×360 in `wall/`, 854×480 in `tiles/`), each with a 640×360 clip without sound that
+plays on hover. The three original 854×480 loops in `tiles/` (`football-night-kick`, `football-on-the-ball`,
+`cinema-big-screen`) were re-encoded at 640×360 for the rows.
 
 | Files                                                                      | Pexels clip                                                                                                                                                | Author (as listed on Pexels) |
 | -------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------- |
@@ -41,5 +43,29 @@ without sound (`football-night-kick`, `football-on-the-ball`, `cinema-big-screen
 | `tiles/cinema-movie-night`                                                 | [People watching a movie (7989389)](https://www.pexels.com/video/people-watching-a-movie-7989389/)                                                         | see the Pexels page          |
 | `tiles/cinema-front-row`                                                   | [People watching in theater while eating popcorn (7985886)](https://www.pexels.com/video/people-watching-in-theater-while-eating-popcorn-7985886/)         | Tima Miroshnichenko          |
 | `tiles/cinema-series-home`                                                 | [Couple watching together (6901290)](https://www.pexels.com/video/couple-watching-together-6901290/)                                                       | see the Pexels page          |
+
+## Second batch (November 2026): match night and cinema
+
+Chosen after checking four frames of each clip for crests, sponsors, brands and famous people. Authors are listed on
+each Pexels page.
+
+| Files                                                | Pexels clip                                                                                                                                                              |
+| ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `hero/season`, `tiles/fans-unison`                   | [Sport fans cheering for their team in unison (3192307)](https://www.pexels.com/video/sport-fans-cheering-for-their-team-in-unison-3192307/)                             |
+| `tiles/fans-wigs`                                    | [Sport fans wearing wigs cheering for their team (3192196)](https://www.pexels.com/video/sport-fans-wearing-wigs-cheering-for-their-team-3192196/)                       |
+| `tiles/fans-sign`                                    | [Sport fans cheering for their team (3192023)](https://www.pexels.com/video/sport-fans-cheering-for-their-team-3192023/)                                                 |
+| `tiles/fans-at-home` (first 5 s only)                | [Friends watching TV (6104278)](https://www.pexels.com/video/friends-watching-tv-6104278/)                                                                               |
+| `tiles/fireworks-roof` (cropped)                     | [Low angle view of fireworks display at a football stadium (13082848)](https://www.pexels.com/video/low-angle-view-of-fireworks-display-at-a-football-stadium-13082848/) |
+| `tiles/fireworks-stadium` (cropped to the sky)       | [Spectacular fireworks display at night stadium (37622460)](https://www.pexels.com/video/spectacular-fireworks-display-at-night-stadium-37622460/)                       |
+| `hero/cinema`, `tiles/cinema-3d-audience`            | [People watching 3D movie in a cinema (7986770)](https://www.pexels.com/video/people-watching-3d-movie-in-a-cinema-7986770/)                                             |
+| `tiles/cinema-red-seats`                             | [People watching movie on movie theater (7986777)](https://www.pexels.com/video/people-watching-movie-on-movie-theater-7986777/)                                         |
+| `tiles/cinema-glasses` (cropped above the box print) | [3D cinema glasses on top of popcorn box (7986779)](https://www.pexels.com/video/3d-cinema-glasses-on-top-of-popcorn-box-7986779/)                                       |
+| `tiles/cinema-spellbound` (cropped)                  | [Woman eating popcorn while watching movie in cinema (7985891)](https://www.pexels.com/video/woman-eating-popcorn-while-watching-movie-in-cinema-7985891/)               |
+
+Rejected in this batch: real match crowds with sponsor boards (a betting brand, a casino), club banners, club kits or
+real players (39239774, 37636010, 39591860, 39711248, 34514149, 37305130, 31326302, 35117249, 36840153); an American
+college stadium with the team's lettering on the field (34561857); NBA arenas and games, courts with sponsor ads or a
+brand on the backboard (26626901, 26626903, 25913823, 18884168, 18884227, 31955074, 27055887, 10289687); popcorn boxes
+with a logo or a printed mascot (7233476, 7984185); 3D glasses showing their brand in close-up (7985875).
 
 Before launch, re-open each page above to confirm the clip is still published under the Pexels License.

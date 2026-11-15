@@ -21,6 +21,37 @@ export function formatMoney(amountMinor: number, currency: string, locale: Local
   }).format(amountMinor / factor);
 }
 
+/**
+ * The same text as formatMoney, split for display with a large main number:
+ * "€49.99" → { lead: "€", integer: "49", rest: ".99" }; "49,99 €" → { lead: "",
+ * integer: "49", rest: ",99 €" }. Joined back together, the parts equal formatMoney.
+ */
+export function formatMoneyParts(
+  amountMinor: number,
+  currency: string,
+  locale: Locale,
+): { lead: string; integer: string; rest: string } {
+  const digits = currencyFractionDigits(currency);
+  const factor = 10 ** digits;
+  const isWhole = amountMinor % factor === 0;
+  const parts = new Intl.NumberFormat(localeSettings[locale].intlLocale, {
+    style: "currency",
+    currency,
+    minimumFractionDigits: isWhole ? 0 : digits,
+    maximumFractionDigits: digits,
+  }).formatToParts(amountMinor / factor);
+
+  const firstNumber = parts.findIndex((part) => part.type === "integer");
+  let end = firstNumber;
+  while (parts[end]?.type === "integer" || parts[end]?.type === "group") end += 1;
+  const join = (list: Intl.NumberFormatPart[]) => list.map((part) => part.value).join("");
+  return {
+    lead: join(parts.slice(0, firstNumber)),
+    integer: join(parts.slice(firstNumber, end)),
+    rest: join(parts.slice(end)),
+  };
+}
+
 /** Price per month for a multi-month total, rounded to the nearest minor unit. */
 export function monthlyEquivalent(totalMinor: number, months: number): number {
   if (!Number.isInteger(months) || months < 1) throw new RangeError("months must be a positive integer");
