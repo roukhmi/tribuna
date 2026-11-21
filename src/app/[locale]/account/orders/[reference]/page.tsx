@@ -1,4 +1,4 @@
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, FileText } from "lucide-react";
 import type { Metadata } from "next";
 import { hasLocale } from "next-intl";
 import { getFormatter, getTranslations, setRequestLocale } from "next-intl/server";
@@ -11,7 +11,7 @@ import { OrderStatusBadge } from "@/components/orders/order-status-badge";
 import { OrderTracker } from "@/components/orders/order-tracker";
 import { buttonVariants } from "@/components/ui/button";
 import { getCustomerOrder, type CustomerOrderDetail } from "@/features/orders/queries";
-import type { OrderStatusValue } from "@/features/orders/status";
+import { AWAITING_PAYMENT_STATUSES, type OrderStatusValue } from "@/features/orders/status";
 import { getManualPaymentInstructions } from "@/features/payments/server";
 import type { ManualPaymentInstructions } from "@/features/payments/types";
 import type { Locale } from "@/i18n/config";
@@ -135,6 +135,15 @@ export default async function OrderPage({ params, searchParams }: PageProps<"/[l
                 </dd>
               </div>
             </dl>
+            {order.status !== "CANCELLED" ? (
+              <Link
+                href={`/account/orders/${order.reference}/invoice`}
+                className={cn(buttonVariants({ variant: "outline" }), "mt-5 w-full")}
+              >
+                <FileText aria-hidden="true" />
+                {AWAITING_PAYMENT_STATUSES.includes(order.status) ? t("invoiceLink.proforma") : t("invoiceLink.final")}
+              </Link>
+            ) : null}
           </section>
 
           <section aria-labelledby="help-title" className="rounded-3xl border bg-card p-6">

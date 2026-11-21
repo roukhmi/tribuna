@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { Prisma } from "@/generated/prisma/client";
+import { issueInvoice } from "@/features/invoices/issue";
 import { normalizeReference, REFERENCE_PATTERN } from "@/features/orders/reference";
 import { AWAITING_PAYMENT_STATUSES } from "@/features/orders/status";
 import { transitionOrder } from "@/features/orders/transitions";
@@ -115,6 +116,16 @@ export async function confirmManualPayment(
         cause: "manual_payment_verification",
         actor,
         auditMetadata: { paymentId: payment.id, transferReference: input.transferReference },
+        context,
+      });
+      const invoice = await issueInvoice(tx, order);
+      await recordAudit(tx, {
+        actor,
+        action: "invoice.issued",
+        entityType: "Invoice",
+        entityId: invoice.id,
+        after: { number: invoice.number, totalAmount: invoice.totalAmount, currency: invoice.currency },
+        metadata: { orderReference: order.reference },
         context,
       });
       await recordAudit(tx, {

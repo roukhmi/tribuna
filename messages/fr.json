@@ -638,6 +638,10 @@
         "payerName": "Veuillez indiquer au maximum 100 caractères.",
         "rateLimited": "Trop de demandes en peu de temps. Veuillez réessayer dans quelques minutes.",
         "failed": "Un problème est survenu. Veuillez réessayer dans un instant."
+      },
+      "invoiceLink": {
+        "proforma": "Facture pro forma",
+        "final": "Facture"
       }
     }
   },
@@ -704,5 +708,28 @@
       "subject": "Commande {reference} : comment payer",
       "body": "Bonjour {name},\n\nMerci pour votre commande {reference} ({item}).\n\nPour payer, virez {amount} sur ce compte en indiquant {reference} dans le libellé du virement :\n{bankDetails}\n\nUne fois le virement effectué, prévenez-nous sur la page de votre commande :\n{url}\n\nVotre abonnement est activé dès que notre équipe a vérifié votre paiement."
     }
+  },
+  "Invoice": {
+    "metaTitle": "Facture de la commande {reference}",
+    "proformaTitle": "Facture pro forma",
+    "finalTitle": "Facture {number}",
+    "back": "Retour à la commande",
+    "print": "Imprimer ou enregistrer en PDF",
+    "orderReference": "Commande",
+    "date": "Date",
+    "paidStamp": "Payée",
+    "billedTo": "Facturé à",
+    "description": "Désignation",
+    "amount": "Montant",
+    "line": "{plan}, {duration}",
+    "subtotal": "Sous-total",
+    "vat": "TVA",
+    "totalDue": "Total à payer",
+    "totalPaid": "Total payé",
+    "paidNote": "Payée le {date}. Merci !",
+    "cancelledNote": "Cette commande a été annulée : aucun paiement n’est attendu.",
+    "howToPay": "Comment payer",
+    "howToPayText": "Virez {amount} sur le compte ci-dessous et indiquez <strong>{reference}</strong> dans le motif du virement.",
+    "proformaNote": "Cette facture pro forma n’est pas une facture. Votre facture est émise dès que votre paiement est confirmé."
   }
 }

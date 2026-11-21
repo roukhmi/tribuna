@@ -19,8 +19,8 @@ export default async function AccountLayout({ children, params }: LayoutProps<"/
   const t = await getTranslations("Account");
 
   return (
-    <div className="page-container py-10 sm:py-14">
-      <div className="flex flex-col gap-4 border-b pb-6 sm:flex-row sm:items-center sm:justify-between">
+    <div className="page-container py-10 sm:py-14 print:max-w-none print:p-0">
+      <div className="flex flex-col gap-4 border-b pb-6 sm:flex-row sm:items-center sm:justify-between print:hidden">
         <AccountNav />
         <div className="flex items-center justify-between gap-3 sm:justify-end">
           <span className="truncate text-[0.9375rem] text-muted-foreground">{session.user.email}</span>
@@ -33,7 +33,7 @@ export default async function AccountLayout({ children, params }: LayoutProps<"/
           </form>
         </div>
       </div>
-      <div className="pt-8 sm:pt-10">{children}</div>
+      <div className="pt-8 sm:pt-10 print:pt-0">{children}</div>
     </div>
   );
 }

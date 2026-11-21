@@ -638,6 +638,10 @@
         "payerName": "Escribe 100 caracteres como máximo.",
         "rateLimited": "Demasiadas solicitudes en poco tiempo. Vuelve a intentarlo dentro de unos minutos.",
         "failed": "Algo ha salido mal. Vuelve a intentarlo en un momento."
+      },
+      "invoiceLink": {
+        "proforma": "Factura proforma",
+        "final": "Factura"
       }
     }
   },
@@ -704,5 +708,28 @@
       "subject": "Pedido {reference}: cómo pagar",
       "body": "Hola, {name}:\n\nGracias por tu pedido {reference} ({item}).\n\nPara pagar, transfiere {amount} a esta cuenta y escribe {reference} en el concepto de la transferencia:\n{bankDetails}\n\nCuando hayas hecho la transferencia, avísanos en la página de tu pedido:\n{url}\n\nTu suscripción se activará en cuanto nuestro equipo haya verificado tu pago."
     }
+  },
+  "Invoice": {
+    "metaTitle": "Factura del pedido {reference}",
+    "proformaTitle": "Factura proforma",
+    "finalTitle": "Factura {number}",
+    "back": "Volver al pedido",
+    "print": "Imprimir o guardar en PDF",
+    "orderReference": "Pedido",
+    "date": "Fecha",
+    "paidStamp": "Pagada",
+    "billedTo": "Facturado a",
+    "description": "Concepto",
+    "amount": "Importe",
+    "line": "{plan}, {duration}",
+    "subtotal": "Subtotal",
+    "vat": "IVA",
+    "totalDue": "Total a pagar",
+    "totalPaid": "Total pagado",
+    "paidNote": "Pagada el {date}. ¡Gracias!",
+    "cancelledNote": "Este pedido se canceló: no se espera ningún pago.",
+    "howToPay": "Cómo pagar",
+    "howToPayText": "Transfiere {amount} a la cuenta de abajo y escribe <strong>{reference}</strong> en el concepto de la transferencia.",
+    "proformaNote": "Esta factura proforma no es una factura. Tu factura se emite en cuanto se confirma tu pago."
   }
 }

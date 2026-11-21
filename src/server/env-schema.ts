@@ -110,6 +110,16 @@ export const serverEnvSchema = z
     /** Typical reply delay shown to customers (only when set, so we never promise an invented delay). */
     SUPPORT_RESPONSE_HOURS: z.coerce.number().int().min(1).max(168).optional(),
 
+    /**
+     * Seller details printed on invoices (all optional; missing lines are left out).
+     * SELLER_LEGAL_IDS is one line, e.g. "ICE 001234567000089 · IF 12345678 · RC 123456".
+     * SELLER_VAT_NOTE explains the VAT, e.g. "TVA non applicable (auto-entrepreneur)".
+     */
+    SELLER_NAME: z.string().trim().min(2).max(120).optional(),
+    SELLER_ADDRESS: z.string().trim().min(5).max(300).optional(),
+    SELLER_LEGAL_IDS: z.string().trim().min(3).max(200).optional(),
+    SELLER_VAT_NOTE: z.string().trim().min(3).max(200).optional(),
+
     /** Google Search Console "HTML tag" verification: only the content="…" value. */
     // Forgiving on purpose: the whole <meta> tag works too, and anything unusable is
     // ignored (an SEO setting must never stop the site from starting).

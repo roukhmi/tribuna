@@ -56,7 +56,10 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
       className={cn(fontVariables, "dark")}
       suppressHydrationWarning
     >
-      <body className="flex min-h-dvh flex-col bg-background text-foreground antialiased" suppressHydrationWarning>
+      <body
+        className="flex min-h-dvh flex-col bg-background text-foreground antialiased print:bg-white"
+        suppressHydrationWarning
+      >
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-primary focus:px-4 focus:py-3 focus:font-semibold focus:text-primary-foreground"
@@ -66,7 +69,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
         <NextIntlClientProvider>
           <SiteHeader />
           {/* pt-18: room for the fixed header (the home hero slides under it). */}
-          <main id="main" tabIndex={-1} className="flex flex-1 flex-col pt-18 outline-none">
+          <main id="main" tabIndex={-1} className="flex flex-1 flex-col pt-18 outline-none print:pt-0">
             {children}
           </main>
           <SiteFooter />
