@@ -1,5 +1,8 @@
 import { notFound } from "next/navigation";
 import { brand } from "@/config/brand";
+import { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
+import { adminHref } from "@/server/admin/links";
 import { getStaffContext } from "@/server/authz/staff";
 
 /** Phase 1 placeholder for the admin dashboard (built in Phase 8). */
@@ -16,10 +19,18 @@ export default async function AdminHomePage() {
       </p>
 
       <section className="mt-8 rounded-xl border bg-card p-5">
+        <h2 className="font-semibold">Payments</h2>
+        <p className="mt-2 text-muted-foreground">Check bank transfers, confirm them and see the invoices issued.</p>
+        <a href={adminHref("/payments")} className={cn(buttonVariants(), "mt-4")}>
+          Bank transfers to check
+        </a>
+      </section>
+
+      <section className="mt-8 rounded-xl border bg-card p-5">
         <h2 className="font-semibold">Coming in Phase 8</h2>
         <p className="mt-2 text-muted-foreground">
-          Analytics, orders, bank-transfer confirmation, customers, plans and prices, FAQ, support requests,
-          subscription expirations and the audit log.
+          Analytics, orders, customers, plans and prices, FAQ, support requests, subscription expirations and the audit
+          log.
         </p>
       </section>
 

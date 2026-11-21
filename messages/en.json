@@ -638,6 +638,10 @@
         "payerName": "Please enter at most 100 characters.",
         "rateLimited": "Too many requests in a short time. Please try again in a few minutes.",
         "failed": "Something went wrong. Please try again in a moment."
+      },
+      "invoiceLink": {
+        "proforma": "Pro-forma invoice",
+        "final": "Invoice"
       }
     }
   },
@@ -704,5 +708,28 @@
       "subject": "Order {reference}: how to pay",
       "body": "Hello {name},\n\nThank you for your order {reference} ({item}).\n\nTo pay, transfer {amount} to this account and write {reference} in the transfer description:\n{bankDetails}\n\nWhen the transfer is done, let us know on your order page:\n{url}\n\nYour subscription is activated once our team has verified your payment."
     }
+  },
+  "Invoice": {
+    "metaTitle": "Invoice for order {reference}",
+    "proformaTitle": "Pro-forma invoice",
+    "finalTitle": "Invoice {number}",
+    "back": "Back to the order",
+    "print": "Print or save as PDF",
+    "orderReference": "Order",
+    "date": "Date",
+    "paidStamp": "Paid",
+    "billedTo": "Billed to",
+    "description": "Description",
+    "amount": "Amount",
+    "line": "{plan}, {duration}",
+    "subtotal": "Subtotal",
+    "vat": "VAT",
+    "totalDue": "Total to pay",
+    "totalPaid": "Total paid",
+    "paidNote": "Paid on {date}. Thank you!",
+    "cancelledNote": "This order was cancelled: no payment is expected.",
+    "howToPay": "How to pay",
+    "howToPayText": "Transfer {amount} to the account below and write <strong>{reference}</strong> in the transfer description.",
+    "proformaNote": "This pro-forma is not an invoice. Your invoice is issued as soon as your payment is confirmed."
   }
 }

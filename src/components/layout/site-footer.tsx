@@ -41,7 +41,7 @@ export async function SiteFooter() {
   ] as const;
 
   return (
-    <footer className="mt-auto border-t">
+    <footer className="mt-auto border-t print:hidden">
       <div className="wide-container grid gap-10 pt-14 pb-8 sm:grid-cols-2 md:grid-cols-[1.6fr_repeat(3,1fr)]">
         <div className="space-y-4 sm:col-span-2 md:col-span-1">
           <BrandLogo />

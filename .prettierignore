@@ -5,3 +5,6 @@ package-lock.json
 prisma/migrations
 test-results
 playwright-report
+
+# Google Search Console verification: must stay byte-for-byte as Google gave it
+public/google*.html

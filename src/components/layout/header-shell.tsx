@@ -23,7 +23,7 @@ export function HeaderShell({ children }: { children: ReactNode }) {
   return (
     <header
       data-solid={!overHero || scrolled ? "" : undefined}
-      className="fixed inset-x-0 top-0 z-40 flex h-18 items-center border-b border-transparent bg-linear-to-b from-black/80 to-transparent transition-[background-color,border-color,backdrop-filter] duration-300 data-solid:border-white/6 data-solid:bg-background/86 data-solid:bg-none data-solid:backdrop-blur-[14px]"
+      className="fixed inset-x-0 top-0 z-40 flex h-18 items-center border-b border-transparent bg-linear-to-b from-black/80 to-transparent transition-[background-color,border-color,backdrop-filter] duration-300 data-solid:border-white/6 data-solid:bg-background/86 data-solid:bg-none data-solid:backdrop-blur-[14px] print:hidden"
     >
       {children}
     </header>

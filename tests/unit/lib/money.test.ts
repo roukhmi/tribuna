@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { formatMoney, formatMoneyParts, monthlyEquivalent } from "@/lib/money";
+import { formatMoney, formatMoneyParts, monthlyEquivalent, parseMoneyInput } from "@/lib/money";
 
 const NBSP = " ";
 const NNBSP = " ";
@@ -30,6 +30,15 @@ describe("money formatting", () => {
         expect(lead + integer + rest).toBe(formatMoney(amount, "EUR", locale));
       }
     }
+  });
+
+  it("reads amounts typed by staff, in any usual notation", () => {
+    expect(parseMoneyInput("49.99", "EUR")).toBe(4_999);
+    expect(parseMoneyInput("49,99", "EUR")).toBe(4_999);
+    expect(parseMoneyInput("49", "EUR")).toBe(4_900);
+    expect(parseMoneyInput("49.9", "EUR")).toBe(4_990);
+    expect(parseMoneyInput("1 234,50", "EUR")).toBe(123_450);
+    for (const bad of ["", "abc", "49.999", "-5", "4,9,9"]) expect(parseMoneyInput(bad, "EUR"), bad).toBeNull();
   });
 
   it("computes an honest monthly equivalent", () => {

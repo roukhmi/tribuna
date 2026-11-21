@@ -1,4 +1,5 @@
 import type { PaymentStatus } from "@/generated/prisma/enums";
+import { issueInvoice } from "@/features/invoices/issue";
 import { AWAITING_PAYMENT_STATUSES, PAID_STATUSES, type OrderStatusValue } from "@/features/orders/status";
 import { transitionOrder } from "@/features/orders/transitions";
 import { recordAudit, type AuditActor } from "@/server/audit";
@@ -123,6 +124,7 @@ export async function processVerifiedPaymentEvent(db: Db, event: VerifiedPayment
             actor,
             auditMetadata: eventMeta,
           });
+          await issueInvoice(tx, order);
           return processed;
         }
         if (PAID_STATUSES.includes(order.status)) {

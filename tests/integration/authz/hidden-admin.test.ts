@@ -1,6 +1,6 @@
 import { getRewrittenUrl, isRewrite } from "next/experimental/testing/server";
 import { NextRequest } from "next/server";
-import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { proxy } from "@/proxy";
 import { auth } from "@/server/auth";
 import { resolveStaffFromHeaders } from "@/server/authz/staff";
@@ -30,6 +30,22 @@ beforeAll(async () => {
   }
 });
 afterAll(() => db.$disconnect());
+
+/*
+ * On a real server the proxy asks /api/staff-gate whether the session is staff (it
+ * may run where the database is out of reach). Here there is no HTTP server, so the
+ * test answers that request with the route handler itself.
+ */
+beforeAll(() => {
+  const realFetch = globalThis.fetch;
+  vi.spyOn(globalThis, "fetch").mockImplementation(async (input, init) => {
+    const url = new URL(input instanceof Request ? input.url : String(input));
+    if (url.pathname !== "/api/staff-gate") return realFetch(input, init);
+    const { GET } = await import("@/app/api/staff-gate/route");
+    return GET(new Request(url, init));
+  });
+});
+afterAll(() => vi.restoreAllMocks());
 
 const request = (path: string, cookie?: string) =>
   new NextRequest(`${BASE}${path}`, { headers: cookie ? { cookie } : {} });

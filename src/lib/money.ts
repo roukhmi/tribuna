@@ -57,3 +57,15 @@ export function monthlyEquivalent(totalMinor: number, months: number): number {
   if (!Number.isInteger(months) || months < 1) throw new RangeError("months must be a positive integer");
   return Math.round(totalMinor / months);
 }
+
+/**
+ * An amount typed by staff ("49.99", "49,99", "49" or "1 234,50") → minor units for
+ * the currency; null when it is not a valid amount (letters, too many decimals…).
+ */
+export function parseMoneyInput(raw: string, currency: string): number | null {
+  const digits = currencyFractionDigits(currency);
+  const match = raw.replace(/[\s  ]/g, "").match(/^(\d+)(?:[.,](\d+))?$/);
+  if (!match?.[1] || (match[2] && match[2].length > digits)) return null;
+  const fraction = (match[2] ?? "").padEnd(digits, "0");
+  return Number(match[1]) * 10 ** digits + Number(fraction || 0);
+}

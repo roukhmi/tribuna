@@ -20,7 +20,8 @@ async function latestEmail(request: APIRequestContext, to: string, subject?: str
         found = (await (await request.get(`${MAILPIT}/message/${match.ID}`)).json()) as typeof found;
         return true;
       },
-      { timeout: 10_000 },
+      // Delivery time depends on the mail server (the local Mailpit can take a few seconds to accept a connection).
+      { timeout: 30_000 },
     )
     .toBe(true);
   return found!;

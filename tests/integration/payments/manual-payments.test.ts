@@ -47,8 +47,20 @@ describe("bank transfer confirmation by staff", () => {
       expect.objectContaining({ toStatus: "PAID", actorType: "STAFF", actorId: adminUser.id }),
     ]);
 
+    // The final invoice is issued in the same transaction, with the first number of the year.
+    const invoice = await db.invoice.findUniqueOrThrow({ where: { orderId: order.id } });
+    expect(invoice).toMatchObject({
+      number: `INV-${new Date().getUTCFullYear()}-000001`,
+      totalAmount: order.totalAmount,
+      currency: order.currency,
+    });
+
     const audit = await db.auditLog.findMany();
-    expect(audit.map((entry) => entry.action).sort()).toEqual(["order.status_changed", "payment.manual.confirmed"]);
+    expect(audit.map((entry) => entry.action).sort()).toEqual([
+      "invoice.issued",
+      "order.status_changed",
+      "payment.manual.confirmed",
+    ]);
     const confirmed = audit.find((entry) => entry.action === "payment.manual.confirmed")!;
     expect(confirmed).toMatchObject({
       actorType: "STAFF",
